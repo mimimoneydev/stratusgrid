@@ -1,0 +1,29 @@
+# Dependencies and build output
+node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/tsconfig.tsbuildinfo
+services/engine/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environment and logs
+.env
+.env.local
+.env.*.local
+*.log
+.playwright-cli/
+.playwright/
+
+# OS / editor noise (JetBrains project config IS committed on purpose)
+.DS_Store
+Thumbs.db
+.idea/workspace.xml
+.idea/shelf/
+.idea/httpRequests/
+.idea/tasks.xml
+*.iml.bak
+.vscode/

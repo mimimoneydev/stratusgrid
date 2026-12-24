@@ -1,0 +1,35 @@
+name: stratusgrid
+
+services:
+  engine:
+    build:
+      context: .
+      dockerfile: services/engine/Dockerfile
+    container_name: stratusgrid-engine
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional: set OPENAI_API_KEY to let an LLM rewrite grounded evidence.
+      # Without it, the deterministic evidence synthesis engine answers instantly.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      CORS_ORIGINS: "*"
+      STRATUSGRID_MAX_UPLOAD_MB: ${STRATUSGRID_MAX_UPLOAD_MB:-30}
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        ENGINE_INTERNAL_URL: http://engine:8000
+    container_name: stratusgrid-web
+    ports:
+      - "3000:3000"
+    environment:
+      ENGINE_INTERNAL_URL: http://engine:8000
+    depends_on:
+      engine:
+        condition: service_healthy
+    restart: unless-stopped

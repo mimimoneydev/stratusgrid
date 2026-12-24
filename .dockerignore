@@ -1,0 +1,15 @@
+.git
+.gitignore
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.DS_Store
+**/tsconfig.tsbuildinfo
+.playwright-cli
+.env
+.env.local
+*.log
+docs/screenshots

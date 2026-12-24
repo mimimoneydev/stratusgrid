@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --obsidian: #060a12;
+  --panel: rgba(13, 20, 36, 0.9);
+  --line: #1e293b;
+  --line-strong: #2a3b55;
+  --cyan: #00aeef;
+  --crimson: #f43f5e;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --violet: #8b5cf6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: #060a12;
+  color: #e6edf7;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-image:
+    radial-gradient(1100px 620px at 8% -8%, rgba(0, 174, 239, 0.14), transparent 62%),
+    radial-gradient(900px 600px at 96% 108%, rgba(244, 63, 94, 0.09), transparent 60%),
+    radial-gradient(700px 500px at 52% 50%, rgba(30, 64, 175, 0.06), transparent 70%),
+    linear-gradient(rgba(30, 41, 59, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 41, 59, 0.16) 1px, transparent 1px);
+  background-size: auto, auto, auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(0, 174, 239, 0.32);
+  color: #fff;
+}
+
+@layer components {
+  .glass {
+    @apply border border-edge bg-[#0D1424]/90 backdrop-blur-xl;
+    box-shadow:
+      0 18px 50px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+
+  .glass-soft {
+    @apply border border-edge/80 bg-[#0A1120]/80 backdrop-blur-lg;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  .glass-inset {
+    @apply border border-edge/70 bg-[#070D19]/70;
+  }
+
+  .label-caps {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500;
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-feature-settings: "zero" 0, "tnum" 1;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-edge-2 bg-[#101B2E]/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition-all duration-150 hover:border-cyan/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-cyan/60 bg-gradient-to-b from-cyan/30 to-cyan/15 px-3 py-1.5 text-xs font-semibold text-cyan-50 transition-all duration-150 hover:from-cyan/40 hover:to-cyan/25 hover:shadow-glow-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 transition-colors hover:bg-white/[0.04] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/40;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-wider transition-all duration-150;
+  }
+
+  .chip-on {
+    @apply border-cyan/50 bg-cyan/10 text-cyan-soft;
+  }
+
+  .chip-off {
+    @apply border-edge-2/80 bg-[#0A1220]/60 text-slate-500 hover:border-slate-500/60 hover:text-slate-300;
+  }
+
+  .divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-edge-2 to-transparent;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #22324d transparent;
+  }
+
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: #22324d;
+    border-radius: 999px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: #33496b;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(100deg, #f8fbff 10%, #7fdcff 55%, #00aeef 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hud-grid {
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .dossier-sheet {
+    background: #f8fafc;
+    color: #0f172a;
+  }
+
+  .dossier-sheet h2 {
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .animation-delay-150 {
+    animation-delay: 150ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+/* Focus ring defaults */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(0, 174, 239, 0.65);
+  outline-offset: 2px;
+}
+
+/* Range inputs (counter-strat radius) */
+input[type="range"].sg-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #00aeef var(--fill, 50%), #1e293b var(--fill, 50%));
+  outline: none;
+}
+input[type="range"].sg-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e6f7ff;
+  border: 2px solid #00aeef;
+  box-shadow: 0 0 12px rgba(0, 174, 239, 0.55);
+  cursor: pointer;
+}
+input[type="range"].sg-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e6f7ff;
+  border: 2px solid #00aeef;
+  box-shadow: 0 0 12px rgba(0, 174, 239, 0.55);
+  cursor: pointer;
+}
+
+/* Print styles for the Coach Dossier */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  :root {
+    color-scheme: light !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-root {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .dossier-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 1040px !important;
+    zoom: 0.69;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .dossier-sheet section {
+    break-inside: avoid;
+  }
+  .print-break {
+    break-before: page;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
