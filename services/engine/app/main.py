@@ -6,7 +6,9 @@ Run locally:
 
 from __future__ import annotations
 
+import io
 import os
+import re
 import threading
 import time
 import uuid
@@ -23,12 +25,22 @@ from . import __version__
 from .ai_analyst import GroundedAnalyst
 from .analytics import TelemetryWarehouse, evaluate_counter_strat
 from .generator import MATCH_SPECS, generate_match_events
+from .grid_real import (
+    get_insights as grid_get_insights,
+    get_overview as grid_get_overview,
+    get_scouting_bundle as grid_get_scouting_bundle,
+    grid_analyst_query,
+    query_operator as grid_query_operator,
+    query_utility as grid_query_utility,
+)
 from .ingest import CompiledMatch, IngestError, compile_jsonl, compile_records
 from .models import (
     AnalystQueryRequest,
     AnalystResponse,
     CounterStratRequest,
     CounterStratResponse,
+    GridAnalystRequest,
+    GridAnalystResponse,
     HealthResponse,
     MatchListItem,
     MatchPayload,
@@ -38,7 +50,8 @@ from .models import (
 ENGINE_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = ENGINE_DIR.parent.parent
 SAMPLE_DIR = Path(os.getenv("STRATUSGRID_SAMPLE_DIR", str(REPO_ROOT / "data" / "samples")))
-MAX_UPLOAD_BYTES = int(os.getenv("STRATUSGRID_MAX_UPLOAD_MB", "30")) * 1024 * 1024
+MAX_UPLOAD_BYTES = int(os.getenv("STRATUSGRID_MAX_UPLOAD_MB", "60")) * 1024 * 1024
+MAX_DECOMPRESSED_BYTES = int(os.getenv("STRATUSGRID_MAX_DECOMPRESSED_MB", "300")) * 1024 * 1024
 SAMPLE_FILES: dict[str, str] = {
     "citadel": "c9_scrim_citadel_grid.jsonl",
     "c9_scrim_citadel": "c9_scrim_citadel_grid.jsonl",
@@ -283,6 +296,33 @@ async def upload_match(request: Request) -> UploadResponse:
             detail=f"Upload is {len(data) / (1024 * 1024):.1f} MB; the limit is {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.",
         )
 
+    # Transparently decompress zstd-compressed GRID feeds (.jsonl.zst / .zst).
+    is_zstd = data[:4] == b"\x28\xb5\x2f\xfd" or filename.lower().endswith((".zst", ".zstd"))
+    if is_zstd:
+        try:
+            import zstandard
+
+            chunks: list[bytes] = []
+            total = 0
+            with zstandard.ZstdDecompressor().stream_reader(io.BytesIO(data)) as reader:
+                while True:
+                    chunk = reader.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    total += len(chunk)
+                    if total > MAX_DECOMPRESSED_BYTES:
+                        raise HTTPException(
+                            status_code=413,
+                            detail=f"Decompressed feed exceeds the {MAX_DECOMPRESSED_BYTES // (1024 * 1024)} MB safety limit.",
+                        )
+                    chunks.append(chunk)
+            data = b"".join(chunks)
+            filename = re.sub(r"\.(zst|zstd)$", "", filename, flags=re.IGNORECASE)
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(status_code=422, detail=f"Could not decompress zstd upload: {exc}") from exc
+
     # First pass to learn the embedded match id, then ensure uniqueness.
     try:
         from .ingest import parse_jsonl
@@ -347,6 +387,58 @@ def import_sample(sample_id: str) -> UploadResponse:
     compiled.payload.match.source_label = "Uploaded GRID JSONL sample · Citadel"
     registry.add(compiled)
     return _upload_response(compiled)
+
+
+# ---------------------------------------------------------------------------
+# Real GRID aggregate scouting (official hackathon starter corpus)
+# ---------------------------------------------------------------------------
+
+
+@app.get("/api/grid/overview")
+def grid_overview() -> dict[str, Any]:
+    return grid_get_overview()
+
+
+@app.get("/api/grid/scouting")
+def grid_scouting() -> dict[str, Any]:
+    return grid_get_scouting_bundle()
+
+
+@app.get("/api/grid/utility")
+def grid_utility(
+    team: str | None = None,
+    opponent: str | None = None,
+    map: str | None = None,
+    side: str | None = None,
+    category: str | None = None,
+    ability: str | None = None,
+    bucket: str | None = None,
+    agent: str | None = None,
+    kind: str = "cast",
+) -> dict[str, Any]:
+    return grid_query_utility(team=team, opponent=opponent, map_name=map, side=side, category=category, ability=ability, bucket=bucket, agent=agent, kind=kind)
+
+
+@app.get("/api/grid/operator")
+def grid_operator(
+    team: str | None = None,
+    opponent: str | None = None,
+    map: str | None = None,
+    side: str | None = None,
+    player: str | None = None,
+    bucket: str | None = None,
+) -> dict[str, Any]:
+    return grid_query_operator(team=team, opponent=opponent, map_name=map, side=side, player=player, bucket=bucket)
+
+
+@app.get("/api/grid/insights")
+def grid_insights(team: str | None = None, map: str | None = None, scope: str | None = None, limit: int = 8) -> dict[str, Any]:
+    return grid_get_insights(team=team, map_name=map, scope=scope, limit=max(1, min(limit, 24)))
+
+
+@app.post("/api/grid/analyst/query", response_model=GridAnalystResponse)
+def grid_analyst(request: GridAnalystRequest) -> GridAnalystResponse:
+    return GridAnalystResponse(**grid_analyst_query(request.question, team=request.team, map_name=request.map))
 
 
 # ---------------------------------------------------------------------------

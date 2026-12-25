@@ -645,3 +645,39 @@ class HealthResponse(BaseModel):
 
 class ErrorDetail(BaseModel):
     detail: str
+
+
+# ---------------------------------------------------------------------------
+# Real GRID aggregate scouting
+# ---------------------------------------------------------------------------
+
+
+class GridCitation(BaseModel):
+    label: str
+    detail: str
+    kind: str = "utility"
+
+
+class GridAnalystRequest(BaseModel):
+    question: str = Field(min_length=2, max_length=600)
+    team: str | None = None
+    map: str | None = None
+
+    @field_validator("question")
+    @classmethod
+    def _strip_grid_question(cls, value: str) -> str:
+        return value.strip()
+
+
+class GridAnalystResponse(BaseModel):
+    team: str
+    map: str | None = None
+    question: str
+    answer: str
+    citations: list[GridCitation]
+    follow_ups: list[str]
+    engine: Literal["llm", "heuristic"]
+    intent: str
+    grounded: bool = True
+    evidence_count: int
+    latency_ms: float
