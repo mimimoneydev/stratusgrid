@@ -198,7 +198,7 @@ export default function DossierPage() {
         <StratusMark size={54} className="animate-pulse-dot" />
         <div className="text-[14px] font-semibold text-white">{error ?? "Compiling coach dossier…"}</div>
         <p className="max-w-[420px] text-[11.5px] leading-relaxed text-slate-500">Loading round evidence, execute patterns, sightlines and rotation profiles.</p>
-        <Link href="/" className="btn mt-1">Back to war room</Link>
+        <Link href="/war-room" className="btn mt-1">Back to sandbox</Link>
       </div>
     );
   }
@@ -245,9 +245,11 @@ export default function DossierPage() {
             </svg>
             Print / Save PDF
           </button>
-          <Link href="/" className="btn-ghost h-9">
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.5 3 4.5 8l5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            War Room
+<Link href="/" className="btn-ghost h-9">
+            Scouting Room
+          </Link>
+          <Link href="/war-room" className="btn-ghost h-9">
+            Sandbox
           </Link>
         </div>
       </header>

@@ -7,9 +7,7 @@ RUN npm ci --no-audit --no-fund
 
 FROM node:22-alpine AS builder
 WORKDIR /app
-ARG ENGINE_INTERNAL_URL=http://engine:8000
-ENV ENGINE_INTERNAL_URL=${ENGINE_INTERNAL_URL} \
-    NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY apps/web ./
 RUN npm run build

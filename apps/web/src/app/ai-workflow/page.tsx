@@ -194,7 +194,7 @@ const TOOLS = [
     icon: "PC",
     did: "FastAPI service, DuckDB warehouse, deterministic telemetry generator, spatial analytics, grounded analyst and pytest suite.",
     evidence: [".idea/runConfigurations/Analytics_Engine__PyCharm_.xml", "services/engine/app/main.py", "services/engine/tests/test_analytics.py"],
-    proof: "One-click run configuration · 36 pytest checks",
+    proof: "One-click run configuration · 54 pytest checks",
   },
   {
     name: "DataGrip",
@@ -353,9 +353,12 @@ export default function AiWorkflowPage() {
               <rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
               <rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
               <rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
-              <rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" strokeWidth="1.4" />
+              <rect x="9" y="9" width="5" height="5" rx="1.2" fill="currentColor" />
             </svg>
-            War Room
+            Scouting Room
+          </Link>
+          <Link href="/war-room" className="btn-ghost h-9">
+            Sandbox
           </Link>
           <Link href="/dossier" className="btn-ghost h-9">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -394,8 +397,11 @@ export default function AiWorkflowPage() {
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <Link href="/" className="btn-primary h-10 !px-4 !text-[12.5px]">
-                Open the War Room
+                Open the Scouting Room
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </Link>
+              <Link href="/war-room" className="btn h-10 !px-4 !text-[12.5px]">
+                Open the Sandbox
               </Link>
               <Link href="/dossier" className="btn h-10 !px-4 !text-[12.5px]">
                 Print a Coach Dossier
@@ -406,10 +412,10 @@ export default function AiWorkflowPage() {
             </div>
             <div className="mt-9 grid max-w-[640px] grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { v: "4", l: "JetBrains tools", s: "WebStorm · PyCharm · DataGrip · Junie" },
+                { v: "5", l: "JetBrains tools", s: "Air · WebStorm · PyCharm · DataGrip · Junie" },
                 { v: "0", l: "API keys required", s: "deterministic fallback everywhere" },
-                { v: "100%", l: "Answers round-cited", s: "clickable evidence chips" },
-                { v: "3×24", l: "Seeded rounds", s: "plus GRID JSONL upload" },
+                { v: "100%", l: "Answers cited", s: "round chips or aggregate evidence" },
+                { v: "857", l: "Official GRID series", s: "42,607 rounds · plus sandbox" },
               ].map((x) => (
                 <div key={x.l} className="glass-soft rounded-xl px-3 py-3">
                   <div className="mono text-[24px] font-semibold leading-none text-white">{x.v}</div>
@@ -768,7 +774,7 @@ export default function AiWorkflowPage() {
                 </div>
                 <div className="mt-2 flex items-center justify-between font-mono text-[8.5px] text-slate-600">
                   <span>LLM never sees raw guesses — only the evidence pack above.</span>
-                  <Link href="/" className="text-cyan-soft/80 transition-colors hover:text-cyan-soft">open in war room →</Link>
+                  <Link href="/war-room" className="text-cyan-soft/80 transition-colors hover:text-cyan-soft">open in sandbox →</Link>
                 </div>
               </div>
             </div>
@@ -843,7 +849,7 @@ export default function AiWorkflowPage() {
               {
                 n: "04",
                 title: "Deterministic core, test-gated",
-                body: "Seeded telemetry, explicit thresholds and 36 pytest checks guard the analytics. TypeScript strict mode and a production build guard the UI.",
+                body: "Seeded telemetry, explicit thresholds and 54 pytest checks guard the analytics. TypeScript strict mode and a production build guard the UI.",
                 tone: "border-amber/30 bg-amber/[0.04]",
                 color: "text-amber-soft",
               },
@@ -943,12 +949,13 @@ export default function AiWorkflowPage() {
             <div>
               <h2 className="text-[24px] font-extrabold tracking-tight text-white">The full loop is one command away.</h2>
               <p className="mt-1.5 max-w-[640px] text-[12.5px] leading-relaxed text-slate-400">
-                Start the war room, upload a GRID JSONL file, test a counter-strat on the map, ask the grounded analyst, then print the dossier for the staff room. The full narrative lives in <code className="rounded bg-white/[0.05] px-1 font-mono text-[11px] text-cyan-soft">AI_SHOWCASE.md</code>.
+                Start in the Scouting Room on official GRID aggregates, open Coach Mode for the three-step blueprint, then move to the labelled sandbox to test a counter-strat on the map and print the dossier for the staff room. The full narrative lives in <code className="rounded bg-white/[0.05] px-1 font-mono text-[11px] text-cyan-soft">AI_SHOWCASE.md</code>.
               </p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <Link href="/" className="btn-primary h-10 !px-4 !text-[12.5px]">Launch War Room</Link>
+            <Link href="/" className="btn-primary h-10 !px-4 !text-[12.5px]">Open Scouting Room</Link>
+            <Link href="/war-room" className="btn h-10 !px-4 !text-[12.5px]">Open Sandbox</Link>
             <Link href="/dossier" className="btn h-10 !px-4 !text-[12.5px]">Coach Dossier</Link>
           </div>
         </div>

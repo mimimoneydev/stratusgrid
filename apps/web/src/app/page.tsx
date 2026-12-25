@@ -1,616 +1,730 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { TopCommandBar } from "@/components/hud/TopCommandBar";
-import { LeftFilterRail } from "@/components/hud/LeftFilterRail";
-import { RightInspectorDrawer } from "@/components/hud/RightInspectorDrawer";
-import { TimelineScrubber } from "@/components/hud/TimelineScrubber";
-import { StratusMark } from "@/components/StratusMark";
-import { getHealth, getMatch, getMatches } from "@/lib/api";
-import { evaluateCounterStratClient, suggestCounterUtilities } from "@/lib/counterStrat";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { GridTopBar, type ScoutingView } from "@/components/grid/GridTopBar";
+import { CoachMode } from "@/components/grid/CoachMode";
+import { InsightCard } from "@/components/grid/InsightCard";
+import { RealMapSvg } from "@/components/grid/RealMapSvg";
+import { UtilityPanel } from "@/components/grid/UtilityPanel";
+import { OperatorPanel } from "@/components/grid/OperatorPanel";
+import { SelfScoutPanel } from "@/components/grid/SelfScoutPanel";
+import { GridAnalystChat } from "@/components/grid/GridAnalystChat";
+import { getHealth } from "@/lib/api";
+import { cn } from "@/lib/analytics";
 import {
-  counterScopeRounds,
-  defaultRoundFor,
-  defaultSequenceFor,
-  filterRounds,
-} from "@/lib/analytics";
-import { FALLBACK_MATCHES, FALLBACK_MATCH_LIST } from "@/lib/fallbackData";
-import {
-  BUY_TIERS,
-  DEFAULT_FILTERS,
-  DEFAULT_LAYERS,
-  ROLES,
-  type CounterStratResponse,
-  type CounterToolType,
-  type FilterState,
-  type HealthResponse,
-  type HeatmapMode,
-  type InspectorTab,
-  type LayerKey,
-  type MatchListItem,
-  type MatchPayload,
-  type PlacedUtility,
-  type RoundSummary,
-  type UploadResponse,
-} from "@/lib/types";
+  BUCKET_ORDER,
+  CATEGORY_COLORS,
+  CATEGORY_LABELS,
+  CATEGORY_ORDER,
+  GRID_BUNDLE,
+  GRID_OVERVIEW,
+  SIDE_LABELS,
+  computeOperatorProfile,
+  computeUtilityProfile,
+  denominatorFor,
+  getGridInsights,
+  mapLabel,
+  mapMeta,
+  teamDisplay,
+  zoneFor,
+} from "@/lib/gridReal";
+import type { GridInsight } from "@/lib/gridTypes";
 
-const TacticalMapCanvas = dynamic(() => import("@/components/canvas/TacticalMapCanvas"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full w-full items-center justify-center rounded-2xl border border-edge bg-[#060B14]">
-      <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">Loading spatial engine…</div>
-    </div>
-  ),
-});
+type Tab = "brief" | "utility" | "operator" | "self" | "analyst";
 
-interface ToastState {
-  id: number;
-  msg: string;
-  kind: "info" | "success" | "warn" | "error";
+const TABS: { id: Tab; label: string }[] = [
+  { id: "brief", label: "Brief" },
+  { id: "utility", label: "Utility" },
+  { id: "operator", label: "Sniper" },
+  { id: "self", label: "Self-scout" },
+  { id: "analyst", label: "AI Analyst" },
+];
+
+const MAP_PREFERENCE = ["fracture", "haven", "lotus", "pearl", "ascent", "bind", "split", "icebox", "abyss", "breeze", "corrode", "summit", "sunset"];
+const QUICK_OPPONENTS = ["Team Liquid Visa", "MIBR (2)", "VISA KRÜ Blaze", "Leviatan"];
+
+function pickMapFor(team: string, current: string | null): string | null {
+  const row = GRID_BUNDLE.teams.find((t) => t.team === team);
+  if (!row || !row.maps.length) return current;
+  if (current && row.maps.includes(current)) return current;
+  const pref = MAP_PREFERENCE.find((m) => row.maps.includes(m));
+  return pref ?? row.maps[0];
 }
 
-function LoadingScreen({ error, onRetry }: { error?: string | null; onRetry?: () => void }) {
+function RailSection({ title, right, children }: { title: string; right?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5 px-6">
-      <div className="relative">
-        <div className="absolute -inset-6 rounded-full bg-cyan/10 blur-2xl" />
-        <StratusMark size={64} className="relative animate-pulse-dot" />
+    <section>
+      <div className="mb-1.5 flex items-center justify-between">
+        <span className="label-caps">{title}</span>
+        {right}
       </div>
-      <div className="text-center">
-        <div className="text-[15px] font-semibold tracking-tight text-white">{error ? "Telemetry link interrupted" : "Initializing tactical war room"}</div>
-        <p className="mx-auto mt-1.5 max-w-[420px] text-[11.5px] leading-relaxed text-slate-500">
-          {error ?? "Loading 3 pro scrims · normalising trajectories · hydrating DuckDB tactical views…"}
-        </p>
-      </div>
-      {!error && (
-        <div className="h-1 w-[220px] overflow-hidden rounded-full bg-[#142137]">
-          <div className="h-full w-1/3 animate-scan-x rounded-full bg-gradient-to-r from-transparent via-cyan to-transparent" />
-        </div>
-      )}
-      {error && onRetry && (
-        <button type="button" onClick={onRetry} className="btn-primary">
-          Retry initialization
-        </button>
-      )}
-    </div>
+      {children}
+    </section>
   );
 }
 
-export default function WarRoomPage() {
-  const [matches, setMatches] = useState<MatchListItem[]>(FALLBACK_MATCH_LIST);
-  const [selectedMatchId, setSelectedMatchId] = useState<string>(FALLBACK_MATCH_LIST[0]?.id ?? "c9-vs-neb-citadel");
-  const [payload, setPayload] = useState<MatchPayload | null>(null);
-  const [health, setHealth] = useState<HealthResponse | null>(null);
+export default function ScoutingRoomPage() {
+  const [view, setView] = useState<ScoutingView>("analyst");
   const [connected, setConnected] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [initError, setInitError] = useState<string | null>(null);
 
-  const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
-  const [selectedRoundNo, setSelectedRoundNo] = useState(4);
-  const [layers, setLayers] = useState<Record<LayerKey, boolean>>({ ...DEFAULT_LAYERS });
-  const [activeTab, setActiveTab] = useState<InspectorTab>("overview");
-  const [selectedSequenceId, setSelectedSequenceId] = useState<string | null>(null);
-  const [heatmapMode, setHeatmapMode] = useState<HeatmapMode>("kills");
-
-  const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState<1 | 2>(1);
-  const [currentTime, setCurrentTime] = useState(0);
-  const timeRef = useRef(0);
-  useEffect(() => {
-    timeRef.current = currentTime;
-  }, [currentTime]);
-
-  const [counterTool, setCounterTool] = useState<CounterToolType | null>(null);
-  const [counterRadius, setCounterRadius] = useState(110);
-  const [placedUtilities, setPlacedUtilities] = useState<PlacedUtility[]>([]);
-  const [counterResult, setCounterResult] = useState<CounterStratResponse | null>(null);
-  const [counterSource, setCounterSource] = useState<"engine" | "local">("local");
-  const utilCounter = useRef(0);
-
-  const [toast, setToast] = useState<ToastState | null>(null);
-  const initRef = useRef(false);
-
-  const showToast = useCallback((msg: string, kind: ToastState["kind"] = "info") => {
-    setToast({ id: Date.now(), msg, kind });
-  }, []);
+  const [team, setTeam] = useState("Team Liquid Visa");
+  const [mapId, setMapId] = useState<string | null>("fracture");
+  const [side, setSide] = useState<string | null>(null);
+  const [bucket, setBucket] = useState<string | null>(null);
+  const [category, setCategory] = useState<string | null>(null);
+  const [ability, setAbility] = useState<string | null>(null);
+  const [kind, setKind] = useState<"cast" | "landing">("cast");
+  const [heatMode, setHeatMode] = useState<"utility" | "operator">("utility");
+  const [tab, setTab] = useState<Tab>("brief");
+  const [selectedCell, setSelectedCell] = useState<{ bx: number; by: number } | null>(null);
 
   useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(null), 4800);
-    return () => clearTimeout(timer);
-  }, [toast]);
-
-  const applyPayload = useCallback((p: MatchPayload) => {
-    const preferred = defaultRoundFor(p);
-    setPayload(p);
-    setSelectedMatchId(p.match.id);
-    setFilters({ ...DEFAULT_FILTERS, buyTiers: [...BUY_TIERS], roles: [...ROLES] });
-    setSelectedRoundNo(preferred.round);
-    setSelectedSequenceId(defaultSequenceFor(p, preferred.round));
-    setCurrentTime(0);
-    timeRef.current = 0;
-    setPlaying(false);
-    setSpeed(1);
-    setLayers({ ...DEFAULT_LAYERS });
-    setHeatmapMode("kills");
-    setActiveTab("overview");
-    setCounterTool(null);
-    setPlacedUtilities([]);
-    setCounterResult(null);
-    setCounterSource("local");
-    setLoading(false);
-  }, []);
-
-  const loadMatch = useCallback(
-    async (id: string, online: boolean) => {
-      setLoading(true);
-      setPlaying(false);
-      try {
-        if (!online) throw new Error("offline");
-        const p = await getMatch(id);
-        applyPayload(p);
-      } catch {
-        const fb = FALLBACK_MATCHES[id];
-        if (fb) {
-          applyPayload(fb);
-          if (online) {
-            setConnected(false);
-            showToast("Engine request failed — switched to the embedded offline snapshot.", "warn");
-          }
-        } else {
-          setLoading(false);
-          showToast("Could not load telemetry for that match.", "error");
-        }
-      }
-    },
-    [applyPayload, showToast],
-  );
-
-  const initialize = useCallback(async () => {
-    setLoading(true);
-    setInitError(null);
-    try {
-      const [h, m] = await Promise.all([getHealth(), getMatches()]);
-      setHealth(h);
-      setConnected(true);
-      setMatches(m);
-      const first = m.find((x) => x.id === "c9-vs-neb-citadel") ?? m[0];
-      if (!first) throw new Error("No matches returned by engine");
-      await loadMatch(first.id, true);
-    } catch {
-      setConnected(false);
-      setHealth(null);
-      setMatches(FALLBACK_MATCH_LIST);
-      const fb = FALLBACK_MATCHES[FALLBACK_MATCH_LIST[0]?.id ?? "c9-vs-neb-citadel"];
-      if (fb) {
-        applyPayload(fb);
-      } else {
-        setLoading(false);
-        setInitError("The analytics engine is unreachable and no embedded snapshot is available.");
-      }
-    }
-  }, [applyPayload, loadMatch]);
-
-  useEffect(() => {
-    if (initRef.current) return;
-    initRef.current = true;
-    void initialize();
-  }, [initialize]);
-
-  const handleSelectMatch = useCallback(
-    (id: string) => {
-      setSelectedMatchId(id);
-      void loadMatch(id, connected);
-    },
-    [connected, loadMatch],
-  );
-
-  const handleUploaded = useCallback(
-    (res: UploadResponse) => {
-      setConnected(true);
-      setMatches((prev) => (prev.some((m) => m.id === res.match.id) ? prev.map((m) => (m.id === res.match.id ? res.match : m)) : [...prev, res.match]));
-      showToast(`Ingested ${res.match.map_name} vs ${res.match.opponent_name} — ${res.ingested_events.toLocaleString()} events normalised.`, "success");
-      void loadMatch(res.match.id, true);
-    },
-    [loadMatch, showToast],
-  );
-
-  const selectedRound: RoundSummary | null = useMemo(() => {
-    if (!payload) return null;
-    return payload.rounds.find((r) => r.round === selectedRoundNo) ?? payload.rounds[0] ?? null;
-  }, [payload, selectedRoundNo]);
-
-  const filteredRounds = useMemo(() => (payload ? filterRounds(payload.rounds, filters) : []), [payload, filters]);
-
-  // Keep the selected round inside the active filter slice.
-  useEffect(() => {
-    if (!payload || !selectedRound) return;
-    if (filteredRounds.length > 0 && !filteredRounds.some((r) => r.round === selectedRoundNo)) {
-      const first = filteredRounds[0];
-      setSelectedRoundNo(first.round);
-      setSelectedSequenceId(defaultSequenceFor(payload, first.round));
-      setCurrentTime(0);
-      timeRef.current = 0;
-      setPlaying(false);
-    }
-  }, [filteredRounds, selectedRoundNo, payload, selectedRound]);
-
-  // Clamp timeline when round changes.
-  useEffect(() => {
-    if (!selectedRound) return;
-    if (currentTime > selectedRound.timeline_max) {
-      setCurrentTime(selectedRound.timeline_max);
-      timeRef.current = selectedRound.timeline_max;
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedRound]);
-
-  // 60 FPS playback loop.
-  useEffect(() => {
-    if (!playing || !selectedRound) return;
-    let raf = 0;
-    let last = performance.now();
-    const maxT = selectedRound.timeline_max;
-    const tick = (now: number) => {
-      const dt = Math.min(0.12, (now - last) / 1000);
-      last = now;
-      const next = timeRef.current + dt * speed;
-      if (next >= maxT) {
-        timeRef.current = maxT;
-        setCurrentTime(maxT);
-        setPlaying(false);
-        return;
-      }
-      timeRef.current = next;
-      setCurrentTime(next);
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [playing, speed, selectedRound]);
-
-  const togglePlay = useCallback(() => {
-    if (!selectedRound) return;
-    setPlaying((prev) => {
-      if (!prev && timeRef.current >= selectedRound.timeline_max - 0.05) {
-        timeRef.current = 0;
-        setCurrentTime(0);
-      }
-      return !prev;
-    });
-  }, [selectedRound]);
-
-  const seekTo = useCallback(
-    (t: number) => {
-      if (!selectedRound) return;
-      const clamped = Math.max(0, Math.min(selectedRound.timeline_max, t));
-      timeRef.current = clamped;
-      setCurrentTime(clamped);
-    },
-    [selectedRound],
-  );
-
-  const selectRound = useCallback(
-    (roundNo: number, t: number | null = 0) => {
-      if (!payload) return;
-      setSelectedRoundNo(roundNo);
-      setSelectedSequenceId(defaultSequenceFor(payload, roundNo));
-      setPlaying(false);
-      const nextT = t ?? 0;
-      timeRef.current = nextT;
-      setCurrentTime(nextT);
-    },
-    [payload],
-  );
-
-  const jumpTo = useCallback(
-    (roundNo: number, t?: number | null) => {
-      if (!payload) return;
-      const target = payload.rounds.find((r) => r.round === roundNo);
-      if (!target) return;
-      if (!filteredRounds.some((r) => r.round === roundNo)) {
-        setFilters({ perspective: target.c9_side, buyTiers: [...BUY_TIERS], roles: [...ROLES], outcome: "all" });
-      }
-      setSelectedRoundNo(roundNo);
-      setSelectedSequenceId(defaultSequenceFor(payload, roundNo));
-      setPlaying(false);
-      const nextT = Math.max(0, Math.min(target.timeline_max, t ?? 0));
-      timeRef.current = nextT;
-      setCurrentTime(nextT);
-    },
-    [payload, filteredRounds],
-  );
-
-  const handleSeekFromFeed = useCallback(
-    (t: number) => {
-      setPlaying(false);
-      seekTo(t);
-    },
-    [seekTo],
-  );
-
-  const handleSelectSequence = useCallback(
-    (id: string, t?: number) => {
-      if (!payload) return;
-      const seq = payload.sequences.find((s) => s.id === id);
-      if (!seq) return;
-      const seekT = Math.max(0, Math.min(selectedRound?.round === seq.round ? (selectedRound?.timeline_max ?? 100) : 100, t ?? seq.start_t));
-      if (seq.round !== selectedRoundNo) {
-        const target = payload.rounds.find((r) => r.round === seq.round);
-        if (target && !filteredRounds.some((r) => r.round === seq.round)) {
-          setFilters({ perspective: target.c9_side, buyTiers: [...BUY_TIERS], roles: [...ROLES], outcome: "all" });
-        }
-        setSelectedRoundNo(seq.round);
-        const clamped = Math.max(0, Math.min(target?.timeline_max ?? 100, t ?? seq.start_t));
-        timeRef.current = clamped;
-        setCurrentTime(clamped);
-      } else {
-        setPlaying(false);
-        seekTo(seekT);
-      }
-      setSelectedSequenceId(id);
-      setPlaying(false);
-      setActiveTab("combos");
-    },
-    [payload, selectedRound, selectedRoundNo, filteredRounds, seekTo],
-  );
-
-  const handleResetFilters = useCallback(() => {
-    setFilters({ ...DEFAULT_FILTERS, buyTiers: [...BUY_TIERS], roles: [...ROLES] });
-  }, []);
-
-  const toggleLayer = useCallback(
-    (key: LayerKey) => {
-      const nextVal = !layers[key];
-      setLayers((prev) => ({ ...prev, [key]: nextVal }));
-      if (key === "counter") {
-        if (nextVal) {
-          setCounterTool((prev) => prev ?? "smoke");
-          setActiveTab("counter");
-        } else {
-          setCounterTool(null);
-        }
-      }
-    },
-    [layers],
-  );
-
-  const handleCounterToolChange = useCallback((tool: CounterToolType | null) => {
-    if (tool) {
-      setLayers((prev) => ({ ...prev, counter: true }));
-      setActiveTab("counter");
-    }
-    setCounterTool(tool);
-  }, []);
-
-  const handlePlaceUtility = useCallback(
-    (x: number, y: number) => {
-      if (!counterTool) return;
-      if (placedUtilities.length >= 12) {
-        showToast("Maximum of 12 virtual utilities per evaluation.", "warn");
-        return;
-      }
-      utilCounter.current += 1;
-      const sameType = placedUtilities.filter((u) => u.type === counterTool).length + 1;
-      const utility: PlacedUtility = {
-        id: `util-${Date.now().toString(36)}-${utilCounter.current}`,
-        type: counterTool,
-        x,
-        y,
-        radius: counterRadius,
-        label: `${counterTool === "smoke" ? "Smoke" : "Flash"} ${sameType}`,
-      };
-      setPlacedUtilities((prev) => [...prev, utility]);
-      setActiveTab("counter");
-    },
-    [counterTool, counterRadius, placedUtilities, showToast],
-  );
-
-  const handleRemoveUtility = useCallback((id: string) => {
-    setPlacedUtilities((prev) => prev.filter((u) => u.id !== id));
-  }, []);
-
-  const handleClearUtilities = useCallback(() => {
-    setPlacedUtilities([]);
-    setCounterResult(null);
-    setCounterSource("local");
-  }, []);
-
-  const counterScopeRoundIds = useMemo(() => (payload ? counterScopeRounds(payload, filters) : []), [payload, filters]);
-
-  const handleQuickSetup = useCallback(() => {
-    if (!payload) return;
-    const suggestions = suggestCounterUtilities(payload, counterScopeRoundIds);
-    if (!suggestions.length) {
-      showToast("No attacker execute sequences are in scope for a quick setup.", "warn");
-      return;
-    }
-    setPlacedUtilities(suggestions);
-    setLayers((prev) => ({ ...prev, counter: true }));
-    setActiveTab("counter");
-    setCounterTool(null);
-    showToast("Quick setup deployed — smoke + counter-flash placed on the top execute.", "success");
-  }, [payload, counterScopeRoundIds, showToast]);
-
-  // Instant local preview, debounced engine sync.
-  const localCounterResult = useMemo(
-    () => (payload ? evaluateCounterStratClient(payload, placedUtilities, counterScopeRoundIds) : null),
-    [payload, placedUtilities, counterScopeRoundIds],
-  );
-
-  useEffect(() => {
-    setCounterResult(localCounterResult);
-    setCounterSource("local");
-    if (!payload || !connected || !localCounterResult || placedUtilities.length === 0) return;
-    let cancelled = false;
-    const timer = setTimeout(async () => {
-      try {
-        const res = await evaluateCounterStratClientServer(payload.match.id, placedUtilities, counterScopeRoundIds);
-        if (!cancelled) {
-          setCounterResult(res);
-          setCounterSource("engine");
-        }
-      } catch {
-        // Keep the instant local result.
-      }
-    }, 280);
+    let alive = true;
+    getHealth()
+      .then(() => alive && setConnected(true))
+      .catch(() => alive && setConnected(false));
     return () => {
-      cancelled = true;
-      clearTimeout(timer);
+      alive = false;
     };
-  }, [payload, connected, localCounterResult, placedUtilities, counterScopeRoundIds]);
+  }, []);
 
-  // Keyboard shortcuts: Space play/pause, arrows scrub, R restart, 1/2 speed.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) return;
-      if (document.querySelector('[role="dialog"]')) return;
-      if (!selectedRound) return;
-      if (e.code === "Space") {
-        e.preventDefault();
-        togglePlay();
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        setPlaying(false);
-        seekTo(timeRef.current - (e.shiftKey ? 5 : 1));
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        setPlaying(false);
-        seekTo(timeRef.current + (e.shiftKey ? 5 : 1));
-      } else if (e.key.toLowerCase() === "r") {
-        setPlaying(false);
-        seekTo(0);
-      } else if (e.key === "1") {
-        setSpeed(1);
-      } else if (e.key === "2") {
-        setSpeed(2);
-      }
+  const teamRow = useMemo(() => GRID_BUNDLE.teams.find((t) => t.team === team) ?? null, [team]);
+  const teamMaps = teamRow?.maps ?? [];
+  const meta = mapId ? mapMeta(mapId) : null;
+  const mapTxt = mapId ? mapLabel(mapId) : "All maps";
+
+  const resetSlice = useCallback(() => {
+    setSide(null);
+    setBucket(null);
+    setCategory(null);
+    setAbility(null);
+    setKind("cast");
+    setHeatMode("utility");
+    setSelectedCell(null);
+  }, []);
+
+  const changeTeam = useCallback(
+    (t: string) => {
+      setTeam(t);
+      resetSlice();
+      setMapId((prev) => pickMapFor(t, prev));
+    },
+    [resetSlice],
+  );
+
+  const changeMap = useCallback(
+    (m: string | null) => {
+      setMapId(m);
+      resetSlice();
+    },
+    [resetSlice],
+  );
+
+  const selectTab = useCallback((next: Tab) => {
+    setTab(next);
+    if (next === "operator") {
+      // The sniper layer is independent of utility category/ability filters.
+      setHeatMode("operator");
+      setCategory(null);
+      setAbility(null);
+      setSelectedCell(null);
+    } else if (next === "utility") {
+      setHeatMode("utility");
+    }
+  }, []);
+
+  const openAnalyst = useCallback(
+    (teamArg?: string) => {
+      if (teamArg) changeTeam(teamArg);
+      setView("analyst");
+      setTab("brief");
+    },
+    [changeTeam],
+  );
+
+  const openSelfScout = useCallback(() => {
+    setView("analyst");
+    setTeam("Cloud9");
+    setMapId((prev) => pickMapFor("Cloud9", prev));
+    setSide(null);
+    setBucket(null);
+    setCategory(null);
+    setAbility(null);
+    setKind("cast");
+    setSelectedCell(null);
+    setTab("self");
+  }, []);
+
+  // Filtered profiles
+  const utility = useMemo(
+    () => computeUtilityProfile({ team, map: mapId, side, bucket, category, ability, kind }),
+    [team, mapId, side, bucket, category, ability, kind],
+  );
+  const utilityBase = useMemo(() => computeUtilityProfile({ team, map: mapId, side, kind }), [team, mapId, side, kind]);
+  const operator = useMemo(() => computeOperatorProfile({ team, map: mapId, side, bucket: bucket ?? null }), [team, mapId, side, bucket]);
+  const insights = useMemo(() => getGridInsights(team, mapId, 8), [team, mapId]);
+
+  const sideCounts = useMemo(() => {
+    const base = computeUtilityProfile({ team, map: mapId, kind });
+    const counts: Record<string, number> = { attacker: 0, defender: 0 };
+    for (const r of base.rows) counts[r.side] = (counts[r.side] ?? 0) + r.casts;
+    return counts;
+  }, [team, mapId, kind]);
+
+  const categoryCounts = useMemo(() => {
+    const base = computeUtilityProfile({ team, map: mapId, side, kind });
+    const counts: Record<string, number> = {};
+    for (const r of base.rows) counts[r.category] = (counts[r.category] ?? 0) + r.casts;
+    return counts;
+  }, [team, mapId, side, kind]);
+
+  const heatColor = heatMode === "operator" ? "#F43F5E" : category ? CATEGORY_COLORS[category] ?? "#38BDF8" : "#38BDF8";
+
+  const cellInfo = useMemo(() => {
+    if (!selectedCell) return null;
+    const rows = utility.rows.filter((r) => r.bx === selectedCell.bx && r.by === selectedCell.by).slice(0, 6);
+    const heat = operator.heat.filter((r) => r.bx === selectedCell.bx && r.by === selectedCell.by).slice(0, 6);
+    return {
+      zone: mapId ? zoneFor(mapId, selectedCell.bx, selectedCell.by) : `cell ${selectedCell.bx},${selectedCell.by}`,
+      rows,
+      heat,
+      casts: rows.reduce((s, r) => s + r.casts, 0),
+      samples: heat.reduce((s, r) => s + r.samples, 0),
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [selectedRound, togglePlay, seekTo]);
+  }, [selectedCell, utility.rows, operator.heat, mapId]);
 
-  const toastTone =
-    toast?.kind === "success"
-      ? "border-emerald/45 bg-emerald/[0.1] text-emerald-soft"
-      : toast?.kind === "warn"
-        ? "border-amber/45 bg-amber/[0.1] text-amber-soft"
-        : toast?.kind === "error"
-          ? "border-crimson/45 bg-crimson/[0.1] text-crimson-soft"
-          : "border-cyan/40 bg-cyan/[0.08] text-cyan-soft";
+  const focusInsight = useCallback((ins: GridInsight) => {
+    const isOperator = ins.category === "operator";
+    setSide(ins.side ?? null);
+    setBucket(ins.bucket && ins.bucket !== "all" ? ins.bucket : null);
+    setCategory(isOperator ? null : ins.category ?? null);
+    setAbility(!isOperator && ins.ability ? ins.ability : null);
+    setKind("cast");
+    setHeatMode(isOperator ? "operator" : "utility");
+    const cell = ins.heat?.[0] ?? null;
+    setSelectedCell(cell ? { bx: cell.bx, by: cell.by } : null);
+  }, []);
+
+  const focusAbility = useCallback((a: string) => {
+    setAbility(a);
+    setSelectedCell(null);
+  }, []);
+
+  const focusZone = useCallback(
+    (zone: string) => {
+      const row = utility.rows.find((r) => r.zone === zone);
+      if (row) setSelectedCell({ bx: row.bx, by: row.by });
+    },
+    [utility.rows],
+  );
+
+  const denomAtk = mapId ? denominatorFor(team, mapId, "attacker") : null;
+  const denomDef = mapId ? denominatorFor(team, mapId, "defender") : null;
+  const isSelfTeam = team.startsWith("Cloud9");
+
+  const sortedTeams = useMemo(() => {
+    const c9 = GRID_OVERVIEW.teams.filter((t) => t.team.startsWith("Cloud9"));
+    const rest = GRID_OVERVIEW.teams.filter((t) => !t.team.startsWith("Cloud9")).sort((a, b) => b.matches - a.matches || a.team.localeCompare(b.team));
+    return [...c9, ...rest];
+  }, []);
 
   return (
-    <div className="h-screen w-screen overflow-x-auto overflow-y-hidden">
-      <div className="flex h-full min-w-[1180px] flex-col">
-        <TopCommandBar matches={matches} selectedMatchId={selectedMatchId} onSelectMatch={handleSelectMatch} health={health} connected={connected} onUploaded={handleUploaded} />
+    <div className="flex h-screen flex-col overflow-hidden">
+      <GridTopBar connected={connected} view={view} onViewChange={setView} />
 
-        {payload && selectedRound ? (
-          <main className="flex min-h-0 flex-1 gap-3 px-3 pb-3 pt-3">
-            <LeftFilterRail
-              payload={payload}
-              filters={filters}
-              filteredRounds={filteredRounds}
-              selectedRoundNo={selectedRound.round}
-              onFiltersChange={setFilters}
-              onSelectRound={(rn) => selectRound(rn, 0)}
-              onResetFilters={handleResetFilters}
-            />
+      {view === "coach" ? (
+        <CoachMode
+          team={team}
+          mapId={mapId}
+          onTeamChange={changeTeam}
+          onMapChange={changeMap}
+          onOpenAnalyst={openAnalyst}
+          onOpenSelfScout={openSelfScout}
+        />
+      ) : (
+        <div className="flex min-h-0 flex-1">
+          {/* LEFT FILTER RAIL */}
+          <aside className="scroll-thin flex w-[292px] shrink-0 flex-col overflow-y-auto border-r border-edge bg-[#080E1A]/70">
+            <div className="space-y-3.5 px-4 py-3.5">
+              <div>
+                <div className="label-caps">Official GRID scouting</div>
+                <h1 className="mt-1 text-[15px] font-bold tracking-tight text-white">Scouting Room</h1>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+                  Real Cloud9 and opponent series from the official starter corpus. Pick a team, map and slice — every card states its sample size.
+                </p>
+              </div>
 
-            <section className="flex min-w-0 flex-1 flex-col gap-3">
-              <div className="min-h-0 flex-1">
-                <TacticalMapCanvas
-                  payload={payload}
-                  selectedRound={selectedRound}
-                  filteredRounds={filteredRounds}
-                  filters={filters}
-                  layers={layers}
-                  onToggleLayer={toggleLayer}
-                  heatmapMode={heatmapMode}
-                  onHeatmapModeChange={setHeatmapMode}
-                  currentTime={currentTime}
-                  activeSequenceId={selectedSequenceId}
-                  onSelectSequence={handleSelectSequence}
-                  onJumpToEvent={jumpTo}
-                  counterUtilities={placedUtilities}
-                  counterResult={counterResult}
-                  counterTool={counterTool}
-                  counterRadius={counterRadius}
-                  onPlaceUtility={handlePlaceUtility}
-                  onRemoveUtility={handleRemoveUtility}
-                  onResetFilters={handleResetFilters}
+              <RailSection title="Opponent" right={<span className="font-mono text-[8.5px] text-slate-600">{sortedTeams.length} teams</span>}>
+                <select
+                  value={team}
+                  onChange={(e) => changeTeam(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-edge-2 bg-[#070D18] px-2.5 text-[12px] font-medium text-slate-100 focus:border-cyan/50 focus:outline-none"
+                  aria-label="Select team to scout"
+                >
+                  {sortedTeams.map((t) => (
+                    <option key={t.team} value={t.team}>
+                      {t.team}
+                      {t.team.startsWith("Cloud9") ? " (self)" : ""}
+                    </option>
+                  ))}
+                </select>
+                <div className="mt-1.5 flex flex-wrap gap-1">
+                  {QUICK_OPPONENTS.map((o) => (
+                    <button key={o} type="button" onClick={() => changeTeam(o)} className={cn("chip !px-1.5 !py-0.5 !text-[8.5px]", team === o ? "chip-on" : "chip-off")}>
+                      {teamDisplay(o)}
+                    </button>
+                  ))}
+                </div>
+              </RailSection>
+
+              <RailSection
+                title="Map"
+                right={
+                  mapId ? (
+                    <button type="button" onClick={() => changeMap(null)} className="font-mono text-[8.5px] uppercase tracking-wider text-cyan-soft/80 hover:text-cyan-soft">
+                      All maps
+                    </button>
+                  ) : undefined
+                }
+              >
+                <div className="flex flex-wrap gap-1">
+                  {teamMaps.map((m) => (
+                    <button key={m} type="button" onClick={() => changeMap(m)} className={cn("chip !px-2 !py-1 !text-[9px]", mapId === m ? "chip-on" : "chip-off")}>
+                      {mapLabel(m)}
+                    </button>
+                  ))}
+                </div>
+              </RailSection>
+
+              <RailSection title="Side" right={<span className="font-mono text-[8.5px] text-slate-600">{side ? SIDE_LABELS[side] ?? side : "both"}</span>}>
+                <div className="grid grid-cols-3 gap-1">
+                  {[
+                    { id: null as string | null, label: "Both", count: sideCounts.attacker + sideCounts.defender },
+                    { id: "attacker" as string | null, label: "Attack", count: sideCounts.attacker },
+                    { id: "defender" as string | null, label: "Defense", count: sideCounts.defender },
+                  ].map((s) => (
+                    <button
+                      key={s.label}
+                      type="button"
+                      onClick={() => {
+                        setSide(s.id);
+                        setSelectedCell(null);
+                      }}
+                      className={cn(
+                        "rounded-lg border px-1.5 py-1.5 text-center transition-all",
+                        side === s.id ? "border-cyan/50 bg-cyan/10" : "border-edge-2/80 bg-[#0A1220]/60 hover:border-slate-500/60",
+                      )}
+                    >
+                      <span className={cn("block text-[10.5px] font-semibold", side === s.id ? "text-cyan-soft" : "text-slate-300")}>{s.label}</span>
+                      <span className="mt-0.5 block font-mono text-[8px] text-slate-500">{s.count}</span>
+                    </button>
+                  ))}
+                </div>
+              </RailSection>
+
+              <RailSection title="Utility window">
+                <div className="flex flex-wrap gap-1">
+                  <button type="button" onClick={() => setBucket(null)} className={cn("chip !px-2 !py-1 !text-[9px]", bucket === null ? "chip-on" : "chip-off")}>
+                    All
+                  </button>
+                  {BUCKET_ORDER.map((b) => (
+                    <button key={b} type="button" onClick={() => setBucket(bucket === b ? null : b)} className={cn("chip !px-2 !py-1 !text-[9px]", bucket === b ? "chip-on" : "chip-off")}>
+                      {b}
+                    </button>
+                  ))}
+                </div>
+              </RailSection>
+
+              <RailSection title="Utility type">
+                <div className="flex flex-wrap gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCategory(null);
+                      setAbility(null);
+                    }}
+                    className={cn("chip !px-2 !py-1 !text-[9px]", category === null ? "chip-on" : "chip-off")}
+                  >
+                    All
+                  </button>
+                  {CATEGORY_ORDER.map((c) => {
+                    const n = categoryCounts[c] ?? 0;
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => {
+                          setCategory(category === c ? null : c);
+                          setAbility(null);
+                          setSelectedCell(null);
+                        }}
+                        className={cn("chip !px-2 !py-1 !text-[9px]", category === c ? "chip-on" : "chip-off", n === 0 && "opacity-45")}
+                        style={category === c ? { borderColor: `${CATEGORY_COLORS[c]}88`, backgroundColor: `${CATEGORY_COLORS[c]}18`, color: CATEGORY_COLORS[c] } : undefined}
+                      >
+                        <span className="h-1.5 w-1.5 rounded-sm" style={{ backgroundColor: CATEGORY_COLORS[c] }} />
+                        {CATEGORY_LABELS[c].replace(" utility", "")}
+                        <span className="opacity-60">{n}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </RailSection>
+
+              <RailSection title="Ability">
+                <select
+                  value={ability ?? ""}
+                  onChange={(e) => focusAbility(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-edge-2 bg-[#070D18] px-2.5 text-[11.5px] text-slate-200 focus:border-cyan/50 focus:outline-none"
+                  aria-label="Filter by ability"
+                >
+                  <option value="">All abilities ({utilityBase.abilities.length})</option>
+                  {utilityBase.abilities.map((a) => (
+                    <option key={a.ability} value={a.ability}>
+                      {a.abilityLabel} — {a.casts} casts
+                    </option>
+                  ))}
+                </select>
+              </RailSection>
+
+              <RailSection title="Data layer" right={<span className="font-mono text-[8.5px] text-slate-600">{kind === "cast" ? "observed" : "modelled"}</span>}>
+                <div className="grid grid-cols-2 gap-1">
+                  {[
+                    { id: "cast" as const, label: "Cast origins" },
+                    { id: "landing" as const, label: "Inferred landing" },
+                  ].map((k) => (
+                    <button
+                      key={k.id}
+                      type="button"
+                      onClick={() => {
+                        setKind(k.id);
+                        setHeatMode("utility");
+                        setSelectedCell(null);
+                      }}
+                      className={cn(
+                        "rounded-lg border px-2 py-1.5 text-[10px] font-semibold transition-all",
+                        kind === k.id ? "border-amber/50 bg-amber/10 text-amber-soft" : "border-edge-2/80 bg-[#0A1220]/60 text-slate-400 hover:border-slate-500/60",
+                      )}
+                    >
+                      {k.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-[9.5px] leading-relaxed text-slate-600">
+                  Cast origins are observed. Inferred landings are modelled from the ability supplement (position · aim · quality).
+                </p>
+              </RailSection>
+
+              <RailSection title="Map layer">
+                <div className="grid grid-cols-2 gap-1">
+                  {[
+                    { id: "utility" as const, label: "Utility heat" },
+                    { id: "operator" as const, label: "Sniper setup" },
+                  ].map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => {
+                        setHeatMode(m.id);
+                        setSelectedCell(null);
+                      }}
+                      className={cn(
+                        "rounded-lg border px-2 py-1.5 text-[10px] font-semibold transition-all",
+                        heatMode === m.id ? "border-cyan/50 bg-cyan/10 text-cyan-soft" : "border-edge-2/80 bg-[#0A1220]/60 text-slate-400 hover:border-slate-500/60",
+                      )}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+              </RailSection>
+
+              <button
+                type="button"
+                onClick={openSelfScout}
+                className="flex w-full items-center gap-2.5 rounded-xl border border-violet/30 bg-violet/[0.06] px-3 py-2.5 text-left transition-colors hover:border-violet/60"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet/40 bg-violet/15">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 1.8 13 3.8v3.7c0 3-2.1 5.2-5 6.5-2.9-1.3-5-3.5-5-6.5V3.8L8 1.8Z" stroke="#A78BFA" strokeWidth="1.4" strokeLinejoin="round" />
+                    <path d="m5.8 8 1.6 1.6 3-3.2" stroke="#A78BFA" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[11.5px] font-semibold text-violet-soft">Scout Cloud9 ourselves</span>
+                  <span className="block font-mono text-[8.5px] uppercase tracking-wider text-slate-500">what opponents can read</span>
+                </span>
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" className="shrink-0 text-violet-soft/70" aria-hidden="true">
+                  <path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+
+              <div className="rounded-xl border border-edge/70 bg-[#070D19]/60 px-3 py-2.5 font-mono text-[8.5px] leading-relaxed text-slate-500">
+                <div className="text-slate-400">
+                  CORPUS · {GRID_OVERVIEW.coverage.series} series · {GRID_OVERVIEW.coverage.rounds.toLocaleString()} rounds
+                </div>
+                <div className="mt-1">
+                  Cloud9 slice · {GRID_OVERVIEW.cloud9Coverage.series} series · {GRID_OVERVIEW.cloud9Coverage.rounds.toLocaleString()} rounds
+                </div>
+                <div className="mt-1 text-slate-600">Aggregates only — no raw GRID events or player IDs redistributed.</div>
+              </div>
+            </div>
+          </aside>
+
+          {/* CENTER STAGE */}
+          <main className="flex min-h-0 min-w-0 flex-1 flex-col">
+            <div className="flex items-center gap-2 border-b border-edge/70 bg-[#080E1A]/60 px-4 py-2">
+              <span className="chip !border-amber/35 !bg-amber/[0.08] !px-1.5 !py-0.5 !text-[8px] !text-amber-soft">Coach Mode</span>
+              <span className="hidden truncate text-[11px] text-slate-500 sm:block">New here? Pick an opponent, read three plain-language tendencies, get a counter blueprint.</span>
+              <button type="button" onClick={() => setView("coach")} className="ml-auto shrink-0 font-mono text-[9px] font-semibold uppercase tracking-[0.13em] text-amber-soft hover:text-amber-100">
+                Start guided flow →
+              </button>
+            </div>
+
+            <div className="flex min-h-0 flex-1 flex-col gap-3 p-4">
+              {/* Map header */}
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-baseline gap-2">
+                    <h2 className="truncate text-[20px] font-bold leading-none tracking-tight text-white">{teamDisplay(team)}</h2>
+                    <span className="text-[13px] text-slate-500">on</span>
+                    <span className="truncate text-[20px] font-bold leading-none tracking-tight text-cyan-soft">{mapTxt}</span>
+                    {isSelfTeam && <span className="chip !border-violet/40 !bg-violet/10 !px-1.5 !py-0.5 !text-[8px] !text-violet-soft">Self-scout</span>}
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5 font-mono text-[8.5px] uppercase tracking-[0.13em] text-slate-500">
+                    <span>{kind === "cast" ? "Cast origins" : "Inferred landings"}</span>
+                    <span className="text-slate-700">·</span>
+                    <span>{heatMode === "operator" ? "Sniper setup heat" : "Utility placement heat"}</span>
+                    {side && (
+                      <>
+                        <span className="text-slate-700">·</span>
+                        <span className="text-cyan-soft/80">{SIDE_LABELS[side] ?? side}</span>
+                      </>
+                    )}
+                    {bucket && (
+                      <>
+                        <span className="text-slate-700">·</span>
+                        <span className="text-amber-soft/90">{bucket}</span>
+                      </>
+                    )}
+                    {category && (
+                      <>
+                        <span className="text-slate-700">·</span>
+                        <span style={{ color: CATEGORY_COLORS[category] }}>{CATEGORY_LABELS[category] ?? category}</span>
+                      </>
+                    )}
+                  </div>
+                </div>
+                <div className="ml-auto flex items-center gap-2">
+                  <div className="hidden items-center gap-3 rounded-lg border border-edge/70 bg-[#070D19]/70 px-2.5 py-1.5 md:flex">
+                    {[
+                      { label: "Low", color: "#22324d" },
+                      { label: "High", color: heatColor },
+                    ].map((l) => (
+                      <span key={l.label} className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-wider text-slate-500">
+                        <span className="h-2 w-4 rounded-sm" style={{ backgroundColor: l.color }} />
+                        {l.label}
+                      </span>
+                    ))}
+                  </div>
+                  {selectedCell && (
+                    <button type="button" onClick={() => setSelectedCell(null)} className="btn h-8 text-[10.5px]">
+                      Clear cell
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Map */}
+              <div className="relative min-h-0 flex-1">
+                {meta ? (
+                  <div className="mx-auto aspect-square h-full max-h-full">
+                    <RealMapSvg
+                      meta={meta}
+                      utilityRows={utility.rows}
+                      operatorHeat={operator.heat}
+                      mode={heatMode}
+                      color={heatColor}
+                      selectedCell={selectedCell}
+                      onSelectCell={setSelectedCell}
+                    />
+                  </div>
+                ) : (
+                  <div className="flex h-full items-center justify-center rounded-2xl border border-edge bg-[#060B14]">
+                    <div className="text-center">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">All maps selected</div>
+                      <p className="mt-2 max-w-[300px] text-[11.5px] text-slate-500">Pick a map chip on the left to render the placement heatmap, or stay on all maps to read aggregated tendencies in the right panel.</p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Selected cell overlay */}
+                {selectedCell && cellInfo && (
+                  <div className="glass absolute bottom-3 left-3 w-[268px] animate-fade-up rounded-xl p-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="label-caps !text-[8px]">Selected cell</div>
+                        <div className="mt-0.5 text-[13px] font-semibold text-white">{cellInfo.zone}</div>
+                      </div>
+                      <span className="font-mono text-[8.5px] text-slate-500">
+                        x{selectedCell.bx} · y{selectedCell.by}
+                      </span>
+                    </div>
+                    {heatMode === "operator" ? (
+                      cellInfo.heat.length > 0 ? (
+                        <div className="mt-2 space-y-1">
+                          {cellInfo.heat.map((h, i) => (
+                            <div key={i} className="flex items-center gap-2 text-[10.5px]">
+                              <span className="truncate font-medium text-slate-200">{h.player}</span>
+                              <span className="font-mono text-[8.5px] text-slate-500">{h.bucket}</span>
+                              <span className="ml-auto font-mono text-[9.5px] tabular text-crimson-soft">{h.samples} samples</span>
+                            </div>
+                          ))}
+                          <div className="pt-1 font-mono text-[8.5px] text-slate-500">
+                            {cellInfo.samples} sniper damage events in this cell · {operator.totals.samples} in slice
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="mt-2 text-[10.5px] text-slate-500">No sniper damage samples in this cell for the current slice.</p>
+                      )
+                    ) : cellInfo.rows.length > 0 ? (
+                      <div className="mt-2 space-y-1">
+                        {cellInfo.rows.map((r, i) => (
+                          <div key={i} className="flex items-center gap-2 text-[10.5px]">
+                            <span className="h-2 w-2 shrink-0 rounded-sm" style={{ backgroundColor: CATEGORY_COLORS[r.category] ?? "#38BDF8" }} />
+                            <span className="truncate font-medium text-slate-200">{r.abilityLabel}</span>
+                            <span className="truncate font-mono text-[8px] uppercase tracking-wider text-slate-500">
+                              {r.side === "attacker" ? "ATK" : "DEF"} · {r.bucket}
+                            </span>
+                            <span className="ml-auto shrink-0 font-mono text-[9.5px] tabular text-slate-300">{r.casts}</span>
+                          </div>
+                        ))}
+                        <div className="pt-1 font-mono text-[8.5px] leading-relaxed text-slate-500">
+                          {cellInfo.casts} casts in this cell · {cellInfo.rows[0]?.rounds ?? 0} rounds · {cellInfo.rows[0]?.matches ?? 0} matches
+                          {cellInfo.rows[0]?.landingEstimates ? ` · ${cellInfo.rows[0].landingEstimates} landing estimates` : ""}
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="mt-2 text-[10.5px] text-slate-500">No utility rows in this cell for the current slice.</p>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* KPI strip */}
+              <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-5">
+                {[
+                  {
+                    label: heatMode === "operator" ? "Sniper samples" : "Casts in slice",
+                    value: heatMode === "operator" ? operator.totals.samples.toLocaleString() : utility.totals.casts.toLocaleString(),
+                    accent: "text-white",
+                  },
+                  { label: "Rounds with event", value: (heatMode === "operator" ? operator.totals.rounds : utility.totals.roundsWithCast).toLocaleString(), accent: "text-white" },
+                  { label: "Matches", value: (heatMode === "operator" ? operator.totals.matches : utility.totals.matches).toLocaleString(), accent: "text-white" },
+                  {
+                    label: "Attack / Defense rounds",
+                    value: `${denomAtk != null ? denomAtk.toLocaleString() : "—"} / ${denomDef != null ? denomDef.toLocaleString() : "—"}`,
+                    accent: "text-cyan-soft",
+                  },
+                  {
+                    label: heatMode === "operator" ? "Handoffs" : "Inferred landings",
+                    value: (heatMode === "operator" ? operator.handoffTotal : utility.totals.landingEstimates).toLocaleString(),
+                    accent: heatMode === "operator" ? "text-violet-soft" : "text-amber-soft",
+                  },
+                ].map((k) => (
+                  <div key={k.label} className="rounded-xl border border-edge/80 bg-[#0A1220]/70 px-3 py-2">
+                    <div className="truncate font-mono text-[7.5px] uppercase tracking-[0.12em] text-slate-500">{k.label}</div>
+                    <div className={cn("mt-1 font-mono text-[17px] font-bold leading-none tabular", k.accent)}>{k.value}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="shrink-0 text-center font-mono text-[8px] uppercase tracking-[0.16em] text-slate-600">
+                Original schematic floorplan — not official map artwork · aggregate GRID data, no raw events redistributed
+              </div>
+            </div>
+          </main>
+
+          {/* RIGHT INSPECTOR DRAWER */}
+          <aside className="flex w-[384px] shrink-0 flex-col border-l border-edge bg-[#080E1A]/70">
+            <div className="no-scrollbar flex shrink-0 items-center gap-0.5 overflow-x-auto border-b border-edge px-2 pt-2" role="tablist" aria-label="Inspector">
+              {TABS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === t.id}
+                  onClick={() => selectTab(t.id)}
+                  className={cn("relative shrink-0 rounded-t-lg px-2.5 py-2 text-[11px] font-semibold transition-colors", tab === t.id ? "text-white" : "text-slate-500 hover:text-slate-300")}
+                >
+                  {t.label}
+                  {tab === t.id && <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-cyan" />}
+                </button>
+              ))}
+            </div>
+
+            {tab === "brief" && (
+              <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-3.5 py-3.5">
+                <div className="mb-2.5 flex items-center justify-between">
+                  <div>
+                    <div className="label-caps">Scouting brief</div>
+                    <div className="mt-0.5 text-[12.5px] font-semibold text-white">
+                      {teamDisplay(team)} · {mapTxt}
+                    </div>
+                  </div>
+                  <span className="chip border-cyan/30 bg-cyan/[0.08] !text-[8.5px] !text-cyan-soft">{insights.length} tendencies</span>
+                </div>
+                {insights.length === 0 ? (
+                  <div className="rounded-xl border border-edge/70 bg-[#070D19]/70 px-3 py-6 text-center">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">No tendencies for this slice</div>
+                    <p className="mx-auto mt-2 max-w-[260px] text-[11.5px] leading-relaxed text-slate-500">
+                      Try clearing the map filter or picking another opponent. The brief fills from curated cards plus dynamic cards computed from the committed aggregates.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {insights.map((ins) => (
+                      <InsightCard key={ins.id} insight={ins} onClick={focusInsight} />
+                    ))}
+                  </div>
+                )}
+                <div className="mt-3 rounded-xl border border-edge/70 bg-[#070D19]/60 px-3 py-2.5 text-[10.5px] leading-relaxed text-slate-500">
+                  Click a card to slice the map to that tendency. Percentages use observed round denominators; the grey band is the 95% Wilson interval.
+                </div>
+              </div>
+            )}
+
+            {tab === "utility" && (
+              <div className="scroll-thin min-h-0 flex-1 overflow-y-auto">
+                <UtilityPanel profile={utility} kind={kind} team={teamDisplay(team)} mapLabel={mapTxt} onPickAbility={focusAbility} onPickZone={focusZone} />
+              </div>
+            )}
+
+            {tab === "operator" && (
+              <div className="scroll-thin min-h-0 flex-1 overflow-y-auto">
+                <OperatorPanel profile={operator} team={teamDisplay(team)} mapLabel={mapTxt} />
+              </div>
+            )}
+
+            {tab === "self" && (
+              <div className="scroll-thin min-h-0 flex-1 overflow-y-auto">
+                <SelfScoutPanel
+                  mapId={mapId}
+                  onOpenTeam={(t) => {
+                    changeTeam(t);
+                    setTab("brief");
+                  }}
+                  onOpenAnalyst={() => setTab("analyst")}
                 />
               </div>
-              <TimelineScrubber
-                payload={payload}
-                round={selectedRound}
-                currentTime={currentTime}
-                playing={playing}
-                speed={speed}
-                onTimeChange={(t) => {
-                  setPlaying(false);
-                  seekTo(t);
-                }}
-                onTogglePlay={togglePlay}
-                onSpeedChange={setSpeed}
-                onRestart={() => {
-                  setPlaying(false);
-                  seekTo(0);
-                }}
-              />
-            </section>
+            )}
 
-            <RightInspectorDrawer
-              payload={payload}
-              selectedRound={selectedRound}
-              filteredRounds={filteredRounds}
-              filters={filters}
-              activeTab={activeTab}
-              onTabChange={setActiveTab}
-              selectedSequenceId={selectedSequenceId}
-              onSelectSequence={handleSelectSequence}
-              onJump={jumpTo}
-              onSeek={handleSeekFromFeed}
-              counterResult={counterResult}
-              counterSource={counterSource}
-              counterScopeRoundIds={counterScopeRoundIds}
-              placedUtilities={placedUtilities}
-              counterTool={counterTool}
-              counterRadius={counterRadius}
-              onCounterToolChange={handleCounterToolChange}
-              onCounterRadiusChange={setCounterRadius}
-              onRemoveUtility={handleRemoveUtility}
-              onClearUtilities={handleClearUtilities}
-              onQuickSetup={handleQuickSetup}
-              connected={connected}
-            />
-          </main>
-        ) : (
-          <LoadingScreen error={loading ? null : initError} onRetry={() => void initialize()} />
-        )}
-
-        {toast && (
-          <div className={`fixed right-4 top-20 z-[70] flex max-w-[420px] animate-fade-up items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-[11.5px] leading-relaxed shadow-panel backdrop-blur-xl ${toastTone}`} role="status">
-            <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-current text-[9px] font-bold">{toast.kind === "success" ? "✓" : toast.kind === "error" ? "!" : "i"}</span>
-            <span className="min-w-0 flex-1">{toast.msg}</span>
-            <button type="button" onClick={() => setToast(null)} className="ml-1 shrink-0 opacity-60 transition-opacity hover:opacity-100" aria-label="Dismiss notification">
-              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 2.5 7 7m0-7-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-            </button>
-          </div>
-        )}
-      </div>
+            {tab === "analyst" && (
+              <div className="min-h-0 flex-1">
+                <GridAnalystChat team={team} mapId={mapId} connected={connected} />
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
     </div>
   );
-}
-
-// Server-side counter-strat evaluation (kept in a thin wrapper so the API import
-// stays out of the canvas bundle).
-async function evaluateCounterStratClientServer(matchId: string, utilities: PlacedUtility[], roundIds: number[]): Promise<CounterStratResponse> {
-  const { evaluateCounterStrat } = await import("@/lib/api");
-  return evaluateCounterStrat({
-    match_id: matchId,
-    utilities: utilities.map((u) => ({ id: u.id, type: u.type, x: u.x, y: u.y, radius: u.radius, label: u.label })),
-    round_ids: roundIds,
-  });
 }

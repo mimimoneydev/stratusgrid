@@ -7,6 +7,7 @@ import type {
   MatchPayload,
   UploadResponse,
 } from "./types";
+import type { GridAnalystResponse } from "./gridTypes";
 
 const BASE = (process.env.NEXT_PUBLIC_API_URL || "/engine").replace(/\/$/, "");
 
@@ -70,11 +71,11 @@ export function getMatch(matchId: string): Promise<MatchPayload> {
 export function uploadMatch(file: File): Promise<UploadResponse> {
   const form = new FormData();
   form.append("file", file, file.name);
-  return request<UploadResponse>("/api/matches/upload", { method: "POST", body: form }, 60000);
+  return request<UploadResponse>("/api/matches/upload", { method: "POST", body: form }, 150000);
 }
 
 export function importSample(sampleId = "citadel"): Promise<UploadResponse> {
-  return request<UploadResponse>(`/api/samples/${encodeURIComponent(sampleId)}/import`, { method: "POST" }, 60000);
+  return request<UploadResponse>(`/api/samples/${encodeURIComponent(sampleId)}/import`, { method: "POST" }, 150000);
 }
 
 export function queryAnalyst(matchId: string, question: string, roundIds?: number[]): Promise<AnalystResponse> {
@@ -95,4 +96,16 @@ export function evaluateCounterStrat(body: {
   site?: "A" | "B";
 }): Promise<CounterStratResponse> {
   return request<CounterStratResponse>("/api/counter-strat", { method: "POST", body: JSON.stringify(body) }, 12000);
+}
+
+
+export function queryGridAnalyst(question: string, team?: string | null, map?: string | null): Promise<GridAnalystResponse> {
+  return request<GridAnalystResponse>(
+    "/api/grid/analyst/query",
+    {
+      method: "POST",
+      body: JSON.stringify({ question, ...(team ? { team } : {}), ...(map ? { map } : {}) }),
+    },
+    30000,
+  );
 }

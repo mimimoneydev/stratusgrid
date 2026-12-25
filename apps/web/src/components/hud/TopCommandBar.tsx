@@ -250,7 +250,7 @@ export function TopCommandBar({ matches, selectedMatchId, onSelectMatch, health,
   return (
     <>
       <header className="relative z-40 flex h-16 shrink-0 items-center gap-3 border-b border-edge bg-[#080E1A]/85 px-4 backdrop-blur-xl">
-        <Link href="/" className="shrink-0 transition-opacity hover:opacity-90" aria-label="StratusGrid war room">
+        <Link href="/" className="shrink-0 transition-opacity hover:opacity-90" aria-label="StratusGrid scouting room">
           <Wordmark />
         </Link>
 
@@ -278,7 +278,7 @@ export function TopCommandBar({ matches, selectedMatchId, onSelectMatch, health,
                 </span>
                 {selected && (
                   <span className={cn("chip !px-1.5 !py-0.5 !text-[8.5px]", selected.source === "simulated" ? "border-cyan/35 bg-cyan/10 text-cyan-soft" : "border-violet/40 bg-violet/10 text-violet-soft")}>
-                    {selected.source === "simulated" ? "PRO SCRIM" : "UPLOAD"}
+                    {selected.source === "simulated" ? "SANDBOX" : "UPLOAD"}
                   </span>
                 )}
               </span>
@@ -371,6 +371,16 @@ export function TopCommandBar({ matches, selectedMatchId, onSelectMatch, health,
             <span className="hidden sm:inline">Upload GRID JSONL</span>
             <span className="sm:hidden">Upload</span>
           </button>
+
+          <Link href="/" className="btn-ghost h-9 whitespace-nowrap !text-cyan-soft/90">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+              <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+              <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+              <rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor" />
+            </svg>
+            <span className="hidden lg:inline">Scouting Room</span>
+          </Link>
 
           <Link href="/dossier" className={cn("btn-ghost h-9 whitespace-nowrap", pathname === "/dossier" && "bg-white/[0.06] text-cyan-soft")}>
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
