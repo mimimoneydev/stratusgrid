@@ -1,34 +1,60 @@
 # StratusGrid
 
-**High-Altitude Tactical Telemetry & Counter-Strat Engine** — an AI-assisted scouting war room for 5v5 hero-shooter coaches, built for **Category 1 (Tactical FPS Scouting)** and the **Best AI-Powered Workflow Story** bonus at the **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026**.
+**High-Altitude Tactical Telemetry & Counter-Strat War Room** — an AI-assisted scouting suite that turns **official GRID match data** into coach-ready, evidence-cited counter-strats.
 
-StratusGrid turns GRID-style telemetry into a 60 FPS spatial command centre: clustered utility executes, first-duel and sniper sightlines, rotation-velocity flags, a live "What-If" counter-strat evaluator, a grounded round-citing analyst, and a printable pre-match coach dossier.
+Built for **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — Category 1 (Tactical FPS Scouting) and the Best AI-Powered Workflow Story bonus.
 
-![StratusGrid war room](docs/screenshots/war-room.png)
+[![CI](https://github.com/mimimoneydev/stratusgrid/actions/workflows/ci.yml/badge.svg)](https://github.com/mimimoneydev/stratusgrid/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-00AEEF.svg)](LICENSE)
+![Tests](https://img.shields.io/badge/pytest-54%20passed-10B981)
+![E2E](https://img.shields.io/badge/playwright-7%20passed-10B981)
 
-<p>
-  <code>Next.js 15</code> · <code>React 19</code> · <code>React-Konva</code> · <code>Tailwind CSS</code> · <code>FastAPI</code> · <code>DuckDB</code> · <code>NumPy / SciPy</code> · <code>pytest (36 passing)</code> · <code>MIT</code>
-</p>
+---
+
+## What it is
+
+Two surfaces, one codebase:
+
+| Surface | Route | Data | Purpose |
+| --- | --- | --- | --- |
+| **Scouting Room** | `/` | **Official GRID corpus** — 857 series, 42,607 rounds, 13 maps, plus a 28-series Cloud9 self-scout slice | Scout any of 176 teams: utility placement heatmaps, sniper/operator profiler, Cloud9 self-scout, evidence-cited AI analyst and a 3-step Coach Mode |
+| **Synthetic sandbox** | `/war-room` | Deterministic simulated scrims (3 original maps, 24 rounds each) | Interactive what-if counter-strat scoring, 60 FPS React-Konva map, timeline playback, execute choreography, sightlines and rotation velocity |
+
+Plus a printable **Coach Dossier** (`/dossier`) and the interactive **AI Workflow Story** (`/ai-workflow`).
+
+No API keys, no external downloads. The app ships a complete offline snapshot: with the backend stopped, every view still works and the top-right badge reads `SNAPSHOT` instead of `ENGINE LIVE`.
+
+---
+
+## Screenshots
+
+| Scouting Room — official GRID data | Coach Mode — guided counter blueprint |
+| --- | --- |
+| ![Scouting Room](docs/screenshots/scouting-room.png) | ![Coach Mode](docs/screenshots/coach-mode.png) |
+
+| Sniper / Operator profiler | Cloud9 self-scout |
+| --- | --- |
+| ![Sniper profiler](docs/screenshots/sniper-profiler.png) | ![Self-scout](docs/screenshots/self-scout.png) |
+
+| Synthetic sandbox — What-If counter-strat | Print-ready dossier |
+| --- | --- |
+| ![Sandbox](docs/screenshots/counter-strat.png) | ![Dossier](docs/screenshots/dossier-print.png) |
+
+More in [`docs/screenshots/`](docs/screenshots).
 
 ---
 
 ## Why it stands out
 
-- **Zero-friction for judges.** One command with Docker, or two local commands. Three complete 24-round pro-style scrims across three original maps load instantly — no API keys, no external data downloads, no sign-in.
-- **Spatial, not just tabular.** A React-Konva engine renders original vector floorplans with five toggleable layers, a 60 FPS timeline, smooth zoom/pan and a click-to-place counter-strat tool.
-- **Coaching concepts as explicit math.** 4.0s / 220px utility clustering, 180px / 3.5s trade spacing, 6s / 55 px/s rotation velocity, and a transparent 48 / 34 / 18 counter-strat score.
-- **AI that shows its receipts.** Every analyst answer is retrieved from DuckDB first, returns clickable round citations, and works identically with or without an LLM key. The LLM only rewrites an evidence pack.
-- **Real JetBrains footprint.** `.idea/` run configurations for WebStorm and PyCharm, DataGrip DuckDB dialect mapping for the SQL views, and `.junie/guidelines.md` for the coding agent.
-
-| War room | Counter-strat What-If |
-| --- | --- |
-| ![War room](docs/screenshots/war-room.png) | ![Counter-strat](docs/screenshots/counter-strat.png) |
-| **AI coach (grounded, cited)** | **Coach dossier (print-ready)** |
-| ![AI coach](docs/screenshots/ai-coach.png) | ![Dossier](docs/screenshots/dossier.png) |
-| **AI workflow story** | **Live grounded analyst demo** |
-| ![AI workflow](docs/screenshots/ai-workflow.png) | ![AI workflow analyst](docs/screenshots/ai-workflow-analyst.png) |
-
-More screenshots: [`utility-combos.png`](docs/screenshots/utility-combos.png) · [`sightline-matrix.png`](docs/screenshots/sightline-matrix.png) · [`dossier-print.png`](docs/screenshots/dossier-print.png)
+- **Real GRID data first.** Every percentage on the Scouting Room comes from observed rounds in the official starter corpus, with a 95% Wilson confidence interval rendered as an evidence bar. No synthetic numbers are mixed into the real experience.
+- **Both featured blueprints, built on real data.**
+  - *Utility Placement & Ability Analysis* — placement cells per ability, side, timing window and category, placeable-utility priority, and a clear split between **observed cast origins** and **modelled inferred landings**.
+  - *Operator Tendency & Sniper Profiler* — possession / buy rate per holder with CI, best map, handoffs, hold-timing windows, aggressive-vs-passive setup depth and ranked setup zones.
+- **Cloud9 self-scout.** The same engine run on Cloud9 and Cloud9 GC: the habits opponents can read, and how to fix them before the next match.
+- **Grounded AI analyst.** Retrieves aggregates before writing, resolves team / map / player from the question, cites its evidence. `OPENAI_API_KEY` is optional and only rewrites the grounded draft; the deterministic engine answers instantly without it.
+- **Coach Mode.** Three steps for a coach with no analytics background: pick the matchup → read three plain-language tendencies → get a prioritised counter blueprint you can copy.
+- **Sandbox for what-if modelling.** The only place synthetic data lives, clearly labelled, with an interactive counter-strat evaluator that scores user-placed defensive utility against historical executes and sightlines.
+- **Compliant and reproducible.** Aggregates only in git (no raw feeds, player IDs or match IDs), a committed ETL, original schematics, MIT licence, and JetBrains configs for WebStorm, PyCharm, DataGrip, Junie and Air.
 
 ---
 
@@ -38,326 +64,265 @@ More screenshots: [`utility-combos.png`](docs/screenshots/utility-combos.png) ·
 
 ```bash
 docker compose up --build
+# Scouting Room   → http://localhost:3000/
+# Sandbox         → http://localhost:3000/war-room
+# Dossier         → http://localhost:3000/dossier
+# AI Workflow     → http://localhost:3000/ai-workflow
+# API docs        → http://localhost:8000/docs
 ```
-
-| Surface | URL |
-| --- | --- |
-| War room | <http://localhost:3000> |
-| Coach dossier | <http://localhost:3000/dossier> |
-| AI workflow story | <http://localhost:3000/ai-workflow> |
-| Engine API docs (Swagger) | <http://localhost:8000/docs> |
-| Engine health | <http://localhost:8000/api/health> |
-
-The web container proxies `/engine/*` to the engine container over the Compose network. No API key is required. To enable the optional LLM rewrite, export `OPENAI_API_KEY` before `docker compose up`.
 
 ### Option B — local development
 
-Requirements: Python 3.11+ (Docker uses 3.12), Node.js 20.9+.
-
 ```bash
-# Terminal 1 — analytics engine
+# 1. Analytics engine (Python 3.12)
 cd services/engine
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 
-# Terminal 2 — web app
+# 2. Web app (Node 20+, Next.js 15)
 cd apps/web
 npm install
-npm run dev
+npm run dev            # http://localhost:3000
 ```
 
-Open <http://localhost:3000>. Next.js rewrites `/engine/*` to `ENGINE_INTERNAL_URL` (default `http://localhost:8000`), so no CORS setup is needed. If the engine is not running, the UI automatically switches to the embedded offline snapshot and shows an **Offline snapshot** badge — all three matches, every layer, the dossier, and preset analyst answers remain explorable.
+The Next.js app proxies `/engine/*` to the engine at request time using `ENGINE_INTERNAL_URL` (default `http://localhost:8000`). If the engine is not running, everything still works from the embedded snapshots.
 
 ### Optional configuration
 
-Copy `.env.example` to `.env` only if you want to override defaults:
+Copy `.env.example` to `.env` only if you want to override defaults. Everything works with zero configuration.
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `OPENAI_API_KEY` | empty | Optional LLM rewrite for `POST /api/analyst/query`; deterministic synthesis is used when empty or on any failure |
-| `OPENAI_MODEL` | `gpt-4o-mini` | Chat-completions model used for the rewrite |
-| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible base URL |
-| `ENGINE_INTERNAL_URL` | `http://localhost:8000` | Where Next.js proxies `/engine/*` |
-| `NEXT_PUBLIC_API_URL` | empty (same-origin `/engine`) | Point the browser directly at an engine URL instead of the Next proxy |
-| `STRATUSGRID_MAX_UPLOAD_MB` | `30` | GRID JSONL upload limit |
-| `STRATUSGRID_SAMPLE_DIR` | `<repo>/data/samples` | Location of the bundled JSONL sample |
-| `CORS_ORIGINS` | `*` | Comma-separated allowed origins for the engine |
+| Variable | Service | Default | Purpose |
+| --- | --- | --- | --- |
+| `OPENAI_API_KEY` | engine | empty | Optional LLM rewrite of grounded analyst drafts; empty = deterministic engine |
+| `OPENAI_MODEL` / `OPENAI_BASE_URL` | engine | `gpt-4o-mini` / OpenAI | OpenAI-compatible endpoint |
+| `ENGINE_INTERNAL_URL` | web | `http://localhost:8000` | Engine URL used by the `/engine/*` proxy route |
+| `CORS_ORIGINS` | engine | `*` | Allowed browser origins |
+| `STRATUSGRID_MAX_UPLOAD_MB` / `STRATUSGRID_MAX_DECOMPRESSED_MB` | engine | `60` / `300` | Upload safety limits (`.jsonl` or `.jsonl.zst`) |
+
+Hosting instructions (Render blueprint, Fly.io templates, Vercel + engine host): [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ---
 
 ## What you can do in the app
 
-### 1. War room (`/`)
+### 1. Scouting Room (`/`)
 
-A three-zone broadcast-grade command centre:
+- **Top bar** — provenance badge (`OFFICIAL GRID DATA · 857 series · 42,607 rounds · 13 maps · C9 28 series`), **Coach Mode / Analyst Room** toggle, links to Sandbox, Coach Dossier, AI Workflow, and the live/snapshot engine badge.
+- **Left rail** — opponent selector (176 teams, quick picks), map chips, side (Both / Attack / Defense), utility window (`0-20s`, `20-40s`, `40s+`), utility type (placeable, recon, smoke, stall, flash), ability, **Cast origins / Inferred landing** layer, **Utility heat / Sniper setup** map layer, and the **Scout Cloud9 ourselves** shortcut.
+- **Center stage** — original schematic floorplan with a 12×12 placement heatmap, callouts, click-to-inspect cells, legend and KPI strip (casts, rounds, matches, attack/defense round denominators, inferred landings or handoffs).
+- **Inspector tabs**
+  - **Brief** — insight cards ranked by sample: plain-language “So what”, evidence bar with 95% CI, and “How Cloud9 punishes it”. Click a card to slice the map to that tendency.
+  - **Utility** — placeable utility priority, placement zones table, abilities used, and the observed-vs-modelled explanation for the active data layer.
+  - **Sniper** — holders with possession rounds / buy rate and CI, handoffs per map, hold-timing windows, setup depth (forward vs deep) and setup zones.
+  - **Self-scout** — Cloud9 and Cloud9 GC predictability cards with “Fix before next match”.
+  - **AI Analyst** — grounded chat with evidence citations and follow-up questions.
 
-- **Top command bar** — match library dropdown, **Upload GRID JSONL** modal (drag-and-drop file or import the bundled scrim sample), live telemetry badge, and links to the dossier and AI workflow pages.
-- **Left filter rail (280px)** — perspective toggle (`Cloud9 Attack` / `Cloud9 Defense`), buy-tier multi-select (`Pistol`, `Eco`, `Force`, `Bonus`, `Full Buy`), role overlay (`Controller`, `Initiator`, `Sentinel`, `Duelist`), outcome filter (`All`, `C9 Wins`, `Opp Wins`, `Planted`), and a scrollable round log with buy differential, tier matchup, plant/clutch markers, score, W/L and MVP.
-- **Center stage** — React-Konva map with mouse-wheel zoom, drag pan and reset view. Five toggleable layers:
-  1. **Map** — original vector floorplan: walls, cover, sites, elevation zones, teleporters, spawns and architectural callouts.
-  2. **Heat** — Gaussian KDE kill-density or player-presence heatmap, split by team colour, with traded-kill rings.
-  3. **Duels** — first-duel and sniper sightlines, faded for non-selected rounds and highlighted for the active round, with weapon badges and hover tooltips (distance, callout, trade status, spacing score).
-  4. **Utility** — numbered execute choreography (`1 → 2 → 3…`) with AoE rings, connector path, plant-link badge and per-cast hover details.
-  5. **Counter** — click-to-place Defensive Smoke or Counter-Flash; score updates instantly (local preview) and then syncs with `POST /api/counter-strat`.
-- **Timeline scrubber** — `0:00` to `1:40` plus post-plant extension, Play/Pause (`1×`/`2×`), colour-coded kill/utility/plant ticks, spike countdown, phase chip, drag-to-scrub, and keyboard shortcuts (`Space` play/pause, `←/→` ±1s, `Shift+←/→` ±5s, `R` restart, `1/2` speed).
-- **Right inspector (360px)** — five tabs:
-  - **Overview** — round hero, economy split, win-probability swing chart (click a round to jump), six key metrics, and a clickable round story feed.
-  - **Duels** — first-duel split, sniper threats, sightline cards, and a rotation/anchor discipline panel with speed bars against the 55 px/s threshold.
-  - **Combos** — execute sequences for the selected round or filtered slice; selecting a sequence expands the cast timeline and seeks the map.
-  - **Counter** — score gauge, breakdown bars, tool controls, radius slider, Quick setup, per-utility attribution, disrupted sequences, denied sightlines and coaching readout.
-  - **AI** — grounded chat with suggested questions, follow-ups and clickable round citations.
+### 2. Coach Mode (`/` → Coach Mode)
 
-### 2. Coach dossier (`/dossier`)
+1. **Pick the matchup** — search 176 teams, choose a map, see the sample (series, casts, sniper samples, buy rounds, attack/defense round denominators).
+2. **Read three tendencies** — plain-language cards with evidence bars and a hot-zone mini map.
+3. **Counter blueprint** — one prioritised action per tendency, a sample-size check (thin samples flagged *directional only*), and **Copy brief**.
 
-A print-ready pre-match sheet with eight sections: Executive Brief, Three Win Conditions, Opponent Execute Tendencies, Counter-Strat Blueprint (with an SVG map overlay), Sightline & Opening Duel Matrix, Rotation Velocity & Anchor Discipline, Player Scouting Board, and a 24-round appendix. **Print / Save PDF** produces three A4 pages with white margins and no clipped sections.
+### 3. Synthetic sandbox (`/war-room`)
 
-### 3. AI workflow story (`/ai-workflow`)
+Clearly labelled with a banner and a `SANDBOX` badge, and always one click from the Scouting Room. Features: React-Konva map with zoom/pan, five toggleable layers (floorplan, heatmap, sightlines, utility choreography, interactive counter-strat), `0:00 → 1:40 + post-plant` timeline playback at 1×/2×, left filters, right inspector (Brief / Combos / Duels / Rotations / AI), and the **What-If counter-strat** tool. Upload your own GRID JSONL (`.jsonl` or `.jsonl.zst`) to run the sandbox analytics on a real match.
 
-An interactive bonus-track walkthrough: a seven-stage pipeline (Ingest → Warehouse → Spatial → What-If → Retrieve → Synthesize → Decide), a live grounded-analyst demo with an evidence trace, the JetBrains tooling matrix, guardrails, division of labour between AI and humans, and three prompt → artifact → verification receipts. See [`AI_SHOWCASE.md`](AI_SHOWCASE.md) for the long-form story.
+### 4. Coach Dossier (`/dossier`)
+
+A print-ready brief for the sandbox match: executive brief, execute tendencies, counter-strat blueprint with an SVG map, sightline matrix, rotation discipline, round-by-round appendix. Prints to 3 A4 pages with white margins.
+
+### 5. AI Workflow Story (`/ai-workflow`)
+
+Interactive 7-stage evidence pipeline, live grounded-analyst demo with retrieval trace, JetBrains tooling matrix, guardrails and receipts. Companion to [`AI_SHOWCASE.md`](AI_SHOWCASE.md).
+
+---
+
+## Official GRID data pipeline
+
+The official GRID starter corpus lives outside the repository. Its licensed feeds are **not** committed; instead `python -m app.etl_grid` reduces them to an aggregate-only bundle.
+
+| Coverage | Series | Rounds | Maps | Ability casts | Sniper damage events |
+| --- | --- | --- | --- | --- | --- |
+| Official corpus | 857 | 42,607 | 13 | 891,082 | 19,348 |
+| Cloud9 / Cloud9 GC slice | 28 | 1,404 | 12 | 31,588 | 560 |
+
+The round-denominator scan counts **43,032 round-starts** across 857 series and yields **2,361 team-map-side denominators** for **176 teams** (the extraction pipeline reports 42,607 completed rounds; feeds can contain restarted or invalidated rounds).
+
+**Bundle** — `data/real/grid_scouting.json` (mirrored to `apps/web/src/lib/fallback/grid-scouting.json`): utility placement cells (cast + landing), sniper damage cells, sniper possession rows, handoffs, round denominators per team-map-side, curated insight cards, team directory and original schematic metadata. No raw events, player IDs, match IDs or timestamps. See [`data/real/README.md`](data/real/README.md) and [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
+
+**Rebuild the bundle** (needs the starter corpus and the extraction-pipeline aggregate slices):
+
+```bash
+cd services/engine
+python -m app.etl_grid \
+  --starter-dir /path/to/stl-hackathon-2026-grid-starter-full \
+  --aggregates /path/to/aggregates.json /path/to/c9_aggregates.json \
+  --output ../../data/real/grid_scouting.json \
+  --denominators-cache ../../data/real/.round_scan_cache.json
+cp ../../data/real/grid_scouting.json ../../apps/web/src/lib/fallback/grid-scouting.json
+```
+
+**Real-GRID endpoints**
+
+| Method | Path | Returns |
+| --- | --- | --- |
+| `GET` | `/api/grid/overview` | Coverage, maps + schematic metadata, teams, abilities, agents, players, counts |
+| `GET` | `/api/grid/scouting` | The full committed bundle |
+| `GET` | `/api/grid/utility` | Utility placement profile — filters: `team`, `opponent`, `map`, `side`, `category`, `ability`, `bucket`, `agent`, `kind=cast\|landing` |
+| `GET` | `/api/grid/operator` | Sniper profiler — filters: `team`, `opponent`, `map`, `side`, `player`, `bucket` |
+| `GET` | `/api/grid/insights` | Curated + dynamic insight cards — `team`, `map`, `scope`, `limit` |
+| `POST` | `/api/grid/analyst/query` | Grounded answer — `{ question, team?, map? }` → answer, citations, follow-ups, engine, intent, evidence_count, latency_ms |
 
 ---
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph DATA["Telemetry inputs"]
-    GEN["Deterministic generator<br/>3 maps × 24 rounds"]
-    SAMPLE["data/samples<br/>c9_scrim_citadel_grid.jsonl"]
-    UPLOAD["Uploaded GRID JSONL<br/>flattened or raw envelopes"]
-  end
-
-  subgraph ENGINE["FastAPI + DuckDB engine (PyCharm)"]
-    ING["ingest.py<br/>affine normalise → 0..1000"]
-    ANA["analytics.py<br/>DuckDB views + NumPy geometry"]
-    SQL["sql/tactical_views.sql<br/>13 analytical views"]
-    AI["ai_analyst.py<br/>intent → evidence pack → brief"]
-    API["main.py<br/>/api/matches · /upload · /counter-strat · /analyst/query"]
-  end
-
-  subgraph WEB["Next.js 15 war room (WebStorm)"]
-    MAP["React-Konva engine<br/>5 layers + 60 FPS timeline"]
-    HUD["Filter rail · inspector · AI coach"]
-    DOS["/dossier print sheet"]
-    STORY["/ai-workflow story + live demo"]
-  end
-
-  GEN --> ING
-  SAMPLE --> ING
-  UPLOAD --> ING
-  ING --> ANA
-  SQL --> ANA
-  ANA --> API
-  AI --> API
-  API -->|"JSON payloads"| MAP
-  API -->|"analyst / counter"| HUD
-  HUD --> DOS
-  HUD --> STORY
-  GEN -.->|"offline fallback JSON"| HUD
-```
-
-### Repository layout
-
 ```text
 stratusgrid/
-├── .idea/
-│   ├── runConfigurations/
-│   │   ├── Web_Frontend__WebStorm_.xml
-│   │   └── Analytics_Engine__PyCharm_.xml
-│   ├── sqldialects.xml
-│   ├── modules.xml
-│   └── stratusgrid.iml
-├── .junie/
-│   └── guidelines.md
-├── apps/
-│   └── web/                          # Next.js 15 + TypeScript + Tailwind + React-Konva
-│       ├── src/
-│       │   ├── app/
-│       │   │   ├── layout.tsx
-│       │   │   ├── page.tsx          # Main 3-zone Tactical War Room
-│       │   │   ├── dossier/page.tsx  # Printable Pre-Match Coach Dossier
-│       │   │   └── ai-workflow/page.tsx # AI Workflow Story + live analyst
-│       │   ├── components/
-│       │   │   ├── hud/              # TopCommandBar, LeftFilterRail, RightInspectorDrawer, TimelineScrubber
-│       │   │   ├── canvas/           # TacticalMapCanvas + Map/Heatmap/Sightline/Utility/Counter/Player layers
-│       │   │   └── analyst/          # AiCoachChat, WinProbChart, MarkdownBrief
-│       │   └── lib/                  # types.ts, api.ts, analytics.ts, counterStrat.ts, fallbackData.ts + fallback/*.json
-│       ├── Dockerfile
-│       ├── package.json
-│       └── tailwind.config.ts
-├── services/
-│   └── engine/                       # Python 3.12 + FastAPI + DuckDB + NumPy/SciPy
+├── .air/                              # JetBrains Air task briefs
+├── .github/workflows/ci.yml           # pytest · tsc · next build · Playwright
+├── .idea/                             # WebStorm / PyCharm / DataGrip configs
+├── .junie/guidelines.md               # Agent rules and verification gates
+├── apps/web/                          # Next.js 15 · React 19 · TypeScript · Tailwind · React-Konva
+│   ├── e2e/scouting.spec.ts           # Playwright browser smoke suite
+│   ├── playwright.config.ts
+│   └── src/
 │       ├── app/
-│       │   ├── main.py               # FastAPI app, CORS, registry, upload endpoints
-│       │   ├── models.py             # Pydantic v2 schemas + normalisation helpers
-│       │   ├── maps.py               # Original Citadel / Harborline / Foundry floorplans
-│       │   ├── generator.py          # Deterministic 24-round pro scrim generator
-│       │   ├── ingest.py             # GRID JSONL parser, normaliser, envelope adapter
-│       │   ├── analytics.py          # DuckDB warehouse, clustering, sightlines, rotation, counter-strat
-│       │   ├── ai_analyst.py         # Grounded query engine + optional LLM rewrite
-│       │   ├── export_sample.py      # Regenerate the committed JSONL sample
-│       │   └── export_fallback.py    # Regenerate the embedded frontend snapshot
-│       ├── sql/tactical_views.sql    # DataGrip-compatible DuckDB views
-│       ├── tests/test_analytics.py   # 36 pytest checks
-│       ├── requirements.txt
-│       ├── pytest.ini
-│       └── Dockerfile
-├── data/samples/c9_scrim_citadel_grid.jsonl
-├── docs/screenshots/
-├── AI_SHOWCASE.md
-├── docker-compose.yml
-├── LICENSE
-└── README.md
+│       │   ├── page.tsx               # Scouting Room (official GRID data) + Coach Mode
+│       │   ├── war-room/page.tsx      # Synthetic sandbox (React-Konva)
+│       │   ├── dossier/page.tsx       # Printable coach dossier
+│       │   ├── ai-workflow/page.tsx   # Interactive AI workflow story
+│       │   └── engine/[...path]/route.ts  # Runtime proxy → FastAPI (ENGINE_INTERNAL_URL)
+│       ├── components/grid/           # Real-GRID UI: top bar, coach mode, insight card,
+│       │                              #   real map, utility/operator/self-scout panels, analyst
+│       ├── components/canvas/         # Sandbox Konva layers
+│       ├── components/hud/            # Sandbox HUD
+│       ├── components/analyst/        # Sandbox analyst chat + win-prob chart
+│       └── lib/                       # types, api, gridReal (profiles + offline analyst),
+│                                      #   gridTypes, fallback JSON (grid + sandbox)
+├── services/engine/                   # Python 3.12 · FastAPI · DuckDB · pandas · NumPy
+│   ├── app/
+│   │   ├── main.py                    # HTTP API + uploads (incl. .jsonl.zst)
+│   │   ├── grid_real.py               # Real-GRID profiles, insights, grounded analyst
+│   │   ├── etl_grid.py                # Round-denominator scan + bundle assembly
+│   │   ├── export_warehouse.py        # DuckDB file for DataGrip
+│   │   ├── generator.py, ingest.py    # Sandbox telemetry + GRID JSONL adapters
+│   │   ├── analytics.py               # Sequences, sightlines, rotation, counter-strat
+│   │   ├── ai_analyst.py              # Sandbox grounded analyst
+│   │   └── export_sample.py, export_fallback.py
+│   ├── sql/tactical_views.sql         # 13 DuckDB views (DataGrip dialect)
+│   └── tests/                         # 36 sandbox + 18 real-GRID tests
+├── data/
+│   ├── real/grid_scouting.json        # Official GRID aggregate bundle
+│   └── samples/c9_scrim_citadel_grid.jsonl  # Deterministic sandbox sample
+├── deploy/fly/                        # Fly.io templates
+├── docs/                              # methodology, Devpost copy, demo script, deployment, screenshots
+├── render.yaml, docker-compose.yml, LICENSE, README.md, AI_SHOWCASE.md
 ```
 
 ---
 
 ## Analytics definitions
 
-All thresholds live in `services/engine/app/analytics.py` and are covered by tests.
+### Real-GRID layer (`services/engine/app/grid_real.py`, `apps/web/src/lib/gridReal.ts`)
 
-| Concept | Definition |
-| --- | --- |
-| Coordinate normalisation | Raw `(x, y)` → `[0, 1000]²` using each map's affine `raw_bounds`; raw `z` → `Elevated/Heaven` (≥80), `Lower/Underpass` (≤−60) or `Ground`. |
-| Utility Execute Sequence | Same team, same round, casts chained by connected components when `|Δt| ≤ 4.0s` and Euclidean distance `≤ 220px`; clusters need ≥2 casts. Named `Callout Utility -> Callout Utility -> …` (e.g. `A-Main Recon -> A-Heaven Smoke -> A-Site Smoke -> A-Main Flash -> A-Site Flash`). Phases: `execute`, `fake`, `retake`, `setup`. |
-| Sightline matrix | Every first-duel kill and every `Long-Range Sniper` kill becomes a `(killer_x, killer_y) → (victim_x, victim_y)` vector with weapon category, engagement distance, callout and `sightline_kind` (`first_duel`, `sniper`, `both`). |
-| Trade spacing | A kill is `traded` when a surviving teammate of the victim was within `180px` at the moment of death and killed the original killer within `3.5s`. Traded kills score `100`; untraded kills score `0–50` from nearest-teammate spacing. |
-| Rotation velocity | For each defender anchored away from the hit site, measure displacement over the `6.0s` window starting at `max(first opposite-site attacker utility/contact, 5.8s setup settle)`. Flag `over_rotated` when average speed `≥ 55 px/s`. Profiles classify `Early Rotator`, `Aggressive Rotator`, `Mid Flex`, `Disciplined Anchor`, `Sniper Anchor`. |
-| Counter-strat score | `0.48 × execute_disruption + 0.34 × sightline_denial + 0.18 × round_coverage`, 0–100, graded S–F. Execute coverage is length-weighted circle–polyline intersection over historical execute paths; sightline denial is circle–segment coverage over first-duel/sniper vectors. |
-| Win probability | Pre-round from score difference, side and buy differential; post-round from a first-to-13 series DP with neutral future rounds (12–12 = 50%). |
-| Grounded analyst | Intent classification → DuckDB evidence pack → deterministic synthesis; optional LLM rewrite constrained to the evidence and `[Round N]` citations. |
+- **Placement cells** — 12×12 grid (`bx`, `by` ∈ 0…11) with nearest-callout zones from `mapMeta`. `kind = cast` is the observed player position at cast; `kind = landing` is the inferred effect cell from the ability supplement.
+- **Round denominator** — observed `game-started-round` events per `(team, map, side)` from the ETL scan. Shares are `rounds / denominator` with a 95% Wilson interval. When no denominator exists, the UI shows raw `n` and says so.
+- **Sniper buy rate** — `possessionRounds / roundsPlayed` per player-map-side with a 95% Wilson interval; best map by buy rate.
+- **Hold-timing windows** — sniper damage samples bucketed `0–20s`, `20–40s`, `40s+`.
+- **Setup depth** — forward (`by ≥ 6`) vs deep/passive (`by < 6`), share of sniper damage samples.
+- **Category priority for insights** — placeable > operator > recon > stall > smoke > flash; dynamic cards require the group to exist in the bundle.
 
-### Built-in maps
+### Sandbox layer (`services/engine/app/analytics.py`)
 
-| Map | Layout | Highlights |
-| --- | --- | --- |
-| **Citadel** | 3-lane mid-control | A Main / Mid Courtyard / B Main, Heaven positions, Mid Window, connectors |
-| **Harborline** | 2-site split | Sunken Canal (Underpass), Canal Bridge, Market, Overlook, Heaven pods |
-| **Foundry** | Teleporter / rotator | Furnace Pit (Underpass), Crucible, Rail Relay and Crucible Lift teleporters, Smelters |
-
-Every wall, cover box, site, callout, spawn, agent, weapon codename and player handle is original to this project. No third-party artwork, icons, audio or trademarks are used.
+- **Execute sequences** — same-team casts chained when `|Δt| ≤ 4.0s` and distance `≤ 220px` (connected components, ≥ 2 casts).
+- **Trade spacing** — traded when a surviving teammate was within `180px` of the victim at death and killed the killer within `3.5s`.
+- **Sightlines** — every first-duel kill and every long-range sniper kill.
+- **Rotation velocity** — defender displacement over the `6.0s` window from first opposite-site attacker utility/contact; `over_rotated` at `≥ 55 px/s` while anchored on the opposite site.
+- **Counter-strat** — `0.48 × execute_disruption + 0.34 × sightline_denial + 0.18 × round_coverage`, with per-utility-type factors documented in `.junie/guidelines.md`.
+- **Win probability** — pre-round from score/side/buy; post-round from a first-to-13 DP.
 
 ---
 
-## API reference
+## API reference (sandbox + shared)
 
-Base URL: `http://localhost:8000`. Interactive docs at `/docs`.
-
-| Method | Path | Description |
+| Method | Path | Purpose |
 | --- | --- | --- |
-| `GET` | `/api/health` | Service status, matches loaded, event count, DuckDB version, LLM configured flag |
-| `GET` | `/api/matches` | Match library summaries (score, rounds, event count, top opponent execute) |
-| `GET` | `/api/matches/{match_id}` | Full normalised match payload: map, rounds, casts, kills, sightlines, plants, sequences, rotation, trajectories, summary |
-| `POST` | `/api/matches/upload` | Ingest GRID JSONL — multipart `file` field or raw JSONL body; returns `UploadResponse` |
-| `GET` | `/api/samples` | List bundled sample files |
-| `POST` | `/api/samples/{sample_id}/import` | Import the bundled sample through the upload pipeline (`citadel`) |
-| `POST` | `/api/counter-strat` | Evaluate virtual defensive utility against opponent attack rounds |
-| `POST` | `/api/analyst/query` | Grounded tactical analyst with round citations |
+| `GET` | `/api/health` | Service status, matches loaded, event counts, LLM availability |
+| `GET` | `/api/matches` | List loaded matches (simulated + uploaded) |
+| `GET` | `/api/matches/{id}` | Full match payload: map, rounds, kills, casts, sequences, sightlines, rotation, trajectories, summary |
+| `POST` | `/api/matches/upload` | Upload GRID JSONL (raw body or multipart; `.jsonl` or `.jsonl.zst`) |
+| `POST` | `/api/samples/{id}/import` | Import a bundled sandbox sample (`citadel`, `harborline`, `foundry`) |
+| `POST` | `/api/counter-strat` | Evaluate placed defensive utility → score, grade, breakdown, affected sequences/sightlines, recommendations |
+| `POST` | `/api/analyst/query` | Sandbox grounded analyst with `[Round N]` citations |
 
-### Examples
-
-```bash
-# Ask the grounded analyst
-curl -s http://localhost:8000/api/analyst/query \
-  -H 'Content-Type: application/json' \
-  -d '{"match_id":"c9-vs-neb-citadel","question":"Build a counter-strat for their A execute"}' | jq
-
-# Test a counter-strat placement
-curl -s http://localhost:8000/api/counter-strat \
-  -H 'Content-Type: application/json' \
-  -d '{"match_id":"c9-vs-neb-citadel","utilities":[{"type":"smoke","x":185,"y":500,"radius":125},{"type":"flash","x":235,"y":415,"radius":105}]}' | jq '.score, .grade, .breakdown'
-
-# Upload a GRID JSONL file
-curl -s -X POST http://localhost:8000/api/matches/upload \
-  -F 'file=@data/samples/c9_scrim_citadel_grid.jsonl' | jq '.match.id, .ingested_events, .normalized_frames'
-```
+Interactive docs at `http://localhost:8000/docs`.
 
 ---
 
 ## GRID JSONL ingestion
 
-The bundled sample is a GRID-style flattened event stream (one JSON object per line). `match-started` defines teams, players, map template and raw bounds; subsequent events use raw world coordinates, which are affine-normalised on ingest.
-
-```json
-{"type":"match-started","match_id":"c9-vs-neb-citadel","map_id":"citadel","teams":[…],"players":[…],"raw_bounds":{"min_x":-3400,"max_x":3800,"min_y":-3000,"max_y":4200}}
-{"type":"round-started","round":4,"attack_team_id":"c9","defense_team_id":"neb","buy_tier_attack":"Full Buy","buy_tier_defense":"Bonus","loadout_attack":4950,"loadout_defense":4050,"planned_site":"B"}
-{"type":"ability-used","round":4,"t":29.3,"player_id":"c9-quill","team_id":"c9","side":"attack","ability":"Echo Pulse","utility_type":"recon","callout":"B Main","x":…,"y":…,"z":0}
-{"type":"player-killed","round":4,"t":34.2,"killer_id":"c9-kestrel","victim_id":"neb-vortex","weapon":"VK-7 Rifle","weapon_category":"Heavy Rifle","first_duel":true,"x":…,"y":…,"killer_x":…,"killer_y":…}
-{"type":"spike-planted","round":4,"t":38.4,"player_id":"c9-kestrel","team_id":"c9","site":"B","x":…,"y":…}
-{"type":"round-ended","round":4,"t":69.4,"winner_team_id":"c9","end_reason":"spike","planted":true,"site":"B","plant_time":38.4}
-```
-
-- **Accepted event types:** `match-started`, `round-started`, `player-frame`, `ability-used`, `player-killed`, `spike-planted`, `round-ended`. Optional `match-ended` is ignored. Only `player-frame` is optional (trajectories fall back to spawn positions).
-- **Raw GRID envelopes** (`{"occurredAt":…,"events":[…]}` containing `game-started-round`, `player-used-ability`, `player-killed-player`, `player-completed-plantBomb`, `team-won-round`) are supported on a best-effort basis: the first game in a series is mapped onto one of the three original template floorplans (never official artwork), roles/agents/weapon classes are inferred when absent, and the upload response lists warnings.
-- Invalid JSON, missing teams/players, missing `round-ended` events and unsupported schemas return a clean `422` with a human-readable detail message.
-- **Regenerate the bundled sample:** `cd services/engine && python -m app.export_sample`.
-- **Regenerate the offline frontend snapshot:** `cd services/engine && python -m app.export_fallback` (writes `apps/web/src/lib/fallback/*.json` and `fallbackData.ts`).
+- Accepts flattened StratusGrid-style JSONL (see `data/samples/c9_scrim_citadel_grid.jsonl`) and raw GRID envelope JSONL (`occurredAt` + `events[]`, e.g. `game-started-round`, `player-killed-player`, `player-used-ability`, `player-completed-plantBomb`, `team-won-round`).
+- `.jsonl.zst` / `.zst` uploads are decompressed transparently with a safety cap; the first game of a multi-game series file is ingested.
+- Coordinates are affine-normalised onto `[0, 1000] × [0, 1000]` and tagged with elevation (`Ground`, `Elevated/Heaven`, `Lower/Underpass`).
+- Raw GRID envelopes lack map-calibrated positions for every map, so callouts on uploaded real feeds use the closest original template geometry and the payload carries a warning. The Scouting Room does not depend on uploads — it uses the committed aggregate bundle.
 
 ---
 
-## AI workflow & JetBrains tooling
+## JetBrains tooling & AI workflow
 
-StratusGrid's AI story is **evidence first, AI second**. DuckDB views and explicit spatial geometry do the reasoning groundwork; the LLM (optional) only rewrites retrieved evidence into a cited brief; the human coach tests placements, checks cited rounds and makes the final call.
-
-- **9 tactical intents:** `overview`, `utility`, `sightline`, `rotation`, `counter`, `economy`, `plant`, `player`, `site`.
-- **Deterministic fallback:** without `OPENAI_API_KEY`, or on timeout/HTTP error/malformed response, a deterministic synthesis engine produces the same structured, round-cited answer instantly.
-- **Counter answer with proof:** the `counter` intent even runs a simulated smoke + counter-flash placement on the opponent's most repeated execute and reports the projected disruption score.
-- **Full story, prompt receipts and debugging loops:** [`AI_SHOWCASE.md`](AI_SHOWCASE.md).
-
-| Tool | Role | Repository evidence |
+| Tool | Role | Committed artifacts |
 | --- | --- | --- |
-| **WebStorm** | Next.js 15 / React 19 / Konva frontend, Tailwind design system, TypeScript checks, browser verification | `.idea/runConfigurations/Web_Frontend__WebStorm_.xml`, `apps/web/` |
-| **PyCharm** | FastAPI engine, DuckDB analytics, deterministic generator, pytest | `.idea/runConfigurations/Analytics_Engine__PyCharm_.xml`, `services/engine/` |
-| **DataGrip** | DuckDB SQL dialect mapping and 13 analytical views | `.idea/sqldialects.xml`, `services/engine/sql/tactical_views.sql` |
-| **Junie** | Project rules for compliant, deterministic, placeholder-free changes | `.junie/guidelines.md` |
+| **JetBrains Air** | Agent task briefs spanning web + engine | `.air/README.md`, `.air/tasks/*.md` |
+| **WebStorm** | Frontend development and e2e | `.idea/runConfigurations/Web_Frontend__WebStorm_.xml`, `Web_E2E__WebStorm_.xml` |
+| **PyCharm** | Engine, ETL, tests | `.idea/runConfigurations/Analytics_Engine__PyCharm_.xml`, `Engine_Tests__PyCharm_.xml`, `Export_Warehouse__PyCharm_.xml` |
+| **DataGrip** | DuckDB views and bundle inspection | `.idea/sqldialects.xml`, `.idea/dataSources.xml`, `data/warehouse/stratusgrid.duckdb` via `python -m app.export_warehouse` |
+| **Junie** | Repo rules and gates | `.junie/guidelines.md` |
+
+The full AI-powered workflow story, including receipts and real iteration loops, is in [`AI_SHOWCASE.md`](AI_SHOWCASE.md). The interactive version is at `/ai-workflow`.
 
 ---
 
 ## Verification
 
-What was run on the delivered tree:
+| Check | Command | Result |
+| --- | --- | --- |
+| Backend tests | `cd services/engine && pytest -q` | **54 passed** (36 sandbox + 18 real GRID) |
+| TypeScript | `cd apps/web && npx tsc --noEmit` | clean |
+| Production build | `cd apps/web && npm run build` | clean — `/`, `/war-room`, `/dossier`, `/ai-workflow`, `/engine/*` |
+| Browser e2e | `cd apps/web && npm run test:e2e` | **7 passed** (Scouting Room, filters, tabs, analyst, Coach Mode, sandbox label, dossier/workflow) |
+| Offline mode | stop the engine, reload `/` | badge reads `SNAPSHOT`; profiles, Coach Mode, analyst snapshot all work |
+| Dossier print | print `/dossier` to PDF | 3 A4 pages, white margins, verified page by page |
+| CI | `.github/workflows/ci.yml` | engine + web + e2e jobs on every push/PR |
+| Docker | `docker compose up --build` | files provided; not executed in the build sandbox (no Docker daemon) |
 
-```bash
-# Backend
-cd services/engine
-.venv/bin/pytest -q
-# 36 passed
+---
 
-# Frontend
-cd apps/web
-npx tsc --noEmit          # clean
-npm run build
-# Compiled successfully; routes /, /dossier, /ai-workflow prerendered
-```
+## Submission package
 
-The pytest suite covers coordinate normalisation, deterministic generation across all three maps, 24-round / 13–11 structure, 4s/220px clustering connectivity, trade-spacing geometry, rotation flags vs disciplined anchors, DuckDB views, counter-strat scoring and filters, nine analyst intents, sample JSONL equivalence, raw GRID envelope ingestion, upload endpoints and error handling.
-
-Headless browser smoke checks (1440×900, zero console errors) covered:
-
-- War room load, match switching (Citadel → Harborline), perspective toggle (Attack ↔ Defense), timeline playback, all inspector tabs.
-- Quick setup and manual counter-strat placement, engine sync badge, live AI chat with clickable citations.
-- Upload modal → bundled scrim sample import → uploaded match selected.
-- Dossier rendering and print-to-PDF (3 A4 pages, white margins, no clipped sections).
-- AI workflow pipeline interaction and live grounded-analyst demo.
-
-> Docker packaging is provided (`docker-compose.yml` + both Dockerfiles) for one-command launch; the local Python/Node path above is the one exercised during verification.
+- [`docs/DEVPOST_SUBMISSION.md`](docs/DEVPOST_SUBMISSION.md) — ready-to-paste Devpost copy, links table and bonus-track answer.
+- [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) — 2:40 shot-by-shot script with voice-over.
+- [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — data source, ETL, metric definitions, limitations, attribution.
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Render blueprint, Fly.io templates, Vercel + engine host, post-deploy checklist.
+- [`AI_SHOWCASE.md`](AI_SHOWCASE.md) — Best AI-Powered Workflow Story.
 
 ---
 
 ## Determinism, limits & honest assumptions
 
-- The three matches are **deterministic synthetic pro scrims** (fixed seeds), not real team data. The bundled sample is generated from the Citadel seed; `pytest` checks that regenerating and re-ingesting it reproduces the same rounds, kills, casts and sequences.
-- Win probability, player rating and KAST are transparent heuristics intended for scouting storytelling, not betting or official statistics.
-- Real GRID envelope uploads are mapped onto original template floorplans; callouts and geometry therefore reflect the template, not the source map.
-- The LLM rewrite is optional and never required for any feature. When enabled, it is constrained to the evidence pack; the deterministic engine remains the source of record.
-- Docker images were not built in the authoring environment; the Dockerfiles follow standard multi-stage patterns and the Compose healthcheck gates the web container on `/api/health`.
+- **Aggregates, not trajectories.** The real bundle cannot replay paths; playback exists in the sandbox and for uploaded feeds.
+- **12×12 zone bins.** Placement is zone-level, not pixel-level; callouts are nearest-anchor approximations.
+- **Inferred landings are modelled.** They come from the ability supplement and are always labelled as such.
+- **Small samples are flagged.** Coach Mode marks cards with fewer than 8 rounds as *directional only*; Wilson intervals widen.
+- **The sandbox is simulated.** It is labelled everywhere and never mixed with official aggregates.
+- **No live feed.** Pre-match scouting on historical series, not a live overlay.
+- **IDE captures.** JetBrains configs are committed and validated; session recordings of WebStorm/PyCharm/DataGrip/Air are recorded separately on a workstation with those IDEs.
 
 ---
 
 ## License & IP
 
-- **Code:** [MIT License](LICENSE).
-- **Original IP only:** StratusGrid, its three maps, agents, weapon codenames, callouts, icons and UI are original works created for this project. No third-party publisher trademarks, official map artwork, agent portraits, ability icons or licensed telemetry feeds are included or redistributed.
-- **Bundled sample:** `data/samples/c9_scrim_citadel_grid.jsonl` is generated by `services/engine/app/generator.py` from the same deterministic seed used at engine startup.
+- Code: [MIT](LICENSE).
+- StratusGrid is an independent hackathon project, not affiliated with or endorsed by Riot Games, Cloud9, GRID or JetBrains. Sandbox maps, agents, roles and weapon codenames are original; real-data schematics are original vector diagrams with generic architectural callouts.
+- GRID data is used under the hackathon's data terms; only aggregates are redistributed.

@@ -17,6 +17,14 @@ htmlcov/
 *.log
 .playwright-cli/
 .playwright/
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
+apps/web/playwright/.cache/
+
+# Generated DuckDB warehouse for DataGrip (rebuild: python -m app.export_warehouse)
+data/warehouse/
+data/real/.round_scan_cache.json
 
 # OS / editor noise (JetBrains project config IS committed on purpose)
 .DS_Store

@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Web E2E (WebStorm)" type="js.build_tools.npm" factoryName="npm">
+    <package-json value="$PROJECT_DIR$/apps/web/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="test:e2e" />
+    </scripts>
+    <node-interpreter value="project" />
+    <envs>
+      <env name="NEXT_TELEMETRY_DISABLED" value="1" />
+      <env name="E2E_BASE_URL" value="http://127.0.0.1:3000" />
+    </envs>
+    <method v="2" />
+  </configuration>
+</component>
