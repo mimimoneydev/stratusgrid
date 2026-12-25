@@ -1,0 +1,28 @@
+# Fly.io template for the Next.js app.
+# Deploy from the repository root after the engine app exists:
+#   fly launch --config deploy/fly/web.fly.toml --no-deploy
+#   fly deploy . --config deploy/fly/web.fly.toml
+# Then point ENGINE_INTERNAL_URL at the engine's private address:
+#   fly secrets set ENGINE_INTERNAL_URL=http://stratusgrid-engine.internal:8000 -a stratusgrid-web
+app = "stratusgrid-web"
+primary_region = "iad"
+
+[build]
+  dockerfile = "apps/web/Dockerfile"
+
+[env]
+  ENGINE_INTERNAL_URL = "http://stratusgrid-engine.internal:8000"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  interval = "15s"
+  timeout = "5s"
+  grace_period = "20s"
+  method = "GET"
+  path = "/"

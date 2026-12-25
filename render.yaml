@@ -1,0 +1,31 @@
+# Render Blueprint — two Docker services from one repository.
+# New → Blueprint → pick this repo. After deploy, set the web URL in Devpost.
+services:
+  - type: web
+    name: stratusgrid-engine
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./services/engine/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: OPENAI_API_KEY
+        sync: false
+
+  - type: web
+    name: stratusgrid-web
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./apps/web/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      # Internal private-network address of the engine service.
+      # If your Render workspace uses a different internal DNS, replace with the
+      # engine's public https URL.
+      - key: ENGINE_INTERNAL_URL
+        value: http://stratusgrid-engine:8000
