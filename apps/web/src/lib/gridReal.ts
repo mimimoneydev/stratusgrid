@@ -8,7 +8,6 @@ import type {
   GridOperatorHeatRow,
   GridOperatorProfile,
   GridOverview,
-  GridTeamRow,
   GridUtilityProfile,
   GridUtilityRow,
   GridZoneRow,
@@ -613,10 +612,6 @@ export function getGridInsights(team?: string | null, mapId?: string | null, lim
   return rows.slice(0, limit);
 }
 
-export function topInsightForTeam(team: string, mapId?: string | null): GridInsight | null {
-  return getGridInsights(team, mapId, 4)[0] ?? null;
-}
-
 /** Offline deterministic analyst for the real-data page. */
 export function gridOfflineAnswer(question: string, team: string, mapId: string | null): import("./gridTypes").GridAnalystResponse {
   const q = question.toLowerCase();
@@ -672,9 +667,4 @@ export function gridOfflineAnswer(question: string, team: string, mapId: string 
 
 export function teamDisplay(team: string): string {
   return team.replace(/\s*\(\d+\)$/, "");
-}
-
-export function teamOptions(selfScout: boolean): GridTeamRow[] {
-  if (selfScout) return GRID_BUNDLE.teams.filter((t) => t.team.startsWith("Cloud9"));
-  return GRID_BUNDLE.teams;
 }

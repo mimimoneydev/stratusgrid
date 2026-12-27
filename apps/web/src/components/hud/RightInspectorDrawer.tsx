@@ -1,13 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import type {
   CounterStratResponse,
   CounterToolType,
-  ExecuteSequence,
   FilterState,
   InspectorTab,
-  KillEvent,
   MapDefinition,
   MatchPayload,
   PlacedUtility,
@@ -31,7 +29,6 @@ import {
   teamColor,
   teamName,
   teamShort,
-  weaponShort,
 } from "@/lib/analytics";
 import { WinProbChart } from "@/components/analyst/WinProbChart";
 import { AiCoachChat } from "@/components/analyst/AiCoachChat";
@@ -62,7 +59,7 @@ interface Props {
   connected: boolean;
 }
 
-const TABS: { key: InspectorTab; label: string; title: string; icon: React.ReactNode }[] = [
+const TABS: { key: InspectorTab; label: string; title: string; icon: ReactNode }[] = [
   {
     key: "overview",
     label: "Overview",
@@ -156,7 +153,7 @@ function ScopeToggle({ scope, onChange, roundLabel }: { scope: "round" | "slice"
   );
 }
 
-function SectionTitle({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
+function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
     <div className="mb-2 flex items-center justify-between">
       <span className="label-caps !text-slate-400">{children}</span>
@@ -578,7 +575,7 @@ function CombosTab({
                   <div className="border-t border-amber/20 bg-[#070D18]/70 px-3 py-2.5">
                     <div className="mb-1.5 font-mono text-[8.5px] uppercase tracking-[0.12em] text-slate-500">Cast timeline · {teamName(payload, seq.team_id)} {seq.side}</div>
                     <div className="space-y-1.5">
-                      {seq.casts.map((c, i) => (
+                      {seq.casts.map((c) => (
                         <div key={c.id} className="flex items-start gap-2">
                           <span className="mono mt-0.5 w-[34px] shrink-0 text-[9px] tabular text-amber-soft">{fmtClock(c.t)}</span>
                           <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: phaseColor }} />

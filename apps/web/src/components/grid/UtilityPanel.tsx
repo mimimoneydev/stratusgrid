@@ -23,7 +23,6 @@ function ShareBar({ value, color }: { value: number; color: string }) {
 
 export function UtilityPanel({ profile, kind, team, mapLabel, onPickAbility, onPickZone }: Props) {
   const placeables = profile.rows.filter((r) => r.category === "placeable").slice(0, 5);
-  const maxCasts = profile.rows[0]?.casts ?? 1;
 
   if (!profile.rows.length) {
     return (

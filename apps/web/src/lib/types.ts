@@ -19,14 +19,6 @@ export const ROLE_COLORS: Record<Role, string> = {
   Duelist: "#FB7185",
 };
 
-export const TIER_COLORS: Record<BuyTier, string> = {
-  Pistol: "#94A3B8",
-  Eco: "#64748B",
-  Force: "#F59E0B",
-  Bonus: "#A78BFA",
-  "Full Buy": "#00AEEF",
-};
-
 export interface Point {
   x: number;
   y: number;

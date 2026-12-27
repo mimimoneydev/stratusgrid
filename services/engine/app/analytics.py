@@ -9,7 +9,6 @@ rotation velocity windows and the interactive counter-strat evaluator.
 from __future__ import annotations
 
 import math
-import time
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
@@ -23,15 +22,10 @@ from scipy.ndimage import gaussian_filter  # noqa: F401  (used by optional hotsp
 from .maps import (
     get_map,
     nearest_callout,
-    site_at,
     site_center,
     tactical_for,
 )
 from .models import (
-    AnalystQueryRequest,
-    AnalystResponse,
-    BUY_TIERS,
-    Citation,
     CounterSequenceHit,
     CounterSightlineHit,
     CounterStratRequest,
@@ -146,7 +140,6 @@ def polyline_union_coverage(points: list[tuple[float, float]], utilities: list[C
     if total <= 1e-9 or not utilities:
         return 0.0
     samples = max(24, int(total / 4.0))
-    hit = 0
     # Sample uniformly by arc length using NumPy interpolation.
     cum = np.zeros(len(points))
     for i in range(1, len(points)):
@@ -452,7 +445,6 @@ def cluster_utility_sequences(
         grouped[(c.round, c.team_id, c.side)].append(c)
 
     sequences: list[ExecuteSequence] = []
-    map_def = get_map(map_id)
 
     for (round_no, team_id, side), group in grouped.items():
         if len(group) < 2:

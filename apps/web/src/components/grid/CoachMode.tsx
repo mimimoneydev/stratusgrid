@@ -10,7 +10,6 @@ import {
   getGridInsights,
   mapLabel,
   mapMeta,
-  pct,
   teamDisplay,
 } from "@/lib/gridReal";
 import type { GridInsight } from "@/lib/gridTypes";

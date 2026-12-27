@@ -33,7 +33,6 @@ from .maps import (
     nearest_callout,
     raw_bounds_dict,
     site_at,
-    site_center,
 )
 from .models import (
     BUY_TIERS,
@@ -271,9 +270,6 @@ def _finalize_payload(
 ) -> CompiledMatch:
     """Shared tail: build trajectories, summaries, analytics, warehouse."""
     players = match.players
-    team_by_round_attack = {b["round"]: b["attack_team_id"] for b in base_rounds}
-    team_by_round_defense = {b["round"]: b["defense_team_id"] for b in base_rounds}
-
     # ---- Base rounds ------------------------------------------------------
     rounds: list[RoundSummary] = []
     for b in sorted(base_rounds, key=lambda x: x["round"]):

@@ -18,12 +18,10 @@ from __future__ import annotations
 import math
 import random
 from dataclasses import dataclass
-from typing import Any, Iterable
+from typing import Any
 
 from .maps import (
     EXECUTE_CAST_OFFSETS,
-    FAKE_CAST_OFFSETS,
-    TACTICAL,
     elevation_at,
     get_map,
     nearest_callout,
@@ -31,7 +29,6 @@ from .maps import (
     tactical_for,
 )
 from .models import (
-    BUY_TIERS,
     MapDefinition,
     denormalize_axis,
     raw_z_for_elevation,

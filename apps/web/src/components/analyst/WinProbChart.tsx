@@ -11,7 +11,7 @@ interface Props {
 }
 
 export function WinProbChart({ rounds, selectedRound, onSelectRound, height = 148 }: Props) {
-  const gradId = useId().replace(/[:]/g, "");
+  const gradId = useId().replace(/:/g, "");
   const W = 320;
   const H = height;
   const padL = 28;

@@ -20,7 +20,7 @@ import type {
   PlacedUtility,
   RoundSummary,
 } from "@/lib/types";
-import { cn, focusOf, fmtPct, opponentOf } from "@/lib/analytics";
+import { cn, focusOf, opponentOf } from "@/lib/analytics";
 
 interface Props {
   payload: MatchPayload;

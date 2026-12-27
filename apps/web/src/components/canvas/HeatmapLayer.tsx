@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { Circle, Group } from "react-konva";
 import type { HeatmapMode, KillEvent, MatchPayload, Role, Trajectory } from "@/lib/types";
-import { EMERALD, FOCUS_COLOR, hexToRgba, interpolateTrajectory, OPP_COLOR } from "@/lib/analytics";
+import { EMERALD, FOCUS_COLOR, hexToRgba, OPP_COLOR } from "@/lib/analytics";
 
 interface Props {
   payload: MatchPayload;

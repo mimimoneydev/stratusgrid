@@ -2,12 +2,9 @@ import type {
   BuyTier,
   ExecuteSequence,
   FilterState,
-  KillEvent,
   MatchPayload,
   OutcomeFilter,
-  Role,
   RoundSummary,
-  Side,
   Trajectory,
 } from "./types";
 
@@ -15,7 +12,6 @@ export const FOCUS_COLOR = "#00AEEF";
 export const OPP_COLOR = "#F43F5E";
 export const EMERALD = "#10B981";
 export const AMBER = "#F59E0B";
-export const VIOLET = "#8B5CF6";
 
 export function cn(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(" ");
@@ -42,10 +38,6 @@ export function fmtMoney(n: number): string {
 export function fmtDiff(n: number): string {
   if (n === 0) return "$0";
   return `${n > 0 ? "+" : "-"}$${Math.abs(Math.round(n)).toLocaleString("en-US")}`;
-}
-
-export function fmtPct(n: number, digits = 0): string {
-  return `${(n * 100).toFixed(digits)}%`;
 }
 
 export function hexToRgba(hex: string, alpha: number): string {
@@ -135,30 +127,13 @@ export function defaultRoundFor(payload: MatchPayload): RoundSummary {
       r.c9_side === "attack" &&
       payload.sequences.some((s) => s.round === r.round && s.side === "attack" && s.phase === "execute" && s.size >= 5),
   );
-  const preferred = withExecute.find((r) => r.round === 4) ?? withExecute[0] ?? payload.rounds.find((r) => r.c9_side === "attack") ?? payload.rounds[0];
-  return preferred;
+  return withExecute.find((r) => r.round === 4) ?? withExecute[0] ?? payload.rounds.find((r) => r.c9_side === "attack") ?? payload.rounds[0];
 }
 
 export function defaultSequenceFor(payload: MatchPayload, roundNo: number): string | null {
   const seqs = payload.sequences.filter((s) => s.round === roundNo);
   const preferred = seqs.find((s) => s.side === "attack" && s.phase === "execute") ?? seqs.find((s) => s.side === "attack") ?? seqs[0];
   return preferred?.id ?? null;
-}
-
-export function filterKillsByRoles(kills: KillEvent[], roles: Role[]): KillEvent[] {
-  if (roles.length === 0) return [];
-  const set = new Set(roles);
-  return kills.filter((k) => set.has(k.killer_role) || set.has(k.victim_role));
-}
-
-export function filterSequencesByRoles(sequences: ExecuteSequence[], roles: Role[]): ExecuteSequence[] {
-  if (roles.length === 0) return [];
-  const set = new Set(roles);
-  return sequences.filter((s) => s.casts.some((c) => set.has(c.role)));
-}
-
-export function sideLabel(side: Side): string {
-  return side === "attack" ? "Attack" : "Defense";
 }
 
 export function roundTypeLabel(t: string): string {

@@ -1,7 +1,7 @@
 "use client";
 
 import { BUY_TIERS, ROLE_COLORS, ROLES, type BuyTier, type FilterState, type MatchPayload, type OutcomeFilter, type Role, type RoundSummary } from "@/lib/types";
-import { AMBER, buyTierColor, cn, FOCUS_COLOR, fmtDiff, opponentOf, OPP_COLOR } from "@/lib/analytics";
+import { buyTierColor, cn, FOCUS_COLOR, fmtDiff, opponentOf, OPP_COLOR } from "@/lib/analytics";
 import { RoleIcon, SideIcon } from "@/components/RoleIcon";
 
 interface Props {

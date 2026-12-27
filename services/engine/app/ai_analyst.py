@@ -225,7 +225,6 @@ class GroundedAnalyst:
             f"- Site lean: **{top_site}-Site {site_share}%** of tracked executes; first utility lands between **{earliest:.0f}s and {latest:.0f}s**."
         )
         best = top[0]
-        best_rounds = _rounds_from_agg(best["rounds"])
         lines.append(
             f"**Coaching action:** pre-place a smoke on the {best['site']}-Site entry choke and hold a counter-flash for the **{float(best['avg_start']):.0f}s** window — that is the exact timing of \"{best['name']}\"."
         )
@@ -763,7 +762,6 @@ class GroundedAnalyst:
     # -- 8. Site tendencies -------------------------------------------------
 
     def _site(self, question: str, round_ids: list[int] | None) -> dict[str, Any]:
-        p = self.payload
         clause, params = _clause(round_ids)
         sites = self.wh.rows(
             """

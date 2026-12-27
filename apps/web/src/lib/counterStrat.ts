@@ -5,7 +5,6 @@ import type {
   CounterUtility,
   CounterUtilityResult,
   CounterRoundDisruption,
-  KillEvent,
   MatchPayload,
   PlacedUtility,
   Point,

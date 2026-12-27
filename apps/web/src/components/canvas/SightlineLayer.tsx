@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { Circle, Group, Label, Line, Rect, Tag, Text } from "react-konva";
-import type { KillEvent, MatchPayload, Role } from "@/lib/types";
-import { EMERALD, OPP_COLOR, FOCUS_COLOR, teamColor, teamShort, weaponShort } from "@/lib/analytics";
+import type { MatchPayload, Role } from "@/lib/types";
+import { EMERALD, teamColor, teamShort, weaponShort } from "@/lib/analytics";
 
 interface Props {
   payload: MatchPayload;

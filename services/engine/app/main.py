@@ -11,7 +11,6 @@ import os
 import re
 import threading
 import time
-import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -23,7 +22,7 @@ from fastapi.responses import JSONResponse
 
 from . import __version__
 from .ai_analyst import GroundedAnalyst
-from .analytics import TelemetryWarehouse, evaluate_counter_strat
+from .analytics import evaluate_counter_strat
 from .generator import MATCH_SPECS, generate_match_events
 from .grid_real import (
     get_insights as grid_get_insights,
@@ -327,7 +326,7 @@ async def upload_match(request: Request) -> UploadResponse:
     try:
         from .ingest import parse_jsonl
 
-        records = parse_jsonl(data)
+        parse_jsonl(data)  # validation pass; compile_jsonl parses again with normalisation
         probe = compile_jsonl(data)
         base_id = probe.payload.match.id
         unique = registry.unique_id(base_id)

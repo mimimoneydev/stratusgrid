@@ -16,7 +16,6 @@ from fastapi.testclient import TestClient
 
 from app.ai_analyst import GroundedAnalyst
 from app.analytics import (
-    TelemetryWarehouse,
     evaluate_counter_strat,
     segment_circle_fraction,
 )

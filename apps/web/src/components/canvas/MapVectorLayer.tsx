@@ -3,7 +3,7 @@
 import { Group, Line, Rect, Shape, Text } from "react-konva";
 import type Konva from "konva";
 import type { MapDefinition, MapElevation, MapRoom } from "@/lib/types";
-import { AMBER, hexToRgba, VIOLET } from "@/lib/analytics";
+import { hexToRgba } from "@/lib/analytics";
 
 function nativeCtx(ctx: Konva.Context): CanvasRenderingContext2D {
   return (ctx as unknown as { _context: CanvasRenderingContext2D })._context;

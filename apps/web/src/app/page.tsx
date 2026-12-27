@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { GridTopBar, type ScoutingView } from "@/components/grid/GridTopBar";
 import { CoachMode } from "@/components/grid/CoachMode";
 import { InsightCard } from "@/components/grid/InsightCard";
@@ -51,7 +51,7 @@ function pickMapFor(team: string, current: string | null): string | null {
   return pref ?? row.maps[0];
 }
 
-function RailSection({ title, right, children }: { title: string; right?: React.ReactNode; children: React.ReactNode }) {
+function RailSection({ title, right, children }: { title: string; right?: ReactNode; children: ReactNode }) {
   return (
     <section>
       <div className="mb-1.5 flex items-center justify-between">

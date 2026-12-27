@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { StratusMark, Wordmark } from "@/components/StratusMark";
 import { getHealth, getMatch, getMatches } from "@/lib/api";
 import { evaluateCounterStratClient, suggestCounterUtilities } from "@/lib/counterStrat";
@@ -14,13 +14,11 @@ import {
   fmtDiff,
   fmtMoney,
   focusOf,
-  FOCUS_COLOR,
   groupSequences,
   OPP_COLOR,
   opponentOf,
   roundTypeLabel,
   teamShort,
-  weaponShort,
 } from "@/lib/analytics";
 import { FALLBACK_MATCHES, FALLBACK_MATCH_LIST } from "@/lib/fallbackData";
 import { ROLE_COLORS } from "@/lib/types";
@@ -92,7 +90,7 @@ function DossierMapSvg({ payload, sequences, utilities }: { payload: MatchPayloa
   );
 }
 
-function Badge({ children, tone = "slate" }: { children: React.ReactNode; tone?: "slate" | "cyan" | "rose" | "amber" | "emerald" | "violet" }) {
+function Badge({ children, tone = "slate" }: { children: ReactNode; tone?: "slate" | "cyan" | "rose" | "amber" | "emerald" | "violet" }) {
   const tones: Record<string, string> = {
     slate: "border-slate-300 bg-slate-100 text-slate-600",
     cyan: "border-sky-300 bg-sky-50 text-sky-700",
