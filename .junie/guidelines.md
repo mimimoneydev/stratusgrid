@@ -96,7 +96,12 @@ cd services/engine
 .venv/bin/python -m app.export_fallback      # sandbox offline snapshot
 .venv/bin/python -m app.etl_grid ...         # real-GRID aggregate bundle (needs starter corpus)
 .venv/bin/python -m app.export_warehouse     # DuckDB file for DataGrip
+
+# JetBrains headless inspections (WebStorm + PyCharm installed; clears apps/web/.next first)
+scripts/jetbrains/inspect.sh                 # → docs/jetbrains/inspections/{SUMMARY.md,summary.json}
 ```
+
+Do not run WebStorm's inspector on a tree that still contains `apps/web/.next/standalone`: the standalone copy of `package.json` + `node_modules` makes WebStorm resolve `@/*` imports against the copy and report false "unused export" findings. The helper script clears build output first.
 
 Browser smoke checks (Playwright covers 1–7; manual for the rest):
 

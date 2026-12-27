@@ -1,0 +1,153 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/app/models.py</file>
+  <line>3</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/models.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>normalised</highlighted_element>
+  <language>Python</language>
+  <offset>17</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/models.py</file>
+  <line>35</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/models.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>normaliser</highlighted_element>
+  <language>Python</language>
+  <offset>38</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/models.py</file>
+  <line>80</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/models.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>Normalise</highlighted_element>
+  <language>Python</language>
+  <offset>7</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/test_analytics.py</file>
+  <line>3</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_analytics.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>normalisation</highlighted_element>
+  <language>Python</language>
+  <offset>18</offset>
+  <length>13</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>4</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>normalisation</highlighted_element>
+  <language>Python</language>
+  <offset>54</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>164</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>normalised</highlighted_element>
+  <language>Python</language>
+  <offset>27</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>329</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>normalisation</highlighted_element>
+  <language>Python</language>
+  <offset>78</offset>
+  <length>13</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/export_warehouse.py</file>
+  <line>1</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/export_warehouse.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>Materialise</highlighted_element>
+  <language>Python</language>
+  <offset>3</offset>
+  <length>11</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/maps.py</file>
+  <line>452</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/maps.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>normalised</highlighted_element>
+  <language>Python</language>
+  <offset>38</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>6</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>Long sentences (40 words here) are harder to read, according to the research; consider splitting</description>
+  <highlighted_element>feeds.</highlighted_element>
+  <language>Python</language>
+  <offset>70</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>45</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>normalised</highlighted_element>
+  <language>Python</language>
+  <offset>30</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>1</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>normalisation</highlighted_element>
+  <language>Python</language>
+  <offset>41</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>8</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>normalised</highlighted_element>
+  <language>Python</language>
+  <offset>14</offset>
+  <length>10</length>
+</problem>
+</problems>

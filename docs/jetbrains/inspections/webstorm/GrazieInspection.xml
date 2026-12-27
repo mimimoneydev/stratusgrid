@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/components/canvas/MapVectorLayer.tsx</file>
+  <line>34</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/components/canvas/MapVectorLayer.tsx" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>Base plate</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>10</length>
+</problem>
+</problems>

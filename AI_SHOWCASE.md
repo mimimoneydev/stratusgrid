@@ -150,15 +150,17 @@ StratusGrid was built through an AI-native engineering loop: a principal-enginee
 
 | Tool | What it owns | Committed proof |
 | --- | --- | --- |
-| **JetBrains Air** | Self-contained agent task briefs that span both apps | `.air/README.md`, `.air/tasks/01-real-grid-scouting.md`, `02-operator-utility-blueprints.md`, `03-coach-mode-and-verification.md` |
-| **WebStorm** | Next.js 15 App Router, React 19, Tailwind, Playwright e2e | `.idea/runConfigurations/Web_Frontend__WebStorm_.xml`, `Web_E2E__WebStorm_.xml`, `apps/web/` |
-| **PyCharm** | FastAPI engine, DuckDB warehouse, ETL, pytest suite | `.idea/runConfigurations/Analytics_Engine__PyCharm_.xml`, `Engine_Tests__PyCharm_.xml`, `Export_Warehouse__PyCharm_.xml`, `services/engine/` |
+| **JetBrains Air** | Self-contained agent task briefs that span both apps; Air CLI 3.3.0 + bundled Air plugin | `.air/README.md`, `.air/tasks/01-real-grid-scouting.md`, `02-operator-utility-blueprints.md`, `03-coach-mode-and-verification.md` |
+| **WebStorm** | Next.js 15 App Router, React 19, Tailwind, Playwright e2e, headless inspections | `.idea/runConfigurations/Web_Frontend__WebStorm_.xml`, `Web_E2E__WebStorm_.xml`, `docs/jetbrains/inspections/webstorm/`, `docs/screenshots/jetbrains/WebStorm-project.png` |
+| **PyCharm** | FastAPI engine, DuckDB warehouse, ETL, pytest suite, headless inspections | `.idea/runConfigurations/Analytics_Engine__PyCharm_.xml`, `Engine_Tests__PyCharm_.xml`, `Export_Warehouse__PyCharm_.xml`, `docs/jetbrains/inspections/pycharm/` |
 | **DataGrip** | DuckDB dialect mapping, datasource and SQL views | `.idea/sqldialects.xml`, `.idea/dataSources.xml`, `data/warehouse/stratusgrid.duckdb` (via `python -m app.export_warehouse`), `sql/tactical_views.sql` |
-| **Junie** | Repo rules applied before every edit | `.junie/guidelines.md` |
+| **Junie** | Repo rules applied before every edit; `ej-263.2144.30` plugin | `.junie/guidelines.md` |
+
+Installation details, build numbers and first-run state: [`docs/jetbrains/README.md`](docs/jetbrains/README.md).
 
 The Junie guidelines are not decorative. They encode the non-negotiables agents drift on: no third-party IP, no placeholder stubs, coordinates always normalised, thresholds changed only with tests, no raw GRID feeds or identifiers committed, large fallback payloads never inlined as TS literals, and every change gated by pytest + TypeScript + build + Playwright.
 
-> **Honest note on IDE captures.** The `.idea/` run configurations, DataGrip datasource and `.air/` task briefs are committed and validated as XML/YAML, and the DataGrip warehouse export was run to produce a working DuckDB file. Screen recordings of WebStorm, PyCharm, DataGrip and Air sessions are recorded separately on a workstation with those IDEs installed; they are not fabricated here.
+> **JetBrains receipts, not mock-ups.** WebStorm 2026.3.2, PyCharm 2026.3.2 and DataGrip 2026.3.2 (arm64), plus Air CLI 3.3.0 and the Junie plugin, are installed on the build machine. Each IDE's bundled `inspect.sh` ran headlessly against the real projects — raw XML reports and a summary are committed in [`docs/jetbrains/inspections/`](docs/jetbrains/inspections/), with first-launch window captures in [`docs/screenshots/jetbrains/`](docs/screenshots/jetbrains/). Activation and project-trust dialogs are legal/security confirmations and were deliberately left for a human click; [`docs/jetbrains/README.md`](docs/jetbrains/README.md) records the exact state of each IDE.
 
 ### 5.3 Prompt → artifact → verification receipts
 
@@ -190,7 +192,9 @@ These are the moments that make the workflow credible: the AI produced plausible
 
 **Loop 7 — Analyst intent precedence.** “What is Cloud9's most repeated utility setup?” was classified `utility` instead of `self`, and “Where does OXY hold on haven?” fell back to the default opponent. Reordering the intent rules (counter → self → operator → utility) and adding player-handle resolution through sniper possession rows fixed both; the parametrised pytest cases pin the behaviour.
 
-**Loop 8 — Curated denominators vs. the round scan.** Curated insight cards and dynamic cards could disagree on the denominator for the same team-map-side. The ETL now recomputes every utility insight's denominator, percentage and CI from the single round scan, and a test rebuilds the bundle from itself to prove the counts are stable.
+**Loop 8 — JetBrains inspections found real leftovers (and one tooling trap).** WebStorm's first headless inspection of `apps/web` reported 51 findings and PyCharm's first pass on `services/engine` reported 228. The concrete ones were fixed: 20 unused imports, 9 UMD `React.*` references replaced with typed `ReactNode` imports, 6 dead exported helpers, unused locals and a redundant validation parse — re-verified by 54 pytest checks, strict TypeScript, the production build and 7 Playwright tests. Findings dropped to **19** (WebStorm) and **198** (PyCharm); the remainder are intentional patterns or style warnings documented in `docs/jetbrains/inspections/SUMMARY.md`. The trap: after `next build`, WebStorm resolved `@/*` imports against the `output: "standalone"` copy in `.next/standalone` and reported 172 false "unused export" findings. Clearing `.next` before inspecting fixed it, and `scripts/jetbrains/inspect.sh` now does that automatically.
+
+**Loop 9 — Curated denominators vs. the round scan.** Curated insight cards and dynamic cards could disagree on the denominator for the same team-map-side. The ETL now recomputes every utility insight's denominator, percentage and CI from the single round scan, and a test rebuilds the bundle from itself to prove the counts are stable.
 
 Each loop followed the same pattern: **AI proposes → deterministic gate or visual evidence checks → human interprets → targeted fix → regression check.** That is the workflow we are showcasing, not the fantasy of one-shot generation.
 
@@ -215,6 +219,7 @@ Numbers from the shipped bundle and sandbox:
 - **857 series · 42,607 rounds · 13 maps · 891,082 ability casts · 19,348 sniper damage events** in the official corpus; **28 series · 1,404 rounds** in the Cloud9 self-scout slice.
 - **176 teams** scouted; **~2,400** utility placement cells (cast + landing); **~920** sniper damage cells; **~300** possession rows; **~144** handoff rows; **24** curated insight cards plus dynamic cards for any slice.
 - **13 DuckDB analytical views**, **6 real-GRID endpoints**, **5 inspector tabs**, **3-step Coach Mode**, **7 interactive pipeline stages**.
+- **JetBrains inspections:** WebStorm 51 → **19** findings on `apps/web`; PyCharm 228 → **198** on `services/engine`; **4** JetBrains tools installed (WebStorm, PyCharm, DataGrip 2026.3.2 + Air CLI 3.3.0).
 - Sandbox: **3 original maps**, **3 matches**, **24 rounds each**; **31–39 execute sequences**, **36–46 sightlines**, **21–24 flagged over-rotations** per match; Quick setup on the Citadel seed scores **46% projected disruption (Grade C)**.
 - Dossier print: **3 A4 pages**, verified page by page.
 - **0 API keys required**; **0 console errors** in the headless browser runs.

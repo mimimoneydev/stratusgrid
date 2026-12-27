@@ -1,0 +1,36 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/next-env.d.ts</file>
+  <line>3</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/next-env.d.ts" />
+  <problem_class id="JSFileReferences" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file reference</problem_class>
+  <description>&lt;html&gt;Cannot resolve directory &lt;code&gt;&lt;span style=&quot;color:#008000;font-weight:bold;&quot;&gt;.next&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>.next</highlighted_element>
+  <language>JavaScript</language>
+  <offset>23</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/next-env.d.ts</file>
+  <line>3</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/next-env.d.ts" />
+  <problem_class id="JSFileReferences" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file reference</problem_class>
+  <description>&lt;html&gt;Cannot resolve directory &lt;code&gt;&lt;span style=&quot;color:#008000;font-weight:bold;&quot;&gt;types&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>types</highlighted_element>
+  <language>JavaScript</language>
+  <offset>29</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/next-env.d.ts</file>
+  <line>3</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/next-env.d.ts" />
+  <problem_class id="JSFileReferences" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file reference</problem_class>
+  <description>&lt;html&gt;Cannot resolve file &lt;code&gt;&lt;span style=&quot;color:#008000;font-weight:bold;&quot;&gt;routes.d.ts&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>routes.d.ts</highlighted_element>
+  <language>JavaScript</language>
+  <offset>35</offset>
+  <length>11</length>
+</problem>
+</problems>

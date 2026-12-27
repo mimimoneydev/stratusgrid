@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/tests/test_grid_real.py</file>
+  <line>140</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_grid_real.py" />
+  <problem_class id="PyChainedComparisonsInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Too complex chained comparisons</problem_class>
+  <description>Simplify chained comparison</description>
+  <highlighted_element>oxy[&quot;possessionRounds&quot;] &gt; 0 and oxy[&quot;roundsPlayed&quot;] &gt;= oxy[&quot;possessionRounds&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>11</offset>
+  <length>78</length>
+</problem>
+</problems>

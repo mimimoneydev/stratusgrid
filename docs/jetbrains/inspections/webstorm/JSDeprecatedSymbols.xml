@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/components/grid/CoachMode.tsx</file>
+  <line>123</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/components/grid/CoachMode.tsx" />
+  <problem_class id="JSDeprecatedSymbols" severity="WEAK WARNING" attribute_key="DEPRECATED_ATTRIBUTES">Deprecated symbol used</problem_class>
+  <description>Deprecated symbol used, consult docs for better alternative</description>
+  <highlighted_element>execCommand</highlighted_element>
+  <language>JavaScript</language>
+  <offset>22</offset>
+  <length>11</length>
+</problem>
+</problems>

@@ -1,0 +1,61 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>835</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyUnusedParameterInspection" severity="WEAK WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused parameter</problem_class>
+  <description>Parameter 'question' value is not used</description>
+  <highlighted_element>question: str</highlighted_element>
+  <language>Python</language>
+  <offset>24</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>835</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyUnusedParameterInspection" severity="WEAK WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused parameter</problem_class>
+  <description>Parameter 'round_ids' value is not used</description>
+  <highlighted_element>round_ids: list[int] | None</highlighted_element>
+  <language>Python</language>
+  <offset>39</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>166</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyUnusedParameterInspection" severity="WEAK WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused parameter</problem_class>
+  <description>Parameter 'app' value is not used</description>
+  <highlighted_element>app: FastAPI</highlighted_element>
+  <language>Python</language>
+  <offset>19</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>266</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="PyUnusedParameterInspection" severity="WEAK WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused parameter</problem_class>
+  <description>Parameter 'source' value is not used</description>
+  <highlighted_element>source: str</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>11</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>848</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyUnusedParameterInspection" severity="WEAK WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused parameter</problem_class>
+  <description>Parameter 'focus_team_id' value is not used</description>
+  <highlighted_element>focus_team_id: str = &quot;c9&quot;</highlighted_element>
+  <language>Python</language>
+  <offset>57</offset>
+  <length>25</length>
+</problem>
+</problems>

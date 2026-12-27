@@ -1,0 +1,58 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>312</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyListCreationInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">List initialization can be replaced with a literal</problem_class>
+  <description>Multi-step list initialization can be replaced with a list literal</description>
+  <highlighted_element>lines = [f&quot;**Opening duels &amp; sightlines — {focus_name} {focus_fd} · {opp_fd} {opp_name}**&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>8</offset>
+  <length>91</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>515</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyListCreationInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">List initialization can be replaced with a literal</problem_class>
+  <description>Multi-step list initialization can be replaced with a list literal</description>
+  <highlighted_element>lines = [f&quot;**Simulated counter-strat — {_team_name(p, target)} attack**&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>8</offset>
+  <length>73</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>604</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyListCreationInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">List initialization can be replaced with a literal</problem_class>
+  <description>Multi-step list initialization can be replaced with a list literal</description>
+  <highlighted_element>lines = [f&quot;**Economy read — {focus_name} vs {opp_name}**&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>8</offset>
+  <length>58</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>680</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyListCreationInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">List initialization can be replaced with a literal</problem_class>
+  <description>Multi-step list initialization can be replaced with a list literal</description>
+  <highlighted_element>lines = [f&quot;**Plant &amp; post-plant picture — {len(rounds)}/{total_rounds} rounds planted ({round(len(ro...</highlighted_element>
+  <language>Python</language>
+  <offset>8</offset>
+  <length>142</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>864</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyListCreationInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">List initialization can be replaced with a literal</problem_class>
+  <description>Multi-step list initialization can be replaced with a list literal</description>
+  <highlighted_element>lines = [f&quot;**Match brief — {focus_name} {s.c9_score}–{s.opp_score} {opp_name} on {p.map.name}**&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>8</offset>
+  <length>97</length>
+</problem>
+</problems>

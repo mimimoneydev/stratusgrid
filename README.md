@@ -217,7 +217,9 @@ stratusgrid/
 │   ├── real/grid_scouting.json        # Official GRID aggregate bundle
 │   └── samples/c9_scrim_citadel_grid.jsonl  # Deterministic sandbox sample
 ├── deploy/fly/                        # Fly.io templates
-├── docs/                              # methodology, Devpost copy, demo script, deployment, screenshots
+├── docs/                              # methodology, Devpost copy, demo script, deployment,
+│                                      #   JetBrains receipts (jetbrains/), screenshots
+├── scripts/jetbrains/inspect.sh       # headless WebStorm + PyCharm inspections → summary.json
 ├── render.yaml, docker-compose.yml, LICENSE, README.md, AI_SHOWCASE.md
 ```
 
@@ -272,15 +274,15 @@ Interactive docs at `http://localhost:8000/docs`.
 
 ## JetBrains tooling & AI workflow
 
-| Tool | Role | Committed artifacts |
-| --- | --- | --- |
-| **JetBrains Air** | Agent task briefs spanning web + engine | `.air/README.md`, `.air/tasks/*.md` |
-| **WebStorm** | Frontend development and e2e | `.idea/runConfigurations/Web_Frontend__WebStorm_.xml`, `Web_E2E__WebStorm_.xml` |
-| **PyCharm** | Engine, ETL, tests | `.idea/runConfigurations/Analytics_Engine__PyCharm_.xml`, `Engine_Tests__PyCharm_.xml`, `Export_Warehouse__PyCharm_.xml` |
-| **DataGrip** | DuckDB views and bundle inspection | `.idea/sqldialects.xml`, `.idea/dataSources.xml`, `data/warehouse/stratusgrid.duckdb` via `python -m app.export_warehouse` |
-| **Junie** | Repo rules and gates | `.junie/guidelines.md` |
+| Tool | Installed locally | Role | Committed artifacts |
+| --- | --- | --- | --- |
+| **JetBrains Air** | Air CLI **3.3.0** (`~/.local/bin/air`) + Air plugin bundled in each 2026.3 IDE | Agent task briefs and agent sessions spanning web + engine | `.air/README.md`, `.air/tasks/*.md` |
+| **WebStorm** | **2026.3.2** (`WS-263.9005.87`, arm64) | Frontend development, headless inspections, e2e | `.idea/runConfigurations/Web_Frontend__WebStorm_.xml`, `Web_E2E__WebStorm_.xml` |
+| **PyCharm** | **2026.3.2** (`PY-263.9005.85`, arm64) | Engine, ETL, tests, headless inspections | `.idea/runConfigurations/Analytics_Engine__PyCharm_.xml`, `Engine_Tests__PyCharm_.xml`, `Export_Warehouse__PyCharm_.xml` |
+| **DataGrip** | **2026.3.2** (`DB-263.9005.88`, arm64) | DuckDB views and bundle inspection | `.idea/sqldialects.xml`, `.idea/dataSources.xml`, `data/warehouse/stratusgrid.duckdb` via `python -m app.export_warehouse` |
+| **Junie** | `ej-263.2144.30` plugin + repo rules | Repo rules and gates | `.junie/guidelines.md` |
 
-The full AI-powered workflow story, including receipts and real iteration loops, is in [`AI_SHOWCASE.md`](AI_SHOWCASE.md). The interactive version is at `/ai-workflow`.
+Installation details, first-run status and the raw inspection receipts are in [`docs/jetbrains/README.md`](docs/jetbrains/README.md). The full AI-powered workflow story, including receipts and real iteration loops, is in [`AI_SHOWCASE.md`](AI_SHOWCASE.md). The interactive version is at `/ai-workflow`.
 
 ---
 
@@ -294,6 +296,7 @@ The full AI-powered workflow story, including receipts and real iteration loops,
 | Browser e2e | `cd apps/web && npm run test:e2e` | **7 passed** (Scouting Room, filters, tabs, analyst, Coach Mode, sandbox label, dossier/workflow) |
 | Offline mode | stop the engine, reload `/` | badge reads `SNAPSHOT`; profiles, Coach Mode, analyst snapshot all work |
 | Dossier print | print `/dossier` to PDF | 3 A4 pages, white margins, verified page by page |
+| JetBrains inspections | `scripts/jetbrains/inspect.sh` | WebStorm **51 → 19** findings on `apps/web`; PyCharm **228 → 198** on `services/engine` (raw XML in `docs/jetbrains/inspections/`) |
 | CI | `.github/workflows/ci.yml` | engine + web + e2e jobs on every push/PR |
 | Docker | `docker compose up --build` | files provided; not executed in the build sandbox (no Docker daemon) |
 
@@ -317,7 +320,7 @@ The full AI-powered workflow story, including receipts and real iteration loops,
 - **Small samples are flagged.** Coach Mode marks cards with fewer than 8 rounds as *directional only*; Wilson intervals widen.
 - **The sandbox is simulated.** It is labelled everywhere and never mixed with official aggregates.
 - **No live feed.** Pre-match scouting on historical series, not a live overlay.
-- **IDE captures.** JetBrains configs are committed and validated; session recordings of WebStorm/PyCharm/DataGrip/Air are recorded separately on a workstation with those IDEs.
+- **JetBrains IDEs.** WebStorm, PyCharm, DataGrip 2026.3.2 and Air CLI 3.3.0 are installed on the build machine; headless inspections and DataGrip's warehouse export run without a GUI. First-run activation/trust dialogs and GUI screen recordings need one human click-through — see [`docs/jetbrains/README.md`](docs/jetbrains/README.md) for the exact state and screenshots.
 
 ---
 

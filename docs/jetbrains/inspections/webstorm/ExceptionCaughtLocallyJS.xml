@@ -1,0 +1,84 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/components/analyst/AiCoachChat.tsx</file>
+  <line>140</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/components/analyst/AiCoachChat.tsx" />
+  <problem_class id="ExceptionCaughtLocallyJS" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Exception used for local control-flow</problem_class>
+  <description>'throw' of exception caught locally</description>
+  <highlighted_element>throw</highlighted_element>
+  <language>JavaScript</language>
+  <offset>22</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/src/app/war-room/page.tsx</file>
+  <line>151</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/app/war-room/page.tsx" />
+  <problem_class id="ExceptionCaughtLocallyJS" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Exception used for local control-flow</problem_class>
+  <description>'throw' of exception caught locally</description>
+  <highlighted_element>throw</highlighted_element>
+  <language>JavaScript</language>
+  <offset>21</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/app/war-room/page.tsx</file>
+  <line>180</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/app/war-room/page.tsx" />
+  <problem_class id="ExceptionCaughtLocallyJS" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Exception used for local control-flow</problem_class>
+  <description>'throw' of exception caught locally</description>
+  <highlighted_element>throw</highlighted_element>
+  <language>JavaScript</language>
+  <offset>18</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/src/components/grid/GridAnalystChat.tsx</file>
+  <line>82</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/components/grid/GridAnalystChat.tsx" />
+  <problem_class id="ExceptionCaughtLocallyJS" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Exception used for local control-flow</problem_class>
+  <description>'throw' of exception caught locally</description>
+  <highlighted_element>throw</highlighted_element>
+  <language>JavaScript</language>
+  <offset>22</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/src/lib/api.ts</file>
+  <line>45</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/lib/api.ts" />
+  <problem_class id="ExceptionCaughtLocallyJS" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Exception used for local control-flow</problem_class>
+  <description>'throw' of exception caught locally</description>
+  <highlighted_element>throw</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/src/app/dossier/page.tsx</file>
+  <line>126</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/app/dossier/page.tsx" />
+  <problem_class id="ExceptionCaughtLocallyJS" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Exception used for local control-flow</problem_class>
+  <description>'throw' of exception caught locally</description>
+  <highlighted_element>throw</highlighted_element>
+  <language>JavaScript</language>
+  <offset>19</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/app/dossier/page.tsx</file>
+  <line>152</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/app/dossier/page.tsx" />
+  <problem_class id="ExceptionCaughtLocallyJS" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Exception used for local control-flow</problem_class>
+  <description>'throw' of exception caught locally</description>
+  <highlighted_element>throw</highlighted_element>
+  <language>JavaScript</language>
+  <offset>13</offset>
+  <length>5</length>
+</problem>
+</problems>

@@ -31,7 +31,12 @@ data/real/.round_scan_cache.json
 Thumbs.db
 .idea/workspace.xml
 .idea/shelf/
+# Nested .idea folders created when an IDE is opened on a sub-project
+apps/**/.idea/
+services/**/.idea/
+data/**/.idea/
 .idea/httpRequests/
 .idea/tasks.xml
+.idea/dataSources/
 *.iml.bak
 .vscode/

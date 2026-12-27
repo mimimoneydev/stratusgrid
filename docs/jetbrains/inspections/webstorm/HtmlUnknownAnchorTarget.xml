@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/app/ai-workflow/page.tsx</file>
+  <line>409</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/app/ai-workflow/page.tsx" />
+  <problem_class id="HtmlUnknownAnchorTarget" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved fragment in a link</problem_class>
+  <description>Cannot resolve anchor #live-analyst</description>
+  <highlighted_element>live-analyst</highlighted_element>
+  <language>TypeScript JSX</language>
+  <offset>24</offset>
+  <length>12</length>
+</problem>
+</problems>

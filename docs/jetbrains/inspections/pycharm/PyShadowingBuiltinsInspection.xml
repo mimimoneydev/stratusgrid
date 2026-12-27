@@ -1,0 +1,59 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>254</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingBuiltinsInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing built-in names</problem_class>
+  <description>Shadows built-in name 'credits'</description>
+  <highlighted_element>credits</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>261</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingBuiltinsInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing built-in names</problem_class>
+  <description>Shadows built-in name 'credits'</description>
+  <highlighted_element>credits</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>410</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyShadowingBuiltinsInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing built-in names</problem_class>
+  <description>Shadows built-in name 'map'</description>
+  <highlighted_element>map</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>425</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyShadowingBuiltinsInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing built-in names</problem_class>
+  <description>Shadows built-in name 'map'</description>
+  <highlighted_element>map</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>434</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyShadowingBuiltinsInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing built-in names</problem_class>
+  <description>Shadows built-in name 'map'</description>
+  <highlighted_element>map</highlighted_element>
+  <language>Python</language>
+  <offset>43</offset>
+  <length>3</length>
+</problem>
+</problems>

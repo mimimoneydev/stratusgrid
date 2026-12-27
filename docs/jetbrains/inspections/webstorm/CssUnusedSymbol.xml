@@ -1,0 +1,14 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/src/app/globals.css</file>
+  <line>95</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/app/globals.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector chip-on is never used</description>
+  <highlighted_element>.chip-on</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>8</length>
+</problem></problems>

@@ -1,0 +1,25 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/app/globals.css</file>
+  <line>196</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/app/globals.css" />
+  <problem_class id="CssUnresolvedCustomProperty" severity="ERROR" attribute_key="ERRORS_ATTRIBUTES">Unresolved custom property</problem_class>
+  <description>Cannot resolve &lt;code&gt;--fill&lt;/code&gt; custom property</description>
+  <highlighted_element>--fill</highlighted_element>
+  <language>CSS</language>
+  <offset>49</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/app/globals.css</file>
+  <line>196</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/app/globals.css" />
+  <problem_class id="CssUnresolvedCustomProperty" severity="ERROR" attribute_key="ERRORS_ATTRIBUTES">Unresolved custom property</problem_class>
+  <description>Cannot resolve &lt;code&gt;--fill&lt;/code&gt; custom property</description>
+  <highlighted_element>--fill</highlighted_element>
+  <language>CSS</language>
+  <offset>75</offset>
+  <length>6</length>
+</problem>
+</problems>

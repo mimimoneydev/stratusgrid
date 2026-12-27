@@ -1,0 +1,492 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>796</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 't' from outer scope</description>
+  <highlighted_element>t</highlighted_element>
+  <language>Python</language>
+  <offset>32</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>799</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'idx' from outer scope</description>
+  <highlighted_element>idx</highlighted_element>
+  <language>Python</language>
+  <offset>29</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>799</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 't' from outer scope</description>
+  <highlighted_element>t</highlighted_element>
+  <language>Python</language>
+  <offset>39</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>804</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'killer_side' from outer scope</description>
+  <highlighted_element>killer_side</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>805</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'killer_idx' from outer scope</description>
+  <highlighted_element>killer_idx</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>806</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'victim_side' from outer scope</description>
+  <highlighted_element>victim_side</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>807</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'victim_idx' from outer scope</description>
+  <highlighted_element>victim_idx</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>808</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 't' from outer scope</description>
+  <highlighted_element>t</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>809</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'weapon' from outer scope</description>
+  <highlighted_element>weapon</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>810</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'category' from outer scope</description>
+  <highlighted_element>category</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>811</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'headshot' from outer scope</description>
+  <highlighted_element>headshot</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>814</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'kp' from outer scope</description>
+  <highlighted_element>kp</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>900</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'w' from outer scope</description>
+  <highlighted_element>w</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>909</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'last_t' from outer scope</description>
+  <highlighted_element>last_t</highlighted_element>
+  <language>Python</language>
+  <offset>22</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>910</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 't' from outer scope</description>
+  <highlighted_element>t</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>912</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 't' from outer scope</description>
+  <highlighted_element>t</highlighted_element>
+  <language>Python</language>
+  <offset>16</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>1100</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'pid' from outer scope</description>
+  <highlighted_element>pid</highlighted_element>
+  <language>Python</language>
+  <offset>26</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>1100</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 't' from outer scope</description>
+  <highlighted_element>t</highlighted_element>
+  <language>Python</language>
+  <offset>31</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>1105</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'slot' from outer scope</description>
+  <highlighted_element>slot</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>1106</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 't' from outer scope</description>
+  <highlighted_element>t</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>1110</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'site' from outer scope</description>
+  <highlighted_element>site</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>1114</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 't' from outer scope</description>
+  <highlighted_element>t</highlighted_element>
+  <language>Python</language>
+  <offset>16</offset>
+  <length>1</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>166</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'app' from outer scope</description>
+  <highlighted_element>app</highlighted_element>
+  <language>Python</language>
+  <offset>19</offset>
+  <length>3</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>314</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'z' from outer scope</description>
+  <highlighted_element>z</highlighted_element>
+  <language>Python</language>
+  <offset>30</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>324</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'a' from outer scope</description>
+  <highlighted_element>a</highlighted_element>
+  <language>Python</language>
+  <offset>63</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>489</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'z' from outer scope</description>
+  <highlighted_element>z</highlighted_element>
+  <language>Python</language>
+  <offset>30</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>571</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'g' from outer scope</description>
+  <highlighted_element>g</highlighted_element>
+  <language>Python</language>
+  <offset>33</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>650</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'card' from outer scope</description>
+  <highlighted_element>card</highlighted_element>
+  <language>Python</language>
+  <offset>16</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>806</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 's' from outer scope</description>
+  <highlighted_element>s</highlighted_element>
+  <language>Python</language>
+  <offset>42</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>807</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 's' from outer scope</description>
+  <highlighted_element>s</highlighted_element>
+  <language>Python</language>
+  <offset>44</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>981</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'c' from outer scope</description>
+  <highlighted_element>c</highlighted_element>
+  <language>Python</language>
+  <offset>46</offset>
+  <length>1</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>223</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 's' from outer scope</description>
+  <highlighted_element>s</highlighted_element>
+  <language>Python</language>
+  <offset>41</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>676</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'k' from outer scope</description>
+  <highlighted_element>k</highlighted_element>
+  <language>Python</language>
+  <offset>31</offset>
+  <length>1</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>456</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'i' from outer scope</description>
+  <highlighted_element>i</highlighted_element>
+  <language>Python</language>
+  <offset>17</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>459</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'i' from outer scope</description>
+  <highlighted_element>i</highlighted_element>
+  <language>Python</language>
+  <offset>16</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>462</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'i' from outer scope</description>
+  <highlighted_element>i</highlighted_element>
+  <language>Python</language>
+  <offset>18</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>462</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'j' from outer scope</description>
+  <highlighted_element>j</highlighted_element>
+  <language>Python</language>
+  <offset>26</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>477</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'cl' from outer scope</description>
+  <highlighted_element>cl</highlighted_element>
+  <language>Python</language>
+  <offset>52</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>477</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'c' from outer scope</description>
+  <highlighted_element>c</highlighted_element>
+  <language>Python</language>
+  <offset>69</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>477</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'c' from outer scope</description>
+  <highlighted_element>c</highlighted_element>
+  <language>Python</language>
+  <offset>91</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>486</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'c' from outer scope</description>
+  <highlighted_element>c</highlighted_element>
+  <language>Python</language>
+  <offset>39</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>570</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'k' from outer scope</description>
+  <highlighted_element>k</highlighted_element>
+  <language>Python</language>
+  <offset>31</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>637</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'k' from outer scope</description>
+  <highlighted_element>k</highlighted_element>
+  <language>Python</language>
+  <offset>29</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>823</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'e' from outer scope</description>
+  <highlighted_element>e</highlighted_element>
+  <language>Python</language>
+  <offset>27</offset>
+  <length>1</length>
+</problem>
+</problems>

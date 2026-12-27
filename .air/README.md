@@ -12,6 +12,17 @@ This folder holds the self-contained task briefs used for agentic work on Stratu
 | **DataGrip** | `services/engine/sql/tactical_views.sql` + `data/warehouse/stratusgrid.duckdb` | `.idea/dataSources.xml`, `.idea/sqldialects.xml` |
 | **Junie** | Applies `.junie/guidelines.md` on every edit and verification gate | `.junie/guidelines.md` |
 
+## Local toolchain (verified on the build machine)
+
+WebStorm 2026.3.2, PyCharm 2026.3.2, DataGrip 2026.3.2 (arm64), Air CLI 3.3.0 and the Junie plugin are installed. Headless inspections and DataGrip's warehouse export work before any GUI login:
+
+```bash
+scripts/jetbrains/inspect.sh              # WebStorm (apps/web) + PyCharm (services/engine) → docs/jetbrains/inspections/
+cd services/engine && python -m app.export_warehouse
+```
+
+Activation / project-trust dialogs and the current state of each IDE are documented in [`docs/jetbrains/README.md`](../docs/jetbrains/README.md).
+
 ## DataGrip quick check
 
 ```bash

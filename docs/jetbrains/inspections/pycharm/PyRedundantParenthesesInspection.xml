@@ -1,0 +1,217 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>191</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(p[0] + o[0] * scale, p[1] + o[1] * scale)</highlighted_element>
+  <language>Python</language>
+  <offset>11</offset>
+  <length>42</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>200</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)</highlighted_element>
+  <language>Python</language>
+  <offset>11</offset>
+  <length>52</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>224</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(500.0, 500.0)</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>226</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(keyframes[0][1], keyframes[0][2])</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>34</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>232</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)</highlighted_element>
+  <language>Python</language>
+  <offset>19</offset>
+  <length>40</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>233</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(keyframes[-1][1], keyframes[-1][2])</highlighted_element>
+  <language>Python</language>
+  <offset>11</offset>
+  <length>36</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>75</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(500.0, 500.0)</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>651</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(card.get(&quot;team&quot;), card.get(&quot;map&quot;), card.get(&quot;ability&quot;), card.get(&quot;bucket&quot;), card.get(&quot;zone&quot;), card....</highlighted_element>
+  <language>Python</language>
+  <offset>19</offset>
+  <length>154</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>88</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(0.0, 0.0)</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>93</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(max(0.0, centre - margin), min(1.0, centre + margin))</highlighted_element>
+  <language>Python</language>
+  <offset>11</offset>
+  <length>54</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>354</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(0, 0, 0, 0)</highlighted_element>
+  <language>Python</language>
+  <offset>19</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>356</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(0, 1, 0, 0)</highlighted_element>
+  <language>Python</language>
+  <offset>19</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>357</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(1, -t[&quot;matches&quot;], -t[&quot;weight&quot;], t[&quot;team&quot;])</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>43</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>254</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(max(5.0, min(995.0, base.x + ox)), max(5.0, min(995.0, base.y + oy)))</highlighted_element>
+  <language>Python</language>
+  <offset>11</offset>
+  <length>70</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>73</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(0.0, 0.0)</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>77</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(0.0, 0.0)</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>79</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(float(xs[0]), float(ys[0]))</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>28</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>82</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(float(xs[last]), float(ys[last]))</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>34</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>86</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyRedundantParenthesesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Redundant parentheses</problem_class>
+  <description>Remove redundant parentheses</description>
+  <highlighted_element>(float(xs[i]) + (float(xs[j]) - float(xs[i])) * u, float(ys[i]) + (float(ys[j]) - float(ys[i])) * u)</highlighted_element>
+  <language>Python</language>
+  <offset>11</offset>
+  <length>100</length>
+</problem>
+</problems>

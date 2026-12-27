@@ -1,0 +1,1344 @@
+{
+  "generatedAt": "2026-12-27T17:11:06Z",
+  "webstorm": {
+    "total": 19,
+    "byInspection": {
+      "ExceptionCaughtLocallyJS": 7,
+      "JSFileReferences": 3,
+      "CssUnresolvedCustomProperty": 2,
+      "CssOverwrittenProperties": 1,
+      "CssUnusedSymbol": 1,
+      "GrazieInspection": 1,
+      "GrazieStyle": 1,
+      "HtmlRequiredTitleElement": 1,
+      "HtmlUnknownAnchorTarget": 1,
+      "JSDeprecatedSymbols": 1
+    },
+    "problems": [
+      {
+        "inspection": "CssOverwrittenProperties",
+        "file": "../../file:/$PROJECT_DIR$/src/app/globals.css",
+        "line": "232",
+        "description": "Property background-color duplicates property background"
+      },
+      {
+        "inspection": "CssUnresolvedCustomProperty",
+        "file": "../../file:/$PROJECT_DIR$/src/app/globals.css",
+        "line": "196",
+        "description": "Cannot resolve <code>--fill</code> custom property"
+      },
+      {
+        "inspection": "CssUnresolvedCustomProperty",
+        "file": "../../file:/$PROJECT_DIR$/src/app/globals.css",
+        "line": "196",
+        "description": "Cannot resolve <code>--fill</code> custom property"
+      },
+      {
+        "inspection": "CssUnusedSymbol",
+        "file": "../../file:/$PROJECT_DIR$/src/app/globals.css",
+        "line": "95",
+        "description": "Selector chip-on is never used"
+      },
+      {
+        "inspection": "ExceptionCaughtLocallyJS",
+        "file": "../../file:/$PROJECT_DIR$/src/components/analyst/AiCoachChat.tsx",
+        "line": "140",
+        "description": "'throw' of exception caught locally"
+      },
+      {
+        "inspection": "ExceptionCaughtLocallyJS",
+        "file": "../../file:/$PROJECT_DIR$/src/app/war-room/page.tsx",
+        "line": "151",
+        "description": "'throw' of exception caught locally"
+      },
+      {
+        "inspection": "ExceptionCaughtLocallyJS",
+        "file": "../../file:/$PROJECT_DIR$/src/app/war-room/page.tsx",
+        "line": "180",
+        "description": "'throw' of exception caught locally"
+      },
+      {
+        "inspection": "ExceptionCaughtLocallyJS",
+        "file": "../../file:/$PROJECT_DIR$/src/components/grid/GridAnalystChat.tsx",
+        "line": "82",
+        "description": "'throw' of exception caught locally"
+      },
+      {
+        "inspection": "ExceptionCaughtLocallyJS",
+        "file": "../../file:/$PROJECT_DIR$/src/lib/api.ts",
+        "line": "45",
+        "description": "'throw' of exception caught locally"
+      },
+      {
+        "inspection": "ExceptionCaughtLocallyJS",
+        "file": "../../file:/$PROJECT_DIR$/src/app/dossier/page.tsx",
+        "line": "126",
+        "description": "'throw' of exception caught locally"
+      },
+      {
+        "inspection": "ExceptionCaughtLocallyJS",
+        "file": "../../file:/$PROJECT_DIR$/src/app/dossier/page.tsx",
+        "line": "152",
+        "description": "'throw' of exception caught locally"
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/src/components/canvas/MapVectorLayer.tsx",
+        "line": "34",
+        "description": "This word is normally spelled as one."
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/e2e/scouting.spec.ts",
+        "line": "94",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "HtmlRequiredTitleElement",
+        "file": "../../file:/$PROJECT_DIR$/src/app/layout.tsx",
+        "line": "22",
+        "description": "Missing required 'title' element"
+      },
+      {
+        "inspection": "HtmlUnknownAnchorTarget",
+        "file": "../../file:/$PROJECT_DIR$/src/app/ai-workflow/page.tsx",
+        "line": "409",
+        "description": "Cannot resolve anchor #live-analyst"
+      },
+      {
+        "inspection": "JSDeprecatedSymbols",
+        "file": "../../file:/$PROJECT_DIR$/src/components/grid/CoachMode.tsx",
+        "line": "123",
+        "description": "Deprecated symbol used, consult docs for better alternative"
+      },
+      {
+        "inspection": "JSFileReferences",
+        "file": "../../file:/$PROJECT_DIR$/next-env.d.ts",
+        "line": "3",
+        "description": "<html>Cannot resolve directory <code><span style=\"color:#008000;font-weight:bold;\">.next</span></code></html>"
+      },
+      {
+        "inspection": "JSFileReferences",
+        "file": "../../file:/$PROJECT_DIR$/next-env.d.ts",
+        "line": "3",
+        "description": "<html>Cannot resolve directory <code><span style=\"color:#008000;font-weight:bold;\">types</span></code></html>"
+      },
+      {
+        "inspection": "JSFileReferences",
+        "file": "../../file:/$PROJECT_DIR$/next-env.d.ts",
+        "line": "3",
+        "description": "<html>Cannot resolve file <code><span style=\"color:#008000;font-weight:bold;\">routes.d.ts</span></code></html>"
+      }
+    ]
+  },
+  "pycharm": {
+    "total": 198,
+    "byInspection": {
+      "PyTypeCheckerInspection": 67,
+      "PyShadowingNamesInspection": 44,
+      "PyRedundantParenthesesInspection": 19,
+      "GrazieStyle": 13,
+      "GrazieInspection": 11,
+      "PyUnresolvedReferencesInspection": 11,
+      "PyUnusedLocalVariableInspection": 8,
+      "PyListCreationInspection": 5,
+      "PyShadowingBuiltinsInspection": 5,
+      "PyUnusedParameterInspection": 5,
+      "PyMethodMayBeStaticInspection": 4,
+      "PyBroadExceptionInspection": 2,
+      "PyProtectedMemberInspection": 2,
+      "PyChainedComparisonsInspection": 1,
+      "PyStringFormatInspection": 1
+    },
+    "problems": [
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/tests/test_analytics.py",
+        "line": "5",
+        "description": "File types are usually capitalized"
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/tests/test_analytics.py",
+        "line": "604",
+        "description": "File types are usually capitalized"
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "3",
+        "description": "File types are usually capitalized"
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "535",
+        "description": "This word is normally spelled with a hyphen."
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/export_sample.py",
+        "line": "1",
+        "description": "File types are usually capitalized"
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "267",
+        "description": "File types are usually capitalized"
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "267",
+        "description": "File types are usually capitalized"
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "367",
+        "description": "File types are usually capitalized"
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "6",
+        "description": "You should probably use 'bin'."
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "1",
+        "description": "File types are usually capitalized"
+      },
+      {
+        "inspection": "GrazieInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "93",
+        "description": "File types are usually capitalized"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/models.py",
+        "line": "3",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/models.py",
+        "line": "35",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/models.py",
+        "line": "80",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/tests/test_analytics.py",
+        "line": "3",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "4",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "164",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "329",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/export_warehouse.py",
+        "line": "1",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/maps.py",
+        "line": "452",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "6",
+        "description": "Long sentences (40 words here) are harder to read, according to the research; consider splitting"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "45",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "1",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "GrazieStyle",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "8",
+        "description": "American English uses '-iz-' in suffixes"
+      },
+      {
+        "inspection": "PyBroadExceptionInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "715",
+        "description": "Too broad exception clause"
+      },
+      {
+        "inspection": "PyBroadExceptionInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "974",
+        "description": "Too broad exception clause"
+      },
+      {
+        "inspection": "PyChainedComparisonsInspection",
+        "file": "../../file:/$PROJECT_DIR$/tests/test_grid_real.py",
+        "line": "140",
+        "description": "Simplify chained comparison"
+      },
+      {
+        "inspection": "PyListCreationInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "312",
+        "description": "Multi-step list initialization can be replaced with a list literal"
+      },
+      {
+        "inspection": "PyListCreationInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "515",
+        "description": "Multi-step list initialization can be replaced with a list literal"
+      },
+      {
+        "inspection": "PyListCreationInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "604",
+        "description": "Multi-step list initialization can be replaced with a list literal"
+      },
+      {
+        "inspection": "PyListCreationInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "680",
+        "description": "Multi-step list initialization can be replaced with a list literal"
+      },
+      {
+        "inspection": "PyListCreationInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "864",
+        "description": "Multi-step list initialization can be replaced with a list literal"
+      },
+      {
+        "inspection": "PyMethodMayBeStaticInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "401",
+        "description": "Method <code>_pick_caster</code> may be 'static'"
+      },
+      {
+        "inspection": "PyMethodMayBeStaticInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "107",
+        "description": "Method <code>_list_item</code> may be 'static'"
+      },
+      {
+        "inspection": "PyMethodMayBeStaticInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "140",
+        "description": "Method <code>_classify</code> may be 'static'"
+      },
+      {
+        "inspection": "PyMethodMayBeStaticInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "935",
+        "description": "Method <code>_llm_rewrite</code> may be 'static'"
+      },
+      {
+        "inspection": "PyProtectedMemberInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/export_fallback.py",
+        "line": "41",
+        "description": "Access to a protected member _list_item of a class"
+      },
+      {
+        "inspection": "PyProtectedMemberInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "258",
+        "description": "Access to a protected member _list_item of a class"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "191",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "200",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "224",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "226",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "232",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "233",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "75",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "651",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "88",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "93",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "354",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "356",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "357",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "254",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "73",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "77",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "79",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "82",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyRedundantParenthesesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "86",
+        "description": "Remove redundant parentheses"
+      },
+      {
+        "inspection": "PyShadowingBuiltinsInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "254",
+        "description": "Shadows built-in name 'credits'"
+      },
+      {
+        "inspection": "PyShadowingBuiltinsInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "261",
+        "description": "Shadows built-in name 'credits'"
+      },
+      {
+        "inspection": "PyShadowingBuiltinsInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "410",
+        "description": "Shadows built-in name 'map'"
+      },
+      {
+        "inspection": "PyShadowingBuiltinsInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "425",
+        "description": "Shadows built-in name 'map'"
+      },
+      {
+        "inspection": "PyShadowingBuiltinsInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "434",
+        "description": "Shadows built-in name 'map'"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "796",
+        "description": "Shadows name 't' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "799",
+        "description": "Shadows name 'idx' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "799",
+        "description": "Shadows name 't' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "804",
+        "description": "Shadows name 'killer_side' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "805",
+        "description": "Shadows name 'killer_idx' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "806",
+        "description": "Shadows name 'victim_side' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "807",
+        "description": "Shadows name 'victim_idx' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "808",
+        "description": "Shadows name 't' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "809",
+        "description": "Shadows name 'weapon' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "810",
+        "description": "Shadows name 'category' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "811",
+        "description": "Shadows name 'headshot' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "814",
+        "description": "Shadows name 'kp' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "900",
+        "description": "Shadows name 'w' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "909",
+        "description": "Shadows name 'last_t' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "910",
+        "description": "Shadows name 't' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "912",
+        "description": "Shadows name 't' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "1100",
+        "description": "Shadows name 'pid' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "1100",
+        "description": "Shadows name 't' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "1105",
+        "description": "Shadows name 'slot' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "1106",
+        "description": "Shadows name 't' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "1110",
+        "description": "Shadows name 'site' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "1114",
+        "description": "Shadows name 't' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "166",
+        "description": "Shadows name 'app' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "314",
+        "description": "Shadows name 'z' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "324",
+        "description": "Shadows name 'a' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "489",
+        "description": "Shadows name 'z' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "571",
+        "description": "Shadows name 'g' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "650",
+        "description": "Shadows name 'card' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "806",
+        "description": "Shadows name 's' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "807",
+        "description": "Shadows name 's' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "981",
+        "description": "Shadows name 'c' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "223",
+        "description": "Shadows name 's' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "676",
+        "description": "Shadows name 'k' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "456",
+        "description": "Shadows name 'i' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "459",
+        "description": "Shadows name 'i' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "462",
+        "description": "Shadows name 'i' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "462",
+        "description": "Shadows name 'j' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "477",
+        "description": "Shadows name 'cl' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "477",
+        "description": "Shadows name 'c' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "477",
+        "description": "Shadows name 'c' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "486",
+        "description": "Shadows name 'c' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "570",
+        "description": "Shadows name 'k' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "637",
+        "description": "Shadows name 'k' from outer scope"
+      },
+      {
+        "inspection": "PyShadowingNamesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "823",
+        "description": "Shadows name 'e' from outer scope"
+      },
+      {
+        "inspection": "PyStringFormatInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "424",
+        "description": "Format spec is not supported for 'UnsafeUnion[float | int, Unknown]' ('object.__format__' only accepts empty string)"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/tests/test_analytics.py",
+        "line": "82",
+        "description": "Expected type 'dict[str, float | int]', got 'dict[str, int]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/tests/test_analytics.py",
+        "line": "84",
+        "description": "Expected type 'dict[str, float | int]', got 'dict[str, int]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/tests/test_analytics.py",
+        "line": "85",
+        "description": "Expected type 'dict[str, float | int]', got 'dict[str, int]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "663",
+        "description": "No overload of 'min' matches the arguments. Argument types: (float | int | None, float). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -> SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "792",
+        "description": "Expected type 'dict[str, float | int | None]', got 'dict[Any, None]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "1090",
+        "description": "Expected type 'str', got 'Any | UnsafeUnion[dict[str, Any], list[dict[str, Any]]]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "1091",
+        "description": "Expected type 'str', got 'Any | UnsafeUnion[dict[str, Any], list[dict[str, Any]]]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "1097",
+        "description": "Expected type 'str', got 'Any | UnsafeUnion[dict[str, Any], list[dict[str, Any]]]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "185",
+        "description": "Expected type '_MiddlewareFactory[**P]', got 'type[CORSMiddleware]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "186",
+        "description": "Unexpected argument (from ParamSpec 'P')"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "187",
+        "description": "Unexpected argument (from ParamSpec 'P')"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "188",
+        "description": "Unexpected argument (from ParamSpec 'P')"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "189",
+        "description": "Unexpected argument (from ParamSpec 'P')"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "370",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "370",
+        "description": "Expected type 'int', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "370",
+        "description": "Expected type 'int', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "371",
+        "description": "'>=' is not supported between 'str | bytes' and 'Literal[6]'"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "382",
+        "description": "Expected type 'int', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "382",
+        "description": "Expected type 'int', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "384",
+        "description": "Expected type 'float | int', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "397",
+        "description": "'+=' is not supported between 'int' and 'str | bytes'"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "398",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "398",
+        "description": "Expected type 'int', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "398",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "399",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "399",
+        "description": "Expected type 'int', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "399",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "402",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "449",
+        "description": "'+=' is not supported between 'int' and 'str | bytes'"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "450",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "450",
+        "description": "Expected type 'int', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "450",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "461",
+        "description": "'+=' is not supported between 'int' and 'str | bytes'"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "462",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "462",
+        "description": "Expected type 'int', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "462",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "471",
+        "description": "Expected type 'str', got 'str | bytes | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "475",
+        "description": "'*' is not supported between 'str | bytes' and 'str | bytes'"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "476",
+        "description": "'*' is not supported between 'str | bytes' and 'str | bytes'"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "492",
+        "description": "No overload of 'sum' matches the arguments. Argument types: (Generator[str | bytes | Unknown, Unknown, None]). Expected one of: (iterable: Iterable[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, 0] | bool], start: int), (iterable: Iterable[_SupportsSumNoDefaultT]), (iterable: Iterable[_AddableT1], start: _AddableT2)"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "505",
+        "description": "No overload of 'sum' matches the arguments. Argument types: (Generator[str | bytes | Unknown, Unknown, None]). Expected one of: (iterable: Iterable[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, 0] | bool], start: int), (iterable: Iterable[_SupportsSumNoDefaultT]), (iterable: Iterable[_AddableT1], start: _AddableT2)"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "508",
+        "description": "No overload of 'sum' matches the arguments. Argument types: (Generator[str | bytes | Unknown, Unknown, None]). Expected one of: (iterable: Iterable[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, 0] | bool], start: int), (iterable: Iterable[_SupportsSumNoDefaultT]), (iterable: Iterable[_AddableT1], start: _AddableT2)"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "509",
+        "description": "No overload of 'sum' matches the arguments. Argument types: (Generator[str | bytes | Unknown, Unknown, None]). Expected one of: (iterable: Iterable[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, 0] | bool], start: int), (iterable: Iterable[_SupportsSumNoDefaultT]), (iterable: Iterable[_AddableT1], start: _AddableT2)"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "782",
+        "description": "Expected type 'str | None', got 'Literal[\"Cloud9\", \"MIBR (2)\"] | str | Sized' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "784",
+        "description": "Expected type 'str | None', got 'Literal[\"Cloud9\", \"MIBR (2)\"] | str | Sized' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "785",
+        "description": "Expected type 'str | None', got 'Literal[\"Cloud9\", \"MIBR (2)\"] | str | Sized' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "60",
+        "description": "No overload of 'int' matches the arguments. Argument types: (_T | list[_T] | Unknown). Expected one of: (x: str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc), (x: str | bytes | bytearray, base: SupportsIndex)"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "123",
+        "description": "Expected type 'list[Citation]', got 'Any | str | list[Unknown] | list[str] | int | dict[Unknown, Unknown]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "128",
+        "description": "Expected type 'str', got 'Any | str | list[Unknown] | list[str] | int | dict[Unknown, Unknown]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "130",
+        "description": "Expected type 'list[str]', got 'str | list[Unknown] | list[str] | Unknown' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "132",
+        "description": "Expected type 'str', got 'Any | str | list[Unknown] | list[str] | int | dict[Unknown, Unknown]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "134",
+        "description": "No overload of 'int' matches the arguments. Argument types: (Any | str | list[Unknown] | list[str] | int | dict[Unknown, Unknown]). Expected one of: (x: str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc), (x: str | bytes | bytearray, base: SupportsIndex)"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "214",
+        "description": "No overload of 'max' matches the arguments. Argument types: (dict[str, int], key=Overload[(key: str, default: None = ..., /) -> int | None, (key: str, default: int, /) -> int, (key: str, default: _T, /) -> int | _T]). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -> SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "470",
+        "description": "No overload of 'max' matches the arguments. Argument types: (dict[str, int], key=Overload[(key: str, default: None = ..., /) -> int | None, (key: str, default: int, /) -> int, (key: str, default: _T, /) -> int | _T]). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -> SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "116",
+        "description": "'+' is not supported between 'str' and 'float | int'"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "116",
+        "description": "'/' is not supported between 'str' and 'Literal[2]'"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "116",
+        "description": "'+' is not supported between 'str' and 'float | int'"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/etl_grid.py",
+        "line": "116",
+        "description": "'/' is not supported between 'str' and 'Literal[2]'"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "697",
+        "description": "Expected type 'float | int', got 'float | int | None' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "710",
+        "description": "Expected type 'str', got 'str | None' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "916",
+        "description": "Expected type 'str', got 'str | None' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "955",
+        "description": "Expected type 'str', got 'str | None' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "1055",
+        "description": "Expected type 'str', got 'str | None' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "1132",
+        "description": "Expected type 'str', got 'str | None' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "384",
+        "description": "Expected type 'ExtensionArray | ndarray[tuple[Any, ...], dtype[Any]] | Index | Series | SequenceNotStr[Unknown] | range | None', got 'list[Literal[\"round_no\", \"player_id\", \"player_name\", \"team_id\", \"role\", \"anchor_site\", \"hit_site\", \"trigger_t\", \"trigger_kind\", \"trigger_callout\", \"displacement_px\", \"avg_speed_px_s\", \"over_rotated\", \"threshold_px_s\", \"delay_s\"]]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "388",
+        "description": "Expected type 'ExtensionArray | ndarray[tuple[Any, ...], dtype[Any]] | Index | Series | SequenceNotStr[Unknown] | range | None', got 'list[Literal[\"player_id\", \"player_name\", \"team_id\", \"role\", \"anchor_site\", \"rounds_evaluated\", \"avg_speed_px_s\", \"max_speed_px_s\", \"over_rotation_count\", \"over_rotation_rate\", \"label\"]]' instead"
+      },
+      {
+        "inspection": "PyTypeCheckerInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "492",
+        "description": "No overload of 'max' matches the arguments. Argument types: (dict[str, int], key=Overload[(key: str, default: None = ..., /) -> int | None, (key: str, default: int, /) -> int, (key: str, default: _T, /) -> int | _T]). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -> SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "749",
+        "description": "Unresolved attribute reference 'lower' for class 'Sized'"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "749",
+        "description": "Unresolved attribute reference 'startswith' for class 'Sized'"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "773",
+        "description": "Member 'Sized' of 'Literal[\"Cloud9\", \"MIBR (2)\"] | str | Sized' does not have attribute 'startswith'"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "787",
+        "description": "Member 'Sized' of 'Literal[\"Cloud9\", \"MIBR (2)\"] | str | Sized' does not have attribute 'startswith'"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "806",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "806",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/grid_real.py",
+        "line": "806",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "130",
+        "description": "Member 'int' of 'Any | str | list[Unknown] | list[str] | int | dict[Unknown, Unknown]' does not have attribute '__getitem__'"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/export_warehouse.py",
+        "line": "61",
+        "description": "Member 'None' of 'tuple[Any, ...] | None' does not have attribute '__getitem__'"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "335",
+        "description": "Cannot find reference '[' in 'Never'"
+      },
+      {
+        "inspection": "PyUnresolvedReferencesInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "336",
+        "description": "Cannot find reference '[' in 'Never'"
+      },
+      {
+        "inspection": "PyUnusedLocalVariableInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "518",
+        "description": "Local variable 'off' value is not used"
+      },
+      {
+        "inspection": "PyUnusedLocalVariableInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "627",
+        "description": "Local variable 'planted' value is not used"
+      },
+      {
+        "inspection": "PyUnusedLocalVariableInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "628",
+        "description": "Local variable 'end_reason' value is not used"
+      },
+      {
+        "inspection": "PyUnusedLocalVariableInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "781",
+        "description": "Local variable 'side_team' value is not used"
+      },
+      {
+        "inspection": "PyUnusedLocalVariableInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/generator.py",
+        "line": "790",
+        "description": "Local variable 'round_type' value is not used"
+      },
+      {
+        "inspection": "PyUnusedLocalVariableInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "270",
+        "description": "Local variable 'data' value is not used"
+      },
+      {
+        "inspection": "PyUnusedLocalVariableInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "367",
+        "description": "Local variable 'player_index' value is not used"
+      },
+      {
+        "inspection": "PyUnusedLocalVariableInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "509",
+        "description": "Local variable 'target' value is not used"
+      },
+      {
+        "inspection": "PyUnusedParameterInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "835",
+        "description": "Parameter 'question' value is not used"
+      },
+      {
+        "inspection": "PyUnusedParameterInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ai_analyst.py",
+        "line": "835",
+        "description": "Parameter 'round_ids' value is not used"
+      },
+      {
+        "inspection": "PyUnusedParameterInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/main.py",
+        "line": "166",
+        "description": "Parameter 'app' value is not used"
+      },
+      {
+        "inspection": "PyUnusedParameterInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/ingest.py",
+        "line": "266",
+        "description": "Parameter 'source' value is not used"
+      },
+      {
+        "inspection": "PyUnusedParameterInspection",
+        "file": "../../file:/$PROJECT_DIR$/app/analytics.py",
+        "line": "848",
+        "description": "Parameter 'focus_team_id' value is not used"
+      }
+    ]
+  }
+}

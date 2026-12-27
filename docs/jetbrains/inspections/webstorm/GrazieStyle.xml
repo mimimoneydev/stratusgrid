@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/e2e/scouting.spec.ts</file>
+  <line>94</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/e2e/scouting.spec.ts" />
+  <problem_class id="GrazieStyle" severity="STYLE_SUGGESTION" attribute_key="TEXT_STYLE_SUGGESTION">Style</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>prioritised</highlighted_element>
+  <language>JavaScript</language>
+  <offset>30</offset>
+  <length>11</length>
+</problem>
+</problems>

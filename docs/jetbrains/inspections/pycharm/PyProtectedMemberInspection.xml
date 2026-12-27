@@ -1,0 +1,26 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/app/export_fallback.py</file>
+  <line>41</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/export_fallback.py" />
+  <problem_class id="PyProtectedMemberInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Accessing a protected member of a class or a module</problem_class>
+  <description>Access to a protected member _list_item of a class</description>
+  <highlighted_element>reg._list_item</highlighted_element>
+  <language>Python</language>
+  <offset>21</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>258</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyProtectedMemberInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Accessing a protected member of a class or a module</problem_class>
+  <description>Access to a protected member _list_item of a class</description>
+  <highlighted_element>registry._list_item</highlighted_element>
+  <language>Python</language>
+  <offset>14</offset>
+  <length>19</length>
+</problem>
+</problems>

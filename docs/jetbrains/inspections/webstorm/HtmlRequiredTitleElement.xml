@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/app/layout.tsx</file>
+  <line>22</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/app/layout.tsx" />
+  <problem_class id="HtmlRequiredTitleElement" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing required 'title' element</problem_class>
+  <description>Missing required 'title' element</description>
+  <highlighted_element>head</highlighted_element>
+  <language>XML</language>
+  <offset>7</offset>
+  <length>4</length>
+</problem>
+</problems>

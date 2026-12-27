@@ -1,0 +1,747 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/tests/test_analytics.py</file>
+  <line>82</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_analytics.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'dict[str, float | int]', got 'dict[str, int]' instead</description>
+  <highlighted_element>bounds</highlighted_element>
+  <language>Python</language>
+  <offset>34</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/test_analytics.py</file>
+  <line>84</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_analytics.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'dict[str, float | int]', got 'dict[str, int]' instead</description>
+  <highlighted_element>bounds</highlighted_element>
+  <language>Python</language>
+  <offset>37</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/test_analytics.py</file>
+  <line>85</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_analytics.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'dict[str, float | int]', got 'dict[str, int]' instead</description>
+  <highlighted_element>bounds</highlighted_element>
+  <language>Python</language>
+  <offset>37</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>663</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'min' matches the arguments. Argument types: (float | int | None, float). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)</description>
+  <highlighted_element>(plant_t, 82.0)</highlighted_element>
+  <language>Python</language>
+  <offset>25</offset>
+  <length>15</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>792</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'dict[str, float | int | None]', got 'dict[Any, None]' instead</description>
+  <highlighted_element>{p[&quot;id&quot;]: None for p in att + deff}</highlighted_element>
+  <language>Python</language>
+  <offset>46</offset>
+  <length>35</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>1090</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'Any | UnsafeUnion[dict[str, Any], list[dict[str, Any]]]' instead</description>
+  <highlighted_element>defuser[&quot;id&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>47</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>1091</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'Any | UnsafeUnion[dict[str, Any], list[dict[str, Any]]]' instead</description>
+  <highlighted_element>defuser[&quot;id&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>32</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/generator.py</file>
+  <line>1097</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/generator.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'Any | UnsafeUnion[dict[str, Any], list[dict[str, Any]]]' instead</description>
+  <highlighted_element>defuser[&quot;id&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>22</offset>
+  <length>13</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>185</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type '_MiddlewareFactory[**P]', got 'type[CORSMiddleware]' instead</description>
+  <highlighted_element>CORSMiddleware</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>186</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Unexpected argument (from ParamSpec 'P')</description>
+  <highlighted_element>allow_origins=_origins or [&quot;*&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>31</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>187</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Unexpected argument (from ParamSpec 'P')</description>
+  <highlighted_element>allow_credentials=False</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>23</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>188</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Unexpected argument (from ParamSpec 'P')</description>
+  <highlighted_element>allow_methods=[&quot;*&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>19</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/main.py</file>
+  <line>189</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/main.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Unexpected argument (from ParamSpec 'P')</description>
+  <highlighted_element>allow_headers=[&quot;*&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>370</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;map&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>29</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>370</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'int', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;bx&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>39</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>370</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'int', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;by&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>48</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>371</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>'&gt;=' is not supported between 'str | bytes' and 'Literal[6]'</description>
+  <highlighted_element>&gt;=</highlighted_element>
+  <language>Python</language>
+  <offset>42</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>382</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'int', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;possessionRounds&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>27</offset>
+  <length>21</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>382</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'int', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;roundsPlayed&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>50</offset>
+  <length>17</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>384</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'float | int', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;buyRate&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>31</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>397</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>'+=' is not supported between 'int' and 'str | bytes'</description>
+  <highlighted_element>+=</highlighted_element>
+  <language>Python</language>
+  <offset>36</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>398</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;player&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>22</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>398</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'int', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>max(player_rounds[r[&quot;player&quot;]], r[&quot;rounds&quot;])</highlighted_element>
+  <language>Python</language>
+  <offset>37</offset>
+  <length>44</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>398</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;player&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>55</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>399</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;player&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>23</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>399</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'int', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>max(player_matches[r[&quot;player&quot;]], r[&quot;matches&quot;])</highlighted_element>
+  <language>Python</language>
+  <offset>38</offset>
+  <length>46</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>399</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;player&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>57</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>402</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;player&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>39</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>449</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>'+=' is not supported between 'int' and 'str | bytes'</description>
+  <highlighted_element>+=</highlighted_element>
+  <language>Python</language>
+  <offset>36</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>450</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;bucket&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>22</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>450</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'int', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>max(timing_rounds[r[&quot;bucket&quot;]], r[&quot;rounds&quot;])</highlighted_element>
+  <language>Python</language>
+  <offset>37</offset>
+  <length>44</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>450</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;bucket&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>55</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>461</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>'+=' is not supported between 'int' and 'str | bytes'</description>
+  <highlighted_element>+=</highlighted_element>
+  <language>Python</language>
+  <offset>34</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>462</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;depth&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>21</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>462</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'int', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>max(depth_rounds[r[&quot;depth&quot;]], r[&quot;rounds&quot;])</highlighted_element>
+  <language>Python</language>
+  <offset>35</offset>
+  <length>42</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>462</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;depth&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>52</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>471</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | bytes | Unknown' instead</description>
+  <highlighted_element>r[&quot;zone&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>29</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>475</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>'*' is not supported between 'str | bytes' and 'str | bytes'</description>
+  <highlighted_element>*</highlighted_element>
+  <language>Python</language>
+  <offset>27</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>476</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>'*' is not supported between 'str | bytes' and 'str | bytes'</description>
+  <highlighted_element>*</highlighted_element>
+  <language>Python</language>
+  <offset>27</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>492</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'sum' matches the arguments. Argument types: (Generator[str | bytes | Unknown, Unknown, None]). Expected one of: (iterable: Iterable[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, 0] | bool], start: int), (iterable: Iterable[_SupportsSumNoDefaultT]), (iterable: Iterable[_AddableT1], start: _AddableT2)</description>
+  <highlighted_element>h[&quot;changes&quot;] for h in handoffs</highlighted_element>
+  <language>Python</language>
+  <offset>24</offset>
+  <length>30</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>505</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'sum' matches the arguments. Argument types: (Generator[str | bytes | Unknown, Unknown, None]). Expected one of: (iterable: Iterable[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, 0] | bool], start: int), (iterable: Iterable[_SupportsSumNoDefaultT]), (iterable: Iterable[_AddableT1], start: _AddableT2)</description>
+  <highlighted_element>r[&quot;samples&quot;] for r in heat</highlighted_element>
+  <language>Python</language>
+  <offset>27</offset>
+  <length>26</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>508</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'sum' matches the arguments. Argument types: (Generator[str | bytes | Unknown, Unknown, None]). Expected one of: (iterable: Iterable[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, 0] | bool], start: int), (iterable: Iterable[_SupportsSumNoDefaultT]), (iterable: Iterable[_AddableT1], start: _AddableT2)</description>
+  <highlighted_element>r[&quot;possessionRounds&quot;] for r in buy</highlighted_element>
+  <language>Python</language>
+  <offset>36</offset>
+  <length>34</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>509</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'sum' matches the arguments. Argument types: (Generator[str | bytes | Unknown, Unknown, None]). Expected one of: (iterable: Iterable[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, 0] | bool], start: int), (iterable: Iterable[_SupportsSumNoDefaultT]), (iterable: Iterable[_AddableT1], start: _AddableT2)</description>
+  <highlighted_element>r[&quot;roundsPlayed&quot;] for r in buy</highlighted_element>
+  <language>Python</language>
+  <offset>32</offset>
+  <length>30</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>782</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str | None', got 'Literal[&quot;Cloud9&quot;, &quot;MIBR (2)&quot;] | str | Sized' instead</description>
+  <highlighted_element>team=target</highlighted_element>
+  <language>Python</language>
+  <offset>31</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>784</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str | None', got 'Literal[&quot;Cloud9&quot;, &quot;MIBR (2)&quot;] | str | Sized' instead</description>
+  <highlighted_element>team=target</highlighted_element>
+  <language>Python</language>
+  <offset>25</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/grid_real.py</file>
+  <line>785</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/grid_real.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str | None', got 'Literal[&quot;Cloud9&quot;, &quot;MIBR (2)&quot;] | str | Sized' instead</description>
+  <highlighted_element>team=target</highlighted_element>
+  <language>Python</language>
+  <offset>24</offset>
+  <length>11</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>60</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'int' matches the arguments. Argument types: (_T | list[_T] | Unknown). Expected one of: (x: str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc), (x: str | bytes | bytearray, base: SupportsIndex)</description>
+  <highlighted_element>x</highlighted_element>
+  <language>Python</language>
+  <offset>20</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>123</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'list[Citation]', got 'Any | str | list[Unknown] | list[str] | int | dict[Unknown, Unknown]' instead</description>
+  <highlighted_element>evidence.get(&quot;citations&quot;, [])</highlighted_element>
+  <language>Python</language>
+  <offset>43</offset>
+  <length>29</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>128</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'Any | str | list[Unknown] | list[str] | int | dict[Unknown, Unknown]' instead</description>
+  <highlighted_element>answer=answer</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>130</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'list[str]', got 'str | list[Unknown] | list[str] | Unknown' instead</description>
+  <highlighted_element>follow_ups=evidence.get(&quot;follow_ups&quot;, [])[:4]</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>45</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>132</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'Any | str | list[Unknown] | list[str] | int | dict[Unknown, Unknown]' instead</description>
+  <highlighted_element>intent=evidence.get(&quot;intent&quot;, intent)</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>37</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>134</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'int' matches the arguments. Argument types: (Any | str | list[Unknown] | list[str] | int | dict[Unknown, Unknown]). Expected one of: (x: str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc), (x: str | bytes | bytearray, base: SupportsIndex)</description>
+  <highlighted_element>evidence.get(&quot;evidence_count&quot;, 0)</highlighted_element>
+  <language>Python</language>
+  <offset>31</offset>
+  <length>33</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>214</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'max' matches the arguments. Argument types: (dict[str, int], key=Overload[(key: str, default: None = ..., /) -&gt; int | None, (key: str, default: int, /) -&gt; int, (key: str, default: _T, /) -&gt; int | _T]). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)</description>
+  <highlighted_element>(by_site, key=by_site.get)</highlighted_element>
+  <language>Python</language>
+  <offset>22</offset>
+  <length>26</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ai_analyst.py</file>
+  <line>470</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ai_analyst.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'max' matches the arguments. Argument types: (dict[str, int], key=Overload[(key: str, default: None = ..., /) -&gt; int | None, (key: str, default: int, /) -&gt; int, (key: str, default: _T, /) -&gt; int | _T]). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)</description>
+  <highlighted_element>(counts, key=counts.get)</highlighted_element>
+  <language>Python</language>
+  <offset>22</offset>
+  <length>24</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>116</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>'+' is not supported between 'str' and 'float | int'</description>
+  <highlighted_element>+</highlighted_element>
+  <language>Python</language>
+  <offset>24</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>116</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>'/' is not supported between 'str' and 'Literal[2]'</description>
+  <highlighted_element>/</highlighted_element>
+  <language>Python</language>
+  <offset>33</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>116</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>'+' is not supported between 'str' and 'float | int'</description>
+  <highlighted_element>+</highlighted_element>
+  <language>Python</language>
+  <offset>45</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/etl_grid.py</file>
+  <line>116</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/etl_grid.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>'/' is not supported between 'str' and 'Literal[2]'</description>
+  <highlighted_element>/</highlighted_element>
+  <language>Python</language>
+  <offset>54</offset>
+  <length>1</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>697</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'float | int', got 'float | int | None' instead</description>
+  <highlighted_element>plant.t if plant else None</highlighted_element>
+  <language>Python</language>
+  <offset>46</offset>
+  <length>26</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>710</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | None' instead</description>
+  <highlighted_element>c.site</highlighted_element>
+  <language>Python</language>
+  <offset>27</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>916</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | None' instead</description>
+  <highlighted_element>attack_team</highlighted_element>
+  <language>Python</language>
+  <offset>47</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>955</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | None' instead</description>
+  <highlighted_element>focus_team_id</highlighted_element>
+  <language>Python</language>
+  <offset>57</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>1055</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | None' instead</description>
+  <highlighted_element>focus_team_id</highlighted_element>
+  <language>Python</language>
+  <offset>79</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/ingest.py</file>
+  <line>1132</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/ingest.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'str | None' instead</description>
+  <highlighted_element>focus_team_id=focus_team_id</highlighted_element>
+  <language>Python</language>
+  <offset>8</offset>
+  <length>27</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>384</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'ExtensionArray | ndarray[tuple[Any, ...], dtype[Any]] | Index | Series | SequenceNotStr[Unknown] | range | None', got 'list[Literal[&quot;round_no&quot;, &quot;player_id&quot;, &quot;player_name&quot;, &quot;team_id&quot;, &quot;role&quot;, &quot;anchor_site&quot;, &quot;hit_site&quot;, &quot;trigger_t&quot;, &quot;trigger_kind&quot;, &quot;trigger_callout&quot;, &quot;displacement_px&quot;, &quot;avg_speed_px_s&quot;, &quot;over_rotated&quot;, &quot;threshold_px_s&quot;, &quot;delay_s&quot;]]' instead</description>
+  <highlighted_element>columns=[&quot;round_no&quot;, &quot;player_id&quot;, &quot;player_name&quot;, &quot;team_id&quot;, &quot;role&quot;, &quot;anchor_site&quot;, &quot;hit_site&quot;, &quot;trig...</highlighted_element>
+  <language>Python</language>
+  <offset>16</offset>
+  <length>224</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>388</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'ExtensionArray | ndarray[tuple[Any, ...], dtype[Any]] | Index | Series | SequenceNotStr[Unknown] | range | None', got 'list[Literal[&quot;player_id&quot;, &quot;player_name&quot;, &quot;team_id&quot;, &quot;role&quot;, &quot;anchor_site&quot;, &quot;rounds_evaluated&quot;, &quot;avg_speed_px_s&quot;, &quot;max_speed_px_s&quot;, &quot;over_rotation_count&quot;, &quot;over_rotation_rate&quot;, &quot;label&quot;]]' instead</description>
+  <highlighted_element>columns=[&quot;player_id&quot;, &quot;player_name&quot;, &quot;team_id&quot;, &quot;role&quot;, &quot;anchor_site&quot;, &quot;rounds_evaluated&quot;, &quot;avg_spee...</highlighted_element>
+  <language>Python</language>
+  <offset>16</offset>
+  <length>180</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/app/analytics.py</file>
+  <line>492</line>
+  <module>engine</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/app/analytics.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'max' matches the arguments. Argument types: (dict[str, int], key=Overload[(key: str, default: None = ..., /) -&gt; int | None, (key: str, default: int, /) -&gt; int, (key: str, default: _T, /) -&gt; int | _T]). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)</description>
+  <highlighted_element>(site_counts, key=site_counts.get)</highlighted_element>
+  <language>Python</language>
+  <offset>22</offset>
+  <length>34</length>
+</problem>
+</problems>

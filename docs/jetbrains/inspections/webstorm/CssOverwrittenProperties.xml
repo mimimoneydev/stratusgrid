@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/app/globals.css</file>
+  <line>232</line>
+  <module>web</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/app/globals.css" />
+  <problem_class id="CssOverwrittenProperties" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Overwritten property</problem_class>
+  <description>Property background-color duplicates property background</description>
+  <highlighted_element>background-color: #ffffff !important</highlighted_element>
+  <language>CSS</language>
+  <offset>4</offset>
+  <length>36</length>
+</problem>
+</problems>
