@@ -23,7 +23,7 @@ Also submitted for: **Best AI-Powered Workflow Story ($1,000 bonus)**
 | --- | --- |
 | Public repository | `https://github.com/mimimoneydev/stratusgrid` |
 | Live demo | `‹hosted URL — see docs/DEPLOYMENT.md›` |
-| Demo video (≤ 3 min) | `‹YouTube URL›` |
+| Demo video (≤ 3 min) | In-repo: [`docs/video/stratusgrid-demo.mp4`](video/stratusgrid-demo.mp4) (2:52, 1080p30, `en-US-AndrewNeural` narration) · `‹YouTube URL after upload›` |
 | AI workflow story (bonus) | `https://github.com/mimimoneydev/stratusgrid/blob/main/AI_SHOWCASE.md` |
 | AI workflow interactive page | `‹hosted URL›/ai-workflow` |
 | Methodology | `https://github.com/mimimoneydev/stratusgrid/blob/main/docs/METHODOLOGY.md` |

@@ -25,6 +25,8 @@ apps/web/playwright/.cache/
 # Generated DuckDB warehouse for DataGrip (rebuild: python -m app.export_warehouse)
 data/warehouse/
 data/real/.round_scan_cache.json
+video/build/
+video/node_modules/
 
 # OS / editor noise (JetBrains project config IS committed on purpose)
 .DS_Store

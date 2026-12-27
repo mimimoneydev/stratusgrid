@@ -1,0 +1,19 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+6%",
+  "pitch": "+0Hz",
+  "segments": [
+    { "id": "intro", "text": "Every coach wants the same thing before a match: to know what the opponent will do, and how to punish it. StratusGrid turns official GRID match data into coach-ready counter-strats, with the evidence attached." },
+    { "id": "problem", "text": "Traditional anti-strat means scrubbing VODs, guessing percentages, and arguing from memory. StratusGrid replaces that with one repeatable workflow: real data, clear evidence, and a counter-strat you can defend." },
+    { "id": "scouting", "text": "This is the Scouting Room, built on the official GRID hackathon corpus: eight hundred and fifty-seven series, over forty-two thousand rounds, and thirteen maps. Pick any of a hundred and seventy-six teams. Every insight card states its sample size. Team Liquid Visa place Trapwire toward A Main in twenty-five percent of their attack rounds on Fracture: twenty-five of a hundred and one, with a ninety-five percent confidence interval." },
+    { "id": "utility", "text": "Utility Placement and Ability Analysis breaks down where every ability is used, by side, timing window, and category. Placeable utility comes first. Cast origins are observed positions; inferred landings are modelled, and labelled as such." },
+    { "id": "sniper", "text": "The Operator and Sniper Profiler shows who holds the sniper, how often they buy it, with confidence intervals, how often the role changes hands, when they hold, and whether they set up forward or deep." },
+    { "id": "selfscout", "text": "Then we run the same engine on Cloud9. Self-scout surfaces the patterns an opponent analyst would put on the whiteboard, and how to fix them." },
+    { "id": "analyst", "text": "Ask in plain English. The analyst retrieves the aggregates first, resolves the team, map, and player, and answers with evidence citations. No API key required." },
+    { "id": "coach", "text": "For a coach who doesn't want a dashboard, Coach Mode is three steps: pick the matchup, read three plain-language tendencies, and get a prioritised counter blueprint you can copy." },
+    { "id": "sandbox", "text": "A clearly labelled synthetic sandbox adds what-if modelling: place a smoke and a counter-flash, and watch the disruption score recompute against historical executes and sightlines." },
+    { "id": "tech", "text": "Under the hood: Python and Fast A P I, Duck D B, and a reproducible E T L that commits aggregates only, never raw licensed feeds. Next.js fifteen, React nineteen, and React Konva on the front end. Fifty-four backend tests, seven Playwright browser tests, and GitHub Actions C I." },
+    { "id": "jetbrains", "text": "JetBrains tooling is part of the workflow, not an afterthought. WebStorm and PyCharm ship one-click run configurations, and headless inspections caught real issues we fixed. DataGrip connects to the Duck D B warehouse, Junie's guidelines guard every change, and JetBrains Air task briefs drive the agent workflow." },
+    { "id": "outro", "text": "Real GRID data. Evidence on every card. A counter-strat you can defend. StratusGrid, built for the Cloud9 and JetBrains: Sky's The Limit hackathon. Evidence first. A I second." }
+  ]
+}

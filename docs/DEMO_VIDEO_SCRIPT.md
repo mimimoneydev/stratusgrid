@@ -1,5 +1,7 @@
 # Demo video script — 2:40 (max 3:00)
 
+> **Produced video:** [`docs/video/stratusgrid-demo.mp4`](video/stratusgrid-demo.mp4) — 2:52, 1920×1080 @ 30 fps, narrated by the Microsoft neural voice `en-US-AndrewNeural`, with an animated intro, highlight callouts on real app captures, a JetBrains toolchain scene and an outro. It follows this shot list; the reproducible source lives in [`video/`](../video/README.md). The script below remains the shot-by-shot reference (and the plan for a live screen-capture version).
+
 **Goal:** show one real GRID insight end-to-end — from a Cloud9 pre-match question to a counter-strat — then prove the engineering and the AI workflow behind it.
 
 **Recording setup**

@@ -26,6 +26,18 @@ No API keys, no external downloads. The app ships a complete offline snapshot: w
 
 ---
 
+## Demo video (2:52)
+
+[![StratusGrid demo video](docs/video/poster.jpg)](docs/video/stratusgrid-demo.mp4)
+
+**▶ [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4)** — 1920×1080, 30 fps, H.264/AAC, 2:52.
+
+A narrated walkthrough (Microsoft neural voice **`en-US-AndrewNeural`**) covering the problem, the Scouting Room on official GRID data, Utility Placement, the Sniper/Operator profiler, Cloud9 self-scout, the grounded AI analyst, Coach Mode, the synthetic what-if sandbox, the architecture and verification (54 tests · 7 Playwright · CI), and the JetBrains toolchain (WebStorm, PyCharm, DataGrip, Junie, JetBrains Air). Intro, animated scene graphics and outro are original; the music bed is synthesized from scratch.
+
+The full source is in [`video/`](video/README.md): narration script (`narration.json`), TTS (`tts.py`), timeline builder, NumPy music generator, sidechain mix, the HTML/CSS scene player (`scenes.html`) and the Playwright frame renderer (`render.mjs`). `./video/build.sh` rebuilds the MP4 end to end.
+
+---
+
 ## Screenshots
 
 | Scouting Room — official GRID data | Coach Mode — guided counter blueprint |
@@ -218,7 +230,9 @@ stratusgrid/
 │   └── samples/c9_scrim_citadel_grid.jsonl  # Deterministic sandbox sample
 ├── deploy/fly/                        # Fly.io templates
 ├── docs/                              # methodology, Devpost copy, demo script, deployment,
-│                                      #   JetBrains receipts (jetbrains/), screenshots
+│                                      #   JetBrains receipts (jetbrains/), screenshots, video/
+├── docs/video/stratusgrid-demo.mp4    # 2:52 narrated demo video (1080p30)
+├── video/                             # video source: narration, TTS, music synth, scenes.html, renderer
 ├── scripts/jetbrains/inspect.sh       # headless WebStorm + PyCharm inspections → summary.json
 ├── render.yaml, docker-compose.yml, LICENSE, README.md, AI_SHOWCASE.md
 ```
@@ -297,6 +311,7 @@ Installation details, first-run status and the raw inspection receipts are in [`
 | Offline mode | stop the engine, reload `/` | badge reads `SNAPSHOT`; profiles, Coach Mode, analyst snapshot all work |
 | Dossier print | print `/dossier` to PDF | 3 A4 pages, white margins, verified page by page |
 | JetBrains inspections | `scripts/jetbrains/inspect.sh` | WebStorm **51 → 19** findings on `apps/web`; PyCharm **228 → 198** on `services/engine` (raw XML in `docs/jetbrains/inspections/`) |
+| Demo video | `docs/video/stratusgrid-demo.mp4` | 1920×1080 · 30 fps · **2:52** (< 3:00) · narrated by `en-US-AndrewNeural` · rebuild with `./video/build.sh` |
 | CI | `.github/workflows/ci.yml` | engine + web + e2e jobs on every push/PR |
 | Docker | `docker compose up --build` | files provided; not executed in the build sandbox (no Docker daemon) |
 
@@ -305,7 +320,8 @@ Installation details, first-run status and the raw inspection receipts are in [`
 ## Submission package
 
 - [`docs/DEVPOST_SUBMISSION.md`](docs/DEVPOST_SUBMISSION.md) — ready-to-paste Devpost copy, links table and bonus-track answer.
-- [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) — 2:40 shot-by-shot script with voice-over.
+- [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4) — finished 2:52 demo video (source in [`video/`](video/README.md)).
+- [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) — shot-by-shot script with voice-over (the structure the video follows).
 - [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — data source, ETL, metric definitions, limitations, attribution.
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Render blueprint, Fly.io templates, Vercel + engine host, post-deploy checklist.
 - [`AI_SHOWCASE.md`](AI_SHOWCASE.md) — Best AI-Powered Workflow Story.

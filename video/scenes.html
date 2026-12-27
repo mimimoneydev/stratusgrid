@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StratusGrid demo — scene player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #04080F; }
+  body { font-family: 'Inter', system-ui, sans-serif; color: #E8F1FB; -webkit-font-smoothing: antialiased; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background:
+      radial-gradient(1200px 700px at 10% -12%, rgba(0,174,239,.15), transparent 60%),
+      radial-gradient(1000px 700px at 102% 112%, rgba(139,92,246,.13), transparent 60%),
+      radial-gradient(800px 500px at 55% 50%, rgba(30,64,175,.07), transparent 70%),
+      #04080F;
+  }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(56,120,180,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(56,120,180,.075) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .bg-ruler { position: absolute; top: 96px; bottom: 96px; width: 26px; opacity: .5;
+    background-image: repeating-linear-gradient(to bottom, rgba(90,140,190,.55) 0 1px, transparent 1px 16px); }
+  .bg-ruler.left { left: 22px; } .bg-ruler.right { right: 22px; }
+  .bg-vignette { position: absolute; inset: 0; background: radial-gradient(1400px 900px at 50% 48%, transparent 55%, rgba(2,5,10,.55) 100%); pointer-events: none; }
+
+  .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; will-change: opacity; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: .28em; text-transform: uppercase; color: #38C8FF; font-weight: 600; }
+  .kicker .bar { display: inline-block; width: 44px; height: 2px; background: linear-gradient(90deg, #00AEEF, transparent); vertical-align: middle; margin-right: 16px; }
+  h2.big { font-size: 58px; font-weight: 800; letter-spacing: -.025em; line-height: 1.06; }
+  .grad { background: linear-gradient(100deg, #FFFFFF 5%, #8FE3FF 52%, #00AEEF 96%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .amber { color: #FBBF24; } .cyan { color: #7FDCFF; } .emerald { color: #34D399; } .violet { color: #B49CFF; } .rose { color: #FDA4AF; }
+
+  /* ---------- persistent chrome ---------- */
+  #chrome { position: absolute; left: 64px; right: 64px; top: 26px; height: 40px; display: flex; align-items: center; justify-content: space-between; z-index: 80; opacity: 0; }
+  .chrome-left { display: flex; align-items: center; gap: 14px; }
+  .chrome-mark { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(140deg, rgba(0,174,239,.28), rgba(0,174,239,.05)); border: 1px solid rgba(0,174,239,.55); display: flex; align-items: center; justify-content: center; }
+  .chrome-brand { font-family: 'JetBrains Mono', monospace; font-weight: 800; letter-spacing: .26em; font-size: 15px; color: #F2F8FF; }
+  .chrome-sep { width: 1px; height: 18px; background: rgba(120,160,205,.35); margin: 0 6px; }
+  .chrome-title { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #8AA3C2; font-weight: 600; }
+  .chrome-right { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .2em; color: #6F89A8; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .chrome-right .cd { width: 7px; height: 7px; border-radius: 50%; background: #00AEEF; box-shadow: 0 0 10px #00AEEF; }
+
+  #progress { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: rgba(255,255,255,.05); z-index: 90; }
+  #progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #00AEEF, #8B5CF6); box-shadow: 0 0 14px rgba(0,174,239,.7); }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 100; pointer-events: none; }
+
+  /* ---------- app frame ---------- */
+  .frame { position: absolute; left: 311px; top: 84px; width: 1298px; border-radius: 18px; overflow: hidden; background: #0A1220;
+    border: 1px solid rgba(60,140,210,.38);
+    box-shadow: 0 46px 130px rgba(0,0,0,.62), 0 0 0 1px rgba(0,174,239,.06), 0 0 90px rgba(0,174,239,.10); }
+  .frame-bar { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: linear-gradient(#0F1A2C, #0A1322); border-bottom: 1px solid rgba(40,70,110,.55); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; } .dot.r { background: #FF5F57; } .dot.y { background: #FEBC2E; } .dot.g { background: #28C840; }
+  .url { flex: 1; margin: 0 14px; height: 28px; border-radius: 8px; background: #070D18; border: 1px solid rgba(40,70,110,.5); display: flex; align-items: center; gap: 9px; padding: 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #7E96B5; }
+  .url .lock { color: #34D399; font-size: 9px; }
+  .url b { color: #C9DDF3; font-weight: 600; }
+  .live { display: flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .14em; color: #34D399; font-weight: 600; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 12px #10B981; }
+  .frame-view { position: relative; width: 1296px; height: 810px; overflow: hidden; background: #060A12; }
+  .shot { position: absolute; inset: 0; opacity: 0; }
+  .camera { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; will-change: transform; }
+  .camera img { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; display: block; }
+
+  .hl { position: absolute; border: 2px solid #FBBF24; border-radius: 12px; opacity: 0; pointer-events: none; }
+  .hl.cyan { border-color: #38C8FF; } .hl.violet { border-color: #A78BFA; } .hl.emerald { border-color: #34D399; } .hl.rose { border-color: #FB7185; }
+  .hl-label { position: absolute; left: -2px; bottom: calc(100% + 10px); white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: #FFE7B0; background: rgba(9,14,26,.94); border: 1px solid rgba(251,191,36,.55); border-radius: 8px; padding: 6px 11px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.55); }
+  .hl-label.cyan { color: #C9F1FF; border-color: rgba(56,200,255,.6); }
+  .hl-label.violet { color: #E2D6FF; border-color: rgba(167,139,250,.6); }
+  .hl-label.emerald { color: #C9F7E3; border-color: rgba(52,211,153,.6); }
+  .hl-label.below { bottom: auto; top: calc(100% + 10px); }
+  .hl-label .n { font-weight: 800; opacity: .85; }
+  .hl-label .pill { background: rgba(251,191,36,.18); border-radius: 4px; padding: 1px 6px; }
+
+  .ticker { position: absolute; left: 311px; top: 966px; width: 1298px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: nowrap; }
+  .tick-item { display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #A9C1DC;
+    background: rgba(10,18,32,.78); border: 1px solid rgba(52,90,135,.55); border-radius: 10px; padding: 9px 15px; white-space: nowrap; opacity: 0; }
+  .tick-item i { width: 6px; height: 6px; border-radius: 50%; background: #00AEEF; box-shadow: 0 0 8px #00AEEF; }
+  .tick-item.amber i { background: #F59E0B; box-shadow: 0 0 8px #F59E0B; } .tick-item.amber { color: #FDE3A7; border-color: rgba(245,158,11,.45); }
+  .tick-item.violet i { background: #A78BFA; box-shadow: 0 0 8px #A78BFA; } .tick-item.emerald i { background: #34D399; box-shadow: 0 0 8px #34D399; }
+
+  /* ---------- intro ---------- */
+  #s-intro .intro-left { position: absolute; left: 120px; top: 190px; width: 980px; }
+  .intro-kicker { display: inline-flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: .26em; color: #8FB4D6; text-transform: uppercase; opacity: 0; }
+  .intro-kicker .tag { color: #FDE3A7; border: 1px solid rgba(245,158,11,.5); background: rgba(245,158,11,.1); border-radius: 7px; padding: 5px 10px; letter-spacing: .18em; }
+  .intro-logo { display: flex; align-items: center; gap: 18px; margin-top: 46px; opacity: 0; }
+  .intro-mark { width: 74px; height: 74px; border-radius: 20px; background: linear-gradient(145deg, rgba(0,174,239,.32), rgba(0,174,239,.06)); border: 1px solid rgba(0,174,239,.6); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 46px rgba(0,174,239,.35); }
+  .intro-wordmark { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 34px; letter-spacing: .3em; color: #F4FAFF; }
+  .intro-h1 { margin-top: 34px; font-size: 128px; font-weight: 900; letter-spacing: -.045em; line-height: .96; }
+  .intro-h1 .line { display: block; overflow: hidden; padding-bottom: 10px; }
+  .intro-h1 .line span { display: inline-block; will-change: transform; }
+  .intro-sub { margin-top: 30px; font-size: 31px; font-weight: 500; color: #C6D8EC; letter-spacing: -.01em; opacity: 0; }
+  .intro-sub b { color: #FFFFFF; font-weight: 700; }
+  .intro-chips { margin-top: 44px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .intro-chip { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: 11px 16px; border-radius: 11px; opacity: 0;
+    color: #BFE9FF; border: 1px solid rgba(0,174,239,.42); background: rgba(0,174,239,.08); }
+  .intro-chip.amber { color: #FDE3A7; border-color: rgba(245,158,11,.5); background: rgba(245,158,11,.09); }
+  .intro-chip.violet { color: #DCCBFF; border-color: rgba(167,139,250,.5); background: rgba(139,92,246,.1); }
+
+  .plate { position: absolute; right: -70px; top: 70px; width: 980px; height: 980px; perspective: 1600px; perspective-origin: 46% 38%; opacity: 0; }
+  .plate-inner { position: relative; width: 100%; height: 100%; transform: rotateX(57deg) rotateZ(-33deg); transform-style: preserve-3d; }
+  .pc { position: absolute; width: 6.7%; height: 6.7%; border-radius: 13%; background: rgba(38,74,122,.16); border: 1px solid rgba(80,138,196,.22); opacity: 0; }
+  .plate-site { position: absolute; width: 24%; height: 24%; border: 2px dashed rgba(245,158,11,.55); border-radius: 10px; background: rgba(245,158,11,.045); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 40px; color: rgba(251,191,36,.7); }
+  .plate-scan { position: absolute; left: 2%; top: 2%; width: 96%; height: 3%; background: linear-gradient(90deg, transparent, rgba(0,174,239,.35), transparent); filter: blur(2px); opacity: .0; }
+
+  /* ---------- problem ---------- */
+  .prob-head { position: absolute; left: 0; right: 0; top: 120px; text-align: center; }
+  .prob-head h2 { margin-top: 18px; }
+  .prob-card { position: absolute; top: 320px; width: 760px; height: 440px; border-radius: 22px; padding: 36px 40px; background: rgba(10,18,32,.82); border: 1px solid rgba(60,100,150,.45); box-shadow: 0 30px 80px rgba(0,0,0,.45); opacity: 0; }
+  .prob-card.left { left: 160px; border-color: rgba(244,63,94,.38); background: linear-gradient(180deg, rgba(50,14,26,.55), rgba(10,16,28,.86)); }
+  .prob-card.right { left: 1000px; border-color: rgba(0,174,239,.45); background: linear-gradient(180deg, rgba(6,34,52,.6), rgba(10,16,28,.86)); }
+  .prob-title { display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .prob-title .ic { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
+  .prob-row { display: flex; align-items: center; gap: 18px; margin-top: 30px; font-size: 28px; font-weight: 600; letter-spacing: -.01em; opacity: 0; }
+  .prob-row .bx { width: 40px; height: 40px; border-radius: 11px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; }
+  .prob-row small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 500; letter-spacing: .04em; color: #8298B4; margin-top: 4px; }
+  .prob-foot { position: absolute; left: 0; right: 0; top: 820px; display: flex; align-items: center; justify-content: center; gap: 22px; font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .prob-foot .step { padding: 14px 22px; border-radius: 13px; border: 1px solid rgba(0,174,239,.4); background: rgba(0,174,239,.08); color: #CDEFFF; opacity: 0; }
+  .prob-foot .ar { color: #4E6A8C; opacity: 0; }
+
+  /* ---------- tech scene ---------- */
+  .tech-head { position: absolute; left: 96px; top: 104px; }
+  .tech-head h2 { margin-top: 16px; font-size: 54px; }
+  .arch { position: absolute; left: 96px; top: 270px; width: 900px; display: flex; flex-direction: column; gap: 14px; }
+  .arch-box { position: relative; display: flex; align-items: center; gap: 20px; padding: 18px 22px; border-radius: 16px; background: rgba(10,18,32,.86); border: 1px solid rgba(60,100,150,.5); opacity: 0; }
+  .arch-num { width: 46px; height: 46px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 15px; }
+  .arch-t { font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
+  .arch-s { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8FA7C4; margin-top: 4px; letter-spacing: .01em; }
+  .arch-tag { position: absolute; right: 18px; top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 5px 9px; border-radius: 7px; border: 1px solid rgba(120,160,205,.35); color: #9FB6D2; background: rgba(8,14,24,.7); }
+  .arch-arrow { position: absolute; left: 42px; width: 2px; background: linear-gradient(rgba(0,174,239,.65), rgba(0,174,239,.12)); }
+  .term { position: absolute; left: 1040px; top: 270px; width: 784px; height: 442px; border-radius: 18px; background: #060B14; border: 1px solid rgba(56,120,180,.42); box-shadow: 0 30px 80px rgba(0,0,0,.55); overflow: hidden; opacity: 0; }
+  .term-bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #0A1322; border-bottom: 1px solid rgba(40,70,110,.5); }
+  .term-title { margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6F89A8; letter-spacing: .12em; }
+  .term-body { padding: 20px 24px; font-family: 'JetBrains Mono', monospace; font-size: 17px; line-height: 1.85; color: #B9D2EA; }
+  .term-body .cmd { color: #7FDCFF; } .term-body .ok { color: #34D399; font-weight: 700; } .term-body .dim { color: #5E7794; }
+  .term-line { white-space: pre; opacity: 0; }
+  .cursor { display: inline-block; width: 11px; height: 20px; background: #7FDCFF; vertical-align: -3px; margin-left: 4px; }
+  .tech-stats { position: absolute; left: 1040px; top: 738px; width: 784px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(60,100,150,.55); background: rgba(10,18,32,.82); color: #BFD5EE; opacity: 0; }
+  .stat b { color: #7FDCFF; } .stat.em { border-color: rgba(52,211,153,.45); } .stat.em b { color: #34D399; }
+
+  /* ---------- jetbrains scene ---------- */
+  .jb-head { position: absolute; left: 96px; top: 100px; }
+  .jb-head h2 { margin-top: 14px; font-size: 52px; }
+  .jb-row { position: absolute; left: 80px; top: 248px; display: flex; gap: 20px; }
+  .jb-card { width: 336px; height: 568px; border-radius: 20px; padding: 24px 24px 0; background: rgba(10,18,32,.86); border: 1px solid rgba(60,100,150,.5); box-shadow: 0 26px 70px rgba(0,0,0,.45); opacity: 0; position: relative; overflow: hidden; }
+  .jb-icon { width: 58px; height: 58px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 20px; color: #fff; background: linear-gradient(140deg, var(--c1), var(--c2)); box-shadow: 0 10px 28px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.25); }
+  .jb-name { margin-top: 18px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+  .jb-ver { margin-top: 5px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .1em; color: #7F9BB8; }
+  .jb-lines { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.35; color: #C6D8EC; }
+  .jb-lines b { color: #7FDCFF; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  .jb-lines .dim { color: #8AA3C2; font-size: 13.5px; }
+  .jb-shot { position: absolute; left: 0; right: 0; bottom: 0; height: 168px; overflow: hidden; border-top: 1px solid rgba(50,85,130,.5); }
+  .jb-shot img { width: 100%; height: auto; display: block; opacity: .92; }
+  .jb-code { position: absolute; left: 0; right: 0; bottom: 0; height: 168px; background: #060B14; border-top: 1px solid rgba(50,85,130,.5); padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.7; color: #9FB9D6; white-space: pre; overflow: hidden; }
+  .jb-code .g { color: #34D399; } .jb-code .c { color: #7FDCFF; } .jb-code .d { color: #5E7794; }
+  .jb-foot { position: absolute; left: 80px; top: 846px; width: 1760px; display: flex; align-items: center; justify-content: space-between; opacity: 0; }
+  .jb-foot .lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #7F9BB8; }
+  .jb-foot .files { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #C6D8EC; letter-spacing: .02em; }
+  .jb-foot .files b { color: #7FDCFF; font-weight: 600; }
+  .jb-pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(52,211,153,.4); background: rgba(52,211,153,.08); font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #B9F5DE; }
+
+  /* ---------- outro ---------- */
+  #s-outro { text-align: center; }
+  .outro-wrap { position: absolute; left: 0; right: 0; top: 236px; display: flex; flex-direction: column; align-items: center; }
+  .outro-rings { position: absolute; left: 50%; top: 470px; width: 1300px; height: 1300px; margin-left: -650px; margin-top: -650px; pointer-events: none; }
+  .outro-rings .ring { border: 1.5px solid rgba(0,174,239,.26); }
+  .outro-glow { position: absolute; left: 50%; bottom: -260px; width: 1500px; height: 560px; margin-left: -750px; background: radial-gradient(closest-side, rgba(0,174,239,.28), transparent); pointer-events: none; }
+  .outro-rings .ring { position: absolute; inset: 0; border-radius: 50%; }
+  .outro-logo { display: flex; align-items: center; gap: 22px; opacity: 0; }
+  .outro-word { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 104px; letter-spacing: .2em; color: #F6FBFF; margin-right: -.2em; }
+  .outro-tag { margin-top: 40px; font-size: 86px; font-weight: 900; letter-spacing: -.04em; opacity: 0; }
+  .outro-sub { margin-top: 28px; font-size: 31px; color: #C6D8EC; font-weight: 500; opacity: 0; }
+  .outro-url { margin-top: 46px; display: inline-flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 700; color: #EAF6FF; padding: 18px 36px; border-radius: 18px; border: 1px solid rgba(0,174,239,.55); background: rgba(0,174,239,.1); box-shadow: 0 0 50px rgba(0,174,239,.25); opacity: 0; }
+  .outro-url .u { color: #7FDCFF; }
+  .outro-chips { margin-top: 52px; display: flex; gap: 14px; justify-content: center; }
+  .outro-chip { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: 13px 18px; border-radius: 12px; border: 1px solid rgba(90,130,180,.5); background: rgba(10,18,32,.7); color: #B9CFE8; opacity: 0; }
+  .outro-chip.amber { color: #FDE3A7; border-color: rgba(245,158,11,.5); } .outro-chip.violet { color: #DCCBFF; border-color: rgba(167,139,250,.5); } .outro-chip.emerald { color: #B9F5DE; border-color: rgba(52,211,153,.45); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg-grid"></div>
+  <div class="bg-ruler left"></div><div class="bg-ruler right"></div>
+  <div class="bg-vignette"></div>
+
+  <div id="chrome">
+    <div class="chrome-left">
+      <span class="chrome-mark"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 15.5 8.2 4.5h3.2L16.8 15.5h-3.4l-1-2.4H7.3l-1 2.4H3Z" fill="#7FDCFF"/><path d="M8.3 10.6h3.2l-1.6-3.8-1.6 3.8Z" fill="#04080F"/></svg></span>
+      <span class="chrome-brand">STRATUSGRID</span>
+      <span class="chrome-sep"></span>
+      <span class="chrome-title" id="chrome-title">SCOUTING ROOM</span>
+    </div>
+    <div class="chrome-right"><span class="cd"></span> Cloud9 × JetBrains · Sky's The Limit 2026</div>
+  </div>
+
+  <!-- ======================= 1 · INTRO ======================= -->
+  <section class="scene" id="s-intro">
+    <div class="plate" id="intro-plate">
+      <div class="plate-inner">
+        <div id="plate-grid"></div>
+        <div class="plate-site" style="left:6%;top:8%">A</div>
+        <div class="plate-site" style="left:66%;top:56%">B</div>
+        <div class="plate-scan" id="plate-scan"></div>
+      </div>
+    </div>
+    <div class="intro-left">
+      <div class="intro-kicker" id="intro-kicker"><span class="bar"></span> Cloud9 × JetBrains · Sky's The Limit Hackathon 2026 <span class="tag">CATEGORY 1</span></div>
+      <div class="intro-logo" id="intro-logo">
+        <div class="intro-mark"><svg width="40" height="40" viewBox="0 0 20 20" fill="none"><path d="M3 15.5 8.2 4.5h3.2L16.8 15.5h-3.4l-1-2.4H7.3l-1 2.4H3Z" fill="#7FDCFF"/><path d="M8.3 10.6h3.2l-1.6-3.8-1.6 3.8Z" fill="#071120"/></svg></div>
+        <div class="intro-wordmark">STRATUSGRID</div>
+      </div>
+      <div class="intro-h1">
+        <span class="line"><span id="h1-l1" class="grad">Evidence first.</span></span>
+        <span class="line"><span id="h1-l2" class="grad">AI second.</span></span>
+      </div>
+      <div class="intro-sub" id="intro-sub">High-Altitude <b>Tactical Telemetry</b> &amp; <b>Counter-Strat War Room</b></div>
+      <div class="intro-chips">
+        <span class="intro-chip" id="chip-1">Official GRID data · 857 series</span>
+        <span class="intro-chip amber" id="chip-2">Category 1 · Tactical FPS Scouting</span>
+        <span class="intro-chip violet" id="chip-3">Best AI-Powered Workflow Story</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 2 · PROBLEM ======================= -->
+  <section class="scene" id="s-problem">
+    <div class="prob-head">
+      <div class="kicker" id="prob-kick"><span class="bar"></span> The problem</div>
+      <h2 class="big" id="prob-h">Anti-strat today is slow, manual,<br/>and hard to defend.</h2>
+    </div>
+    <div class="prob-card left" id="prob-left">
+      <div class="prob-title"><span class="ic" style="background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.5);color:#FDA4AF">✕</span> Traditional anti-strat</div>
+      <div class="prob-row" data-pr="0"><span class="bx" style="background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.4);color:#FDA4AF">✕</span><span>Scrub VODs and timestamp every cast<small>Hours per map, per opponent</small></span></div>
+      <div class="prob-row" data-pr="1"><span class="bx" style="background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.4);color:#FDA4AF">✕</span><span>Guess percentages from memory<small>“They always do it” — out of how many rounds?</small></span></div>
+      <div class="prob-row" data-pr="2"><span class="bx" style="background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.4);color:#FDA4AF">✕</span><span>Argue from gut feeling<small>No denominator, no confidence, no audit</small></span></div>
+    </div>
+    <div class="prob-card right" id="prob-right">
+      <div class="prob-title"><span class="ic" style="background:rgba(0,174,239,.16);border:1px solid rgba(0,174,239,.55);color:#7FDCFF">✓</span> With StratusGrid</div>
+      <div class="prob-row" data-pr="3"><span class="bx" style="background:rgba(0,174,239,.14);border:1px solid rgba(0,174,239,.5);color:#7FDCFF">✓</span><span>Real GRID data<small>857 series · 42,607 rounds · 13 maps</small></span></div>
+      <div class="prob-row" data-pr="4"><span class="bx" style="background:rgba(0,174,239,.14);border:1px solid rgba(0,174,239,.5);color:#7FDCFF">✓</span><span>Evidence on every card<small>n + percentage + 95% Wilson interval</small></span></div>
+      <div class="prob-row" data-pr="5"><span class="bx" style="background:rgba(0,174,239,.14);border:1px solid rgba(0,174,239,.5);color:#7FDCFF">✓</span><span>A counter-strat you can defend<small>Plain-language action, one per tendency</small></span></div>
+    </div>
+    <div class="prob-foot">
+      <span class="step" data-pf="0">Real data</span><span class="ar" data-pf="1">→</span>
+      <span class="step" data-pf="2">Clear evidence</span><span class="ar" data-pf="3">→</span>
+      <span class="step" data-pf="4">A counter-strat you can defend</span>
+    </div>
+  </section>
+
+  <!-- ======================= 3 · SCOUTING ROOM ======================= -->
+  <section class="scene" id="s-scouting">
+    <div class="frame" id="frame-scouting">
+      <div class="frame-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="url"><span class="lock">●</span> localhost:3000<b>/</b> — Scouting Room</div>
+        <div class="live"><span class="live-dot"></span> ENGINE LIVE</div></div>
+      <div class="frame-view">
+        <div class="shot" id="shot-scouting-a">
+          <div class="camera" id="cam-sa">
+            <img src="assets/scouting-room.png">
+            <div class="hl cyan" id="hl-badge"><div class="hl-label cyan"><span class="n">Official GRID data</span> · 857 series · 42,607 rounds</div></div>
+            <div class="hl cyan" id="hl-rail"><div class="hl-label cyan"><span class="n">176 teams</span> · pick any opponent</div></div>
+            <div class="hl" id="hl-card1"><div class="hl-label"><span class="n">Insight card</span> · plain language + action</div></div>
+            <div class="hl" id="hl-ev1"><div class="hl-label"><span class="n">25 of 101 rounds</span> · 25% · 95% CI 17–34%</div></div>
+          </div>
+        </div>
+        <div class="shot" id="shot-scouting-b">
+          <div class="camera" id="cam-sb">
+            <img src="assets/scouting-room-sliced.png">
+            <div class="hl" id="hl-cell"><div class="hl-label below"><span class="n">A Main</span> · Trapwire · attack · 0-20s</div></div>
+            <div class="hl" id="hl-overlay"><div class="hl-label below"><span class="n">25 casts</span> · 25 rounds · 4 matches · Cypher</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 4 · UTILITY ======================= -->
+  <section class="scene" id="s-utility">
+    <div class="frame">
+      <div class="frame-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="url"><span class="lock">●</span> localhost:3000<b>/</b> — Scouting Room · Utility</div>
+        <div class="live"><span class="live-dot"></span> ENGINE LIVE</div></div>
+      <div class="frame-view">
+        <div class="shot" id="shot-utility-a">
+          <div class="camera" id="cam-ua">
+            <img src="assets/utility-placement.png">
+            <div class="hl cyan" id="hl-filters"><div class="hl-label cyan"><span class="n">Slice the data</span> · side · timing window · category</div></div>
+            <div class="hl" id="hl-placeable"><div class="hl-label"><span class="n">Placeable utility first</span> · trapwire · turret · bots</div></div>
+            <div class="hl emerald" id="hl-cast"><div class="hl-label emerald"><span class="n">Cast origins</span> · observed GRID positions</div></div>
+          </div>
+        </div>
+        <div class="shot" id="shot-utility-b">
+          <div class="camera" id="cam-ub">
+            <img src="assets/utility-landing.png">
+            <div class="hl violet" id="hl-landing"><div class="hl-label violet"><span class="n">Inferred landings</span> · modelled — and labelled</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 5 · SNIPER ======================= -->
+  <section class="scene" id="s-sniper">
+    <div class="frame">
+      <div class="frame-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="url"><span class="lock">●</span> localhost:3000<b>/</b> — Scouting Room · Sniper</div>
+        <div class="live"><span class="live-dot"></span> ENGINE LIVE</div></div>
+      <div class="frame-view">
+        <div class="shot" id="shot-sniper-a" style="opacity:1">
+          <div class="camera" id="cam-sn">
+            <img src="assets/sniper-profiler.png">
+            <div class="hl rose" id="hl-holders"><div class="hl-label rose"><span class="n">Buy rate</span> · possession / rounds + 95% CI</div></div>
+            <div class="hl rose" id="hl-handoffs"><div class="hl-label rose"><span class="n">Handoffs</span> · who holds the sniper</div></div>
+            <div class="hl rose" id="hl-timing"><div class="hl-label rose"><span class="n">Hold timing</span> · 0-20s · 20-40s · 40s+</div></div>
+            <div class="hl rose" id="hl-depth"><div class="hl-label rose"><span class="n">Setup depth</span> · forward vs deep</div></div>
+            <div class="hl rose" id="hl-zones"><div class="hl-label rose"><span class="n">Setup zones</span> · samples · CI · top player</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 6 · SELF-SCOUT ======================= -->
+  <section class="scene" id="s-selfscout">
+    <div class="frame">
+      <div class="frame-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="url"><span class="lock">●</span> localhost:3000<b>/</b> — Scouting Room · Self-scout</div>
+        <div class="live"><span class="live-dot"></span> ENGINE LIVE</div></div>
+      <div class="frame-view">
+        <div class="shot" id="shot-self-a" style="opacity:1">
+          <div class="camera" id="cam-self">
+            <img src="assets/self-scout.png">
+            <div class="hl violet" id="hl-selfbanner"><div class="hl-label violet"><span class="n">Cloud9 self-scout</span> · what opponents can read</div></div>
+            <div class="hl" id="hl-selfcard1"><div class="hl-label"><span class="n">Predictable habit</span> · evidence + fix</div></div>
+            <div class="hl" id="hl-selfcard2"><div class="hl-label"><span class="n">Fix before next match</span> · vary timing, add a fake</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 7 · ANALYST ======================= -->
+  <section class="scene" id="s-analyst">
+    <div class="frame">
+      <div class="frame-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="url"><span class="lock">●</span> localhost:3000<b>/</b> — Scouting Room · AI Analyst</div>
+        <div class="live"><span class="live-dot"></span> ENGINE LIVE</div></div>
+      <div class="frame-view">
+        <div class="shot" id="shot-analyst-a" style="opacity:1">
+          <div class="camera" id="cam-an">
+            <img src="assets/analyst-chat.png">
+            <div class="hl cyan" id="hl-answer"><div class="hl-label cyan"><span class="n">Grounded answer</span> · retrieved before writing</div></div>
+            <div class="hl emerald" id="hl-cites"><div class="hl-label emerald"><span class="n">Evidence citations</span> · team · map · n · CI</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 8 · COACH MODE ======================= -->
+  <section class="scene" id="s-coach">
+    <div class="frame">
+      <div class="frame-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="url"><span class="lock">●</span> localhost:3000<b>/</b> — Coach Mode</div>
+        <div class="live"><span class="live-dot"></span> ENGINE LIVE</div></div>
+      <div class="frame-view">
+        <div class="shot" id="shot-coach-a" style="opacity:1">
+          <div class="camera" id="cam-c1">
+            <img src="assets/coach-mode.png">
+            <div class="hl cyan" id="hl-coach-summary"><div class="hl-label cyan"><span class="n">Step 1</span> · pick opponent + map · see the sample</div></div>
+            <div class="hl" id="hl-coach-denom"><div class="hl-label below"><span class="n">Round denominators</span> · 101 attack / 99 defense</div></div>
+          </div>
+        </div>
+        <div class="shot" id="shot-coach-b">
+          <div class="camera" id="cam-c2">
+            <img src="assets/coach-tendencies.png">
+            <div class="hl" id="hl-coach-card"><div class="hl-label"><span class="n">Step 2</span> · plain-language “so what” + evidence</div></div>
+          </div>
+        </div>
+        <div class="shot" id="shot-coach-c">
+          <div class="camera" id="cam-c3">
+            <img src="assets/coach-blueprint.png">
+            <div class="hl" id="hl-coach-p1"><div class="hl-label"><span class="n">P1</span> · one action per tendency</div></div>
+            <div class="hl emerald" id="hl-coach-samples"><div class="hl-label emerald"><span class="n">Sample-size check</span> · thin samples flagged</div></div>
+            <div class="hl cyan" id="hl-coach-copy"><div class="hl-label below"><span class="n">Copy brief</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 9 · SANDBOX ======================= -->
+  <section class="scene" id="s-sandbox">
+    <div class="frame">
+      <div class="frame-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="url"><span class="lock">●</span> localhost:3000<b>/war-room</b> — Synthetic sandbox</div>
+        <div class="live"><span class="live-dot"></span> ENGINE LIVE</div></div>
+      <div class="frame-view">
+        <div class="shot" id="shot-sandbox-a" style="opacity:1">
+          <div class="camera" id="cam-sd1">
+            <img src="assets/sandbox.png">
+            <div class="hl amber" id="hl-sandbox-banner" style="border-color:#FBBF24"><div class="hl-label below"><span class="n">Synthetic sandbox</span> · clearly labelled · not real match data</div></div>
+            <div class="hl cyan" id="hl-sandbox-map"><div class="hl-label cyan"><span class="n">60 FPS React-Konva map</span> · layers · timeline</div></div>
+            <div class="hl violet" id="hl-sandbox-insp"><div class="hl-label violet"><span class="n">What-if counter-strat</span></div></div>
+          </div>
+        </div>
+        <div class="shot" id="shot-sandbox-b">
+          <div class="camera" id="cam-sd2">
+            <img src="assets/counter-strat.png">
+            <div class="hl" id="hl-score"><div class="hl-label"><span class="n">46% projected disruption</span> · Grade C</div></div>
+            <div class="hl cyan" id="hl-deploy"><div class="hl-label below"><span class="n">Smoke + counter-flash</span> → score updates live</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 10 · TECH ======================= -->
+  <section class="scene" id="s-tech">
+    <div class="tech-head">
+      <div class="kicker" id="tech-kick"><span class="bar"></span> Architecture &amp; verification</div>
+      <h2 class="big" id="tech-h">Deterministic core. <span class="grad">AI on top.</span> Zero keys required.</h2>
+    </div>
+    <div class="arch" id="arch">
+      <div class="arch-box" data-ab="0"><div class="arch-num" style="background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.5);color:#34D399">01</div>
+        <div><div class="arch-t">Official GRID corpus</div><div class="arch-s">857 series · 42,607 rounds · 13 maps · ability supplements</div></div>
+        <div class="arch-tag">licensed · never committed</div></div>
+      <div class="arch-box" data-ab="1"><div class="arch-num" style="background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);color:#FBBF24">02</div>
+        <div><div class="arch-t">ETL · <span class="mono" style="font-size:17px">python -m app.etl_grid</span></div><div class="arch-s">round-denominator scan → aggregate-only bundle · 2,361 team-map-side denominators</div></div>
+        <div class="arch-tag">aggregates only</div></div>
+      <div class="arch-box" data-ab="2"><div class="arch-num" style="background:rgba(0,174,239,.14);border:1px solid rgba(0,174,239,.55);color:#7FDCFF">03</div>
+        <div><div class="arch-t">Engine · FastAPI + DuckDB</div><div class="arch-s">placement &amp; sniper profiles · grounded analyst · 6 /api/grid endpoints · 13 SQL views</div></div>
+        <div class="arch-tag">54 pytest checks</div></div>
+      <div class="arch-box" data-ab="3"><div class="arch-num" style="background:rgba(139,92,246,.16);border:1px solid rgba(167,139,250,.55);color:#B49CFF">04</div>
+        <div><div class="arch-t">Web · Next.js 15 · React 19 · React-Konva</div><div class="arch-s">Scouting Room · Coach Mode · Synthetic sandbox · Dossier · AI Workflow</div></div>
+        <div class="arch-tag">7 Playwright e2e</div></div>
+    </div>
+    <div class="term" id="term">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">stratusgrid — verification</span></div>
+      <div class="term-body">
+        <div class="term-line" data-tl="0"><span class="cmd">$ pytest -q</span></div>
+        <div class="term-line" data-tl="1"><span class="ok">54 passed</span><span class="dim"> in 6.4s</span></div>
+        <div class="term-line" data-tl="2"><span class="cmd">$ npx playwright test</span></div>
+        <div class="term-line" data-tl="3"><span class="ok">7 passed</span><span class="dim"> (15.5s) — Scouting Room · Coach Mode · Sandbox</span></div>
+        <div class="term-line" data-tl="4"><span class="cmd">$ scripts/jetbrains/inspect.sh</span></div>
+        <div class="term-line" data-tl="5"><span class="dim">WebStorm </span><span class="ok">51 → 19</span><span class="dim"> · PyCharm </span><span class="ok">228 → 198</span><span class="dim"> findings</span></div>
+        <div class="term-line" data-tl="6"><span class="cmd">$ docker compose up --build</span><span class="cursor" id="term-cursor"></span></div>
+      </div>
+    </div>
+    <div class="tech-stats">
+      <div class="stat" data-ts="0"><b>54</b> pytest checks</div>
+      <div class="stat em" data-ts="1"><b>7</b> Playwright e2e</div>
+      <div class="stat" data-ts="2">GitHub Actions <b>CI</b></div>
+      <div class="stat" data-ts="3">Docker Compose</div>
+      <div class="stat" data-ts="4">MIT licence</div>
+      <div class="stat em" data-ts="5"><b>0</b> API keys required</div>
+      <div class="stat" data-ts="6">Offline snapshot</div>
+    </div>
+  </section>
+
+  <!-- ======================= 11 · JETBRAINS ======================= -->
+  <section class="scene" id="s-jetbrains">
+    <div class="jb-head">
+      <div class="kicker" id="jb-kick"><span class="bar"></span> Built with JetBrains</div>
+      <h2 class="big" id="jb-h">JetBrains tooling is part of the workflow — <span class="grad">not an afterthought.</span></h2>
+    </div>
+    <div class="jb-row">
+      <div class="jb-card" data-jb="0">
+        <div class="jb-icon" style="--c1:#00C2FF;--c2:#0B5FFF">WS</div>
+        <div class="jb-name">WebStorm</div>
+        <div class="jb-ver">2026.3.2 · WS-263.9005.87</div>
+        <div class="jb-lines"><div>Web Frontend · Web E2E run configs</div><div>Inspections: <b>51 → 19</b> findings</div><div class="dim">apps/web · Next.js 15 · React 19</div></div>
+        <div class="jb-code"><span class="d">.idea/runConfigurations/</span>
+<span class="c">Web_Frontend__WebStorm_.xml</span>
+<span class="c">Web_E2E__WebStorm_.xml</span>
+<span class="g">✓ project opened · run config loaded</span></div>
+      </div>
+      <div class="jb-card" data-jb="1">
+        <div class="jb-icon" style="--c1:#3DDC97;--c2:#0B7A5A">PC</div>
+        <div class="jb-name">PyCharm</div>
+        <div class="jb-ver">2026.3.2 · PY-263.9005.85</div>
+        <div class="jb-lines"><div>Analytics Engine · Engine Tests · Export Warehouse run configs</div><div>Inspections: <b>228 → 198</b> findings</div><div class="dim">services/engine · FastAPI · DuckDB</div></div>
+        <div class="jb-code"><span class="d">.idea/runConfigurations/</span>
+<span class="c">Analytics_Engine__PyCharm_.xml</span>
+<span class="c">Engine_Tests__PyCharm_.xml</span>
+<span class="c">Export_Warehouse__PyCharm_.xml</span></div>
+      </div>
+      <div class="jb-card" data-jb="2">
+        <div class="jb-icon" style="--c1:#8B5CF6;--c2:#4C1D95">DG</div>
+        <div class="jb-name">DataGrip</div>
+        <div class="jb-ver">2026.3.2 · DB-263.9005.88</div>
+        <div class="jb-lines"><div>DuckDB data source + 13 analytical SQL views</div><div>SQL dialect mapping committed</div><div class="dim">.idea/dataSources.xml · sqldialects.xml</div></div>
+        <div class="jb-code"><span class="d">-- StratusGrid DuckDB</span>
+<span class="c">SELECT * FROM v_execute_sequences</span>
+<span class="c">ORDER BY round_no, start_t LIMIT 20;</span>
+<span class="d">-- 13 views · 9 tables</span></div>
+      </div>
+      <div class="jb-card" data-jb="3">
+        <div class="jb-icon" style="--c1:#F59E0B;--c2:#B45309">JN</div>
+        <div class="jb-name">Junie</div>
+        <div class="jb-ver">plugin ej-263.2144.30</div>
+        <div class="jb-lines"><div>Repo rules read before every edit</div><div>IP · coordinates · thresholds · verification gates</div><div class="dim">.junie/guidelines.md</div></div>
+        <div class="jb-code"><span class="d">## 8. Verification gates</span>
+<span class="g">pytest -q</span> <span class="d">→ 54 passed</span>
+<span class="g">npx tsc --noEmit && npm run build</span>
+<span class="g">scripts/jetbrains/inspect.sh</span></div>
+      </div>
+      <div class="jb-card" data-jb="4">
+        <div class="jb-icon" style="--c1:#FB7185;--c2:#9F1239">AIR</div>
+        <div class="jb-name">JetBrains Air</div>
+        <div class="jb-ver">Air CLI 3.3.0 · plugin in every IDE</div>
+        <div class="jb-lines"><div>Self-contained agent task briefs</div><div>One brief per feature, with acceptance checks</div><div class="dim">.air/tasks/01 · 02 · 03</div></div>
+        <div class="jb-code"><span class="cmd">$ air --version</span>
+<span class="g">air 3.3.0</span> <span class="d">(build 2026-12-18)</span>
+<span class="d">.air/tasks/</span>
+<span class="c">01-real-grid-scouting.md</span>
+<span class="c">02-operator-utility-blueprints.md</span></div>
+      </div>
+    </div>
+    <div class="jb-foot" id="jb-foot">
+      <div class="files"><span class="lbl">Committed receipts</span> &nbsp; <b>.idea/runConfigurations</b> · <b>.idea/dataSources.xml</b> · <b>docs/jetbrains/inspections</b> · <b>docs/screenshots/jetbrains</b></div>
+      <div class="jb-pill">● 4 JetBrains tools installed · 2 headless inspections · 5 run configs</div>
+    </div>
+  </section>
+
+  <!-- ======================= 12 · OUTRO ======================= -->
+  <section class="scene" id="s-outro">
+    <div class="outro-glow"></div>
+    <div class="outro-rings" id="outro-rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+    <div class="outro-wrap">
+      <div class="outro-logo" id="outro-logo">
+        <div class="intro-mark" style="width:116px;height:116px;border-radius:30px"><svg width="64" height="64" viewBox="0 0 20 20" fill="none"><path d="M3 15.5 8.2 4.5h3.2L16.8 15.5h-3.4l-1-2.4H7.3l-1 2.4H3Z" fill="#7FDCFF"/><path d="M8.3 10.6h3.2l-1.6-3.8-1.6 3.8Z" fill="#071120"/></svg></div>
+        <div class="outro-word">STRATUSGRID</div>
+      </div>
+      <div class="outro-tag grad" id="outro-tag">Evidence first. AI second.</div>
+      <div class="outro-sub" id="outro-sub">Real GRID data · Evidence on every card · A counter-strat you can defend</div>
+      <div class="outro-url" id="outro-url"><span class="u">github.com/</span>mimimoneydev/stratusgrid</div>
+      <div class="outro-chips">
+        <span class="outro-chip amber" id="outro-c1">Cloud9 × JetBrains · Sky's The Limit 2026</span>
+        <span class="outro-chip" id="outro-c2">Category 1 · Tactical FPS Scouting</span>
+        <span class="outro-chip violet" id="outro-c3">Best AI-Powered Workflow Story</span>
+        <span class="outro-chip emerald" id="outro-c4">MIT · 54 tests · 7 e2e · 0 API keys</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="progress"><div id="progress-fill"></div></div>
+  <div id="fade"></div>
+</div>
+
+<script>
+/* ===================== timeline + helpers ===================== */
+const TL = window.__TIMELINE__;
+const B = window.__BOXES__ || {};
+const TICKERS = {
+  scouting: [['Official GRID data', ''], ['857 series · 42,607 rounds', ''], ['13 maps · 176 teams', ''], ['n + 95% Wilson CI', 'amber']],
+  utility: [['Side · window · category', ''], ['Placeable first', 'amber'], ['Cast origins = observed', 'emerald'], ['Inferred landings = modelled', 'violet']],
+  sniper: [['Possession / buy rate + CI', 'rose'], ['Handoffs', 'rose'], ['Hold timing windows', 'rose'], ['Forward vs deep', 'rose']],
+  selfscout: [['Cloud9 self-scout', 'violet'], ['Predictable patterns', ''], ['Fix before next match', 'amber']],
+  analyst: [['No API key required', 'emerald'], ['Retrieve → ground → cite', ''], ['Intent · team · map resolved', '']],
+  coach: [['1 · Pick matchup', ''], ['2 · Read 3 tendencies', ''], ['3 · Counter blueprint', 'amber'], ['Copy brief', 'emerald']],
+  sandbox: [['Synthetic · clearly labelled', 'amber'], ['3 original maps · 24 rounds', ''], ['What-if counter-strat', 'violet'], ['60 FPS React-Konva', '']],
+};
+const TITLES = {
+  problem: 'The problem', scouting: 'Scouting Room — official GRID data', utility: 'Utility placement & ability analysis',
+  sniper: 'Operator tendency & sniper profiler', selfscout: 'Cloud9 self-scout', analyst: 'Grounded AI analyst',
+  coach: 'Coach Mode', sandbox: 'Synthetic sandbox · what-if', tech: 'Architecture & verification', jetbrains: 'JetBrains toolchain',
+};
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const easeInOut = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const eo = (t, a, b) => easeOut(p(t, a, b));
+const io = (t, a, b) => easeInOut(p(t, a, b));
+const lerp = (a, b, u) => a + (b - a) * u;
+const win = (t, a, b, c, d) => Math.min(p(t, a, b), 1 - p(t, c, d));   // in a..b, hold, out c..d
+const setT = (el, x, y, s = 1, o = 1, r = 0) => { if (!el) return; el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${s.toFixed(4)}) rotate(${r.toFixed(3)}deg)`; el.style.opacity = clamp(o).toFixed(3); };
+
+function cam(prefix, kfs, tau) {
+  const el = $('cam-' + prefix); if (!el) return;
+  let k = kfs[0];
+  if (tau >= kfs[kfs.length - 1].t) k = kfs[kfs.length - 1];
+  else if (tau > kfs[0].t) {
+    for (let i = 0; i < kfs.length - 1; i++) {
+      const a = kfs[i], b = kfs[i + 1];
+      if (tau >= a.t && tau <= b.t) {
+        const u = b.t === a.t ? 1 : easeInOut((tau - a.t) / (b.t - a.t));
+        k = { s: lerp(a.s, b.s, u), fx: lerp(a.fx, b.fx, u), fy: lerp(a.fy, b.fy, u), tx: lerp(a.tx, b.tx, u), ty: lerp(a.ty, b.ty, u) };
+        break;
+      }
+    }
+  }
+  el.style.transform = `translate(${(k.tx - k.fx * k.s).toFixed(2)}px, ${(k.ty - k.fy * k.s).toFixed(2)}px) scale(${k.s.toFixed(4)})`;
+}
+const K = (t, s, fx, fy, tx = 648, ty = 405) => ({ t, s, fx, fy, tx, ty });
+const F = (v, d = 648) => v; // frame-view coordinates helper (kept for readability)
+
+function hl(id, a, t, color = '251,191,36') {
+  const el = $(id); if (!el) return;
+  const v = clamp(a);
+  el.style.opacity = v.toFixed(3);
+  if (v > 0.001) {
+    const pulse = 0.5 + 0.5 * Math.sin(t * 4.0 + (id.length % 5));
+    el.style.boxShadow = `0 0 0 ${(3 + 2 * pulse).toFixed(2)}px rgba(${color},${(0.10 + 0.08 * pulse).toFixed(3)}), 0 0 28px rgba(${color},${(0.24 + 0.2 * pulse).toFixed(3)})`;
+  }
+}
+function placeHl(id, box, pad = 0) {
+  const el = $(id); if (!el || !box) return;
+  el.style.left = (box.x - pad) + 'px'; el.style.top = (box.y - pad) + 'px';
+  el.style.width = (box.w + pad * 2) + 'px'; el.style.height = (box.h + pad * 2) + 'px';
+}
+function setShot(id, a) { const el = $(id); if (el) el.style.opacity = clamp(a).toFixed(3); }
+
+/* ===================== build dynamic DOM ===================== */
+(function buildIntroPlate() {
+  const grid = $('plate-grid'); if (!grid) return;
+  const hot = {
+    '1,1': ['#F59E0B', 0.0], '1,2': ['#F59E0B', 0.6], '2,1': ['#F59E0B', 1.2], '2,2': ['#FBBF24', 0.3], '3,1': ['#38BDF8', 0.9],
+    '2,6': ['#38BDF8', 0.2], '3,6': ['#38BDF8', 1.1], '3,7': ['#A78BFA', 0.5], '4,6': ['#38BDF8', 1.6], '4,7': ['#38BDF8', 2.0],
+    '6,8': ['#F43F5E', 0.4], '6,9': ['#F43F5E', 1.0], '7,8': ['#F43F5E', 1.8], '7,9': ['#FBBF24', 0.7], '8,9': ['#F43F5E', 2.3],
+    '8,8': ['#38BDF8', 1.4], '5,4': ['#34D399', 0.8], '6,3': ['#34D399', 1.7], '9,2': ['#38BDF8', 2.6], '9,1': ['#A78BFA', 1.3],
+    '1,9': ['#F59E0B', 1.5], '10,10': ['#38BDF8', 2.1], '4,10': ['#F43F5E', 2.7], '7,5': ['#34D399', 2.4], '5,9': ['#38BDF8', 0.6],
+  };
+  for (let r = 0; r < 12; r++) for (let c = 0; c < 12; c++) {
+    const d = document.createElement('div'); d.className = 'pc';
+    d.style.left = (2 + c * 8) + '%'; d.style.top = (2 + r * 8) + '%';
+    const h = hot[r + ',' + c];
+    if (h) { d.dataset.color = h[0]; d.dataset.phase = String(h[1]); d.classList.add('hot'); }
+    grid.appendChild(d);
+  }
+})();
+
+(function initTickers() {
+  for (const [scene, items] of Object.entries(TICKERS)) {
+    const host = $('s-' + scene); if (!host) continue;
+    const t = document.createElement('div'); t.className = 'ticker'; t.id = 'tick-' + scene;
+    for (const [label, cls] of items) {
+      const it = document.createElement('span'); it.className = 'tick-item ' + (cls || '');
+      it.innerHTML = '<i></i>' + label; t.appendChild(it);
+    }
+    host.appendChild(t);
+  }
+})();
+
+/* place highlight boxes from measured coordinates */
+(function placeAll() {
+  const s = B.scouting || {}, sl = B.sliced || {}, u = B.utility || {}, ul = B.utilityLanding || {}, sn = B.sniper || {};
+  const ss = B.selfscout || {}, an = B.analyst || {}, c1 = B.coach1 || {}, c2 = B.coach2 || {}, c3 = B.coach3 || {}, sd = B.sandbox || {}, ct = B.counter || {};
+  placeHl('hl-badge', s.badge, 4); placeHl('hl-rail', { x: 12, y: 160, w: 268, h: 120 }, 2);
+  placeHl('hl-card1', s.card1, 3); placeHl('hl-ev1', s.card1Evidence, 4);
+  const map = sl.map || s.map || { x: 359, y: 168, w: 630, h: 630 };
+  const cell = 630 / 12;
+  placeHl('hl-cell', { x: map.x + cell * 1, y: map.y + cell * 7, w: cell, h: cell }, 3);
+  placeHl('hl-overlay', sl.overlay, 3);
+  placeHl('hl-filters', { x: 12, y: 490, w: 268, h: 180 }, 2);
+  placeHl('hl-placeable', u.placeable, 4); placeHl('hl-cast', u.layerNote, 3); placeHl('hl-landing', ul.landingNote, 3);
+  placeHl('hl-holders', sn.holders, 4); placeHl('hl-handoffs', sn.handoffs, 4); placeHl('hl-timing', sn.timing, 4); placeHl('hl-depth', sn.depth, 4); placeHl('hl-zones', sn.zones, 4);
+  placeHl('hl-selfbanner', ss.banner, 3); placeHl('hl-selfcard1', ss.card1, 3); placeHl('hl-selfcard2', ss.card2, 3);
+  placeHl('hl-answer', { x: 1084, y: 146, w: 330, h: 194 }, 4); placeHl('hl-cites', an.citations, 3);
+  placeHl('hl-coach-summary', c1.summary, 4); placeHl('hl-coach-denom', c1.denom, 4);
+  placeHl('hl-coach-card', c2.card1, 4); placeHl('hl-coach-p1', c3.p1, 4); placeHl('hl-coach-samples', c3.samples, 4); placeHl('hl-coach-copy', c3.copy, 4);
+  placeHl('hl-sandbox-banner', sd.banner, 3); placeHl('hl-sandbox-map', sd.canvas, 4); placeHl('hl-sandbox-insp', sd.inspector, 4);
+  placeHl('hl-score', ct.score, 4); placeHl('hl-deploy', ct.deploy, 4);
+})();
+
+/* ===================== per-scene updaters ===================== */
+const UPD = {};
+
+/* ---------- 1 · INTRO ---------- */
+UPD.intro = (t) => {
+  const plate = $('intro-plate');
+  if (plate) {
+    const a = eo(t, 0.0, 1.4);
+    plate.style.opacity = a.toFixed(3);
+    plate.style.transform = `translate(${(1 - a) * 60}px, ${(1 - a) * 30}px)`;
+  }
+  document.querySelectorAll('#plate-grid .pc.hot').forEach((c, i) => {
+    const ph = parseFloat(c.dataset.phase || '0'); const col = c.dataset.color;
+    const base = eo(t, 0.7 + (i % 9) * 0.11, 1.6 + (i % 9) * 0.11);
+    const pulse = 0.55 + 0.45 * Math.sin(t * 1.25 + ph * 1.7);
+    c.style.opacity = (base * (0.35 + 0.6 * pulse)).toFixed(3);
+    c.style.background = col; c.style.borderColor = col;
+    c.style.boxShadow = `0 0 ${(14 + 10 * pulse).toFixed(1)}px ${col}`;
+  });
+  document.querySelectorAll('#plate-grid .pc:not(.hot)').forEach((c, i) => {
+    c.style.opacity = (0.55 * eo(t, 0.2 + (i % 12) * 0.03, 1.4)).toFixed(3);
+  });
+  const scan = $('plate-scan'); if (scan) { scan.style.opacity = '0.85'; scan.style.top = (2 + ((t * 9) % 94)) + '%'; }
+  const kick = $('intro-kicker'); if (kick) { const a = eo(t, 0.25, 0.9); setT(kick, 0, (1 - a) * 14, 1, a); }
+  const logo = $('intro-logo'); if (logo) { const a = eo(t, 0.55, 1.25); setT(logo, 0, (1 - a) * 18, lerp(0.92, 1, a), a); }
+  const l1 = $('h1-l1'), l2 = $('h1-l2');
+  if (l1) setT(l1, 0, (1 - eo(t, 0.95, 1.65)) * 120, 1, 1);
+  if (l2) setT(l2, 0, (1 - eo(t, 1.15, 1.85)) * 120, 1, 1);
+  const sub = $('intro-sub'); if (sub) { const a = eo(t, 1.75, 2.35); setT(sub, 0, (1 - a) * 16, 1, a); }
+  ['chip-1', 'chip-2', 'chip-3'].forEach((id, i) => {
+    const el = $(id); if (!el) return; const a = eo(t, 2.3 + i * 0.22, 2.8 + i * 0.22);
+    setT(el, 0, (1 - a) * 16, 1, a);
+  });
+};
+
+/* ---------- 2 · PROBLEM ---------- */
+UPD.problem = (t) => {
+  const k = $('prob-kick'); if (k) setT(k, 0, (1 - eo(t, 0.25, 0.8)) * 12, 1, eo(t, 0.25, 0.8));
+  const h = $('prob-h'); if (h) setT(h, 0, (1 - eo(t, 0.45, 1.1)) * 26, 1, eo(t, 0.45, 1.1));
+  const L = $('prob-left'), R = $('prob-right');
+  if (L) { const a = eo(t, 0.8, 1.4); setT(L, 0, (1 - a) * 30, 1, a); }
+  if (R) { const a = eo(t, 5.1, 5.8); setT(R, 0, (1 - a) * 40, 1, a); }
+  const times = [1.5, 2.5, 3.5, 6.0, 7.0, 8.0];
+  document.querySelectorAll('.prob-row').forEach((el, i) => {
+    const a = eo(t, times[i], times[i] + 0.55);
+    el.style.opacity = a.toFixed(3); el.style.transform = `translateX(${(1 - a) * 26}px)`;
+  });
+  const pfT = [9.4, 9.9, 10.1, 10.5, 10.7, 11.0];
+  document.querySelectorAll('.prob-foot [data-pf]').forEach((el, i) => {
+    const a = eo(t, pfT[i], pfT[i] + 0.45);
+    el.style.opacity = a.toFixed(3); el.style.transform = `translateY(${(1 - a) * 12}px)`;
+  });
+};
+
+/* ---------- 3 · SCOUTING ROOM ---------- */
+UPD.scouting = (t, S, T) => {
+  const fr = $('frame-scouting');
+  if (fr) { const a = eo(t, 0.0, 0.7); fr.style.opacity = a.toFixed(3); fr.style.transform = `translateY(${(1 - a) * 22}px) scale(${lerp(0.965, 1, a).toFixed(4)})`; }
+  cam('sa', [
+    K(0.0, 0.9, 720, 450), K(1.3, 0.94, 720, 450),
+    K(2.4, 1.32, 360, 44, 648, 232), K(6.6, 1.36, 360, 44, 648, 232),
+    K(7.8, 1.52, 1248, 300, 900, 420), K(11.4, 1.55, 1248, 300, 900, 420),
+    K(12.3, 1.68, 1248, 298, 872, 430), K(16.2, 1.74, 1248, 298, 872, 430),
+    K(17.2, 1.55, 1248, 300, 900, 420), K(24.6, 1.5, 1248, 300, 900, 420),
+  ], t);
+  const aB = io(t, 17.6, 18.4);
+  setShot('shot-scouting-a', 1 - aB); setShot('shot-scouting-b', aB);
+  cam('sb', [
+    K(17.6, 1.5, 454, 720, 720, 470), K(20.0, 1.5, 454, 720, 720, 470),
+    K(21.4, 1.16, 560, 560, 648, 420), K(24.8, 1.1, 600, 520, 648, 410),
+  ], t);
+  hl('hl-badge', win(t, 2.3, 2.9, 6.4, 7.0), T, '56,200,255');
+  hl('hl-rail', win(t, 8.4, 9.0, 10.9, 11.4), T, '56,200,255');
+  hl('hl-card1', win(t, 11.9, 12.5, 15.8, 16.3), T);
+  hl('hl-ev1', win(t, 12.5, 13.1, 15.8, 16.3), T);
+  hl('hl-cell', win(t, 18.6, 19.2, 23.8, 24.4), T);
+  hl('hl-overlay', win(t, 19.2, 19.8, 23.8, 24.4), T);
+};
+
+/* ---------- 4 · UTILITY ---------- */
+UPD.utility = (t, S, T) => {
+  cam('ua', [
+    K(0.0, 0.9, 720, 450), K(0.8, 0.92, 720, 450),
+    K(1.8, 1.5, 146, 560, 420, 480), K(3.9, 1.54, 146, 560, 420, 480),
+    K(4.8, 1.56, 1248, 360, 880, 420), K(7.4, 1.6, 1248, 360, 880, 420),
+    K(8.2, 1.8, 1248, 208, 860, 380), K(10.2, 1.86, 1248, 208, 860, 380),
+    K(10.9, 1.6, 1248, 360, 880, 420), K(15.8, 1.52, 1248, 360, 880, 420),
+  ], t);
+  const aB = io(t, 10.4, 11.1);
+  setShot('shot-utility-a', 1 - aB); setShot('shot-utility-b', aB);
+  cam('ub', [K(10.4, 1.78, 1248, 216, 860, 390), K(13.0, 1.84, 1248, 216, 860, 390), K(15.6, 1.56, 1248, 360, 880, 420)], t);
+  hl('hl-filters', win(t, 1.5, 2.1, 3.6, 4.1), T, '56,200,255');
+  hl('hl-placeable', win(t, 4.9, 5.5, 7.4, 7.9), T);
+  hl('hl-cast', win(t, 8.3, 8.9, 10.2, 10.7), T, '52,211,153');
+  hl('hl-landing', win(t, 11.2, 11.8, 15.4, 15.9), T, '167,139,250');
+};
+
+/* ---------- 5 · SNIPER ---------- */
+UPD.sniper = (t, S, T) => {
+  cam('sn', [
+    K(0.0, 0.9, 720, 450), K(0.7, 0.93, 720, 450),
+    K(1.6, 1.58, 1248, 360, 880, 400), K(3.6, 1.62, 1248, 360, 880, 400),
+    K(4.2, 1.62, 1248, 512, 880, 400), K(5.5, 1.62, 1248, 512, 880, 400),
+    K(6.1, 1.62, 1248, 592, 880, 400), K(7.3, 1.62, 1248, 592, 880, 400),
+    K(7.9, 1.62, 1248, 686, 880, 400), K(9.0, 1.62, 1248, 686, 880, 400),
+    K(9.6, 1.5, 1248, 850, 880, 470), K(11.0, 1.46, 1248, 850, 880, 470),
+    K(11.9, 0.98, 720, 450), K(12.4, 0.96, 720, 450),
+  ], t);
+  hl('hl-holders', win(t, 1.5, 2.1, 3.6, 4.1), T, '244,63,94');
+  hl('hl-handoffs', win(t, 4.2, 4.7, 5.4, 5.9), T, '244,63,94');
+  hl('hl-timing', win(t, 6.1, 6.6, 7.3, 7.8), T, '244,63,94');
+  hl('hl-depth', win(t, 7.9, 8.4, 9.0, 9.5), T, '244,63,94');
+  hl('hl-zones', win(t, 9.6, 10.1, 11.1, 11.6), T, '244,63,94');
+};
+
+/* ---------- 6 · SELF-SCOUT ---------- */
+UPD.selfscout = (t, S, T) => {
+  cam('self', [
+    K(0.0, 0.9, 720, 450), K(0.7, 0.94, 720, 450),
+    K(1.6, 1.5, 1248, 430, 880, 410), K(3.2, 1.54, 1248, 430, 880, 410),
+    K(3.8, 1.58, 1248, 380, 880, 400), K(7.8, 1.56, 1248, 400, 880, 400),
+    K(8.5, 0.98, 720, 450),
+  ], t);
+  hl('hl-selfbanner', win(t, 0.9, 1.5, 3.2, 3.7), T, '167,139,250');
+  hl('hl-selfcard1', win(t, 3.4, 4.0, 5.2, 5.7), T);
+  hl('hl-selfcard2', win(t, 5.3, 5.9, 7.6, 8.1), T);
+};
+
+/* ---------- 7 · ANALYST ---------- */
+UPD.analyst = (t, S, T) => {
+  cam('an', [
+    K(0.0, 0.9, 720, 450), K(0.7, 0.94, 720, 450),
+    K(1.7, 1.46, 1240, 390, 880, 436), K(4.8, 1.5, 1240, 390, 880, 436),
+    K(5.6, 1.6, 1240, 470, 880, 440), K(10.4, 1.66, 1240, 480, 880, 444),
+    K(11.0, 1.3, 1100, 450, 800, 410),
+  ], t);
+  hl('hl-answer', win(t, 1.0, 1.6, 4.6, 5.1), T, '56,200,255');
+  hl('hl-cites', win(t, 5.4, 6.0, 10.2, 10.8), T, '52,211,153');
+};
+
+/* ---------- 8 · COACH MODE ---------- */
+UPD.coach = (t, S, T) => {
+  cam('c1', [K(0.0, 0.9, 720, 450), K(0.6, 0.93, 720, 450), K(1.4, 1.06, 760, 400, 700, 420), K(3.3, 1.1, 760, 400, 700, 420)], t);
+  const aB = io(t, 3.3, 3.9), aC = io(t, 6.4, 7.0);
+  setShot('shot-coach-a', 1 - aB); setShot('shot-coach-b', aB * (1 - aC)); setShot('shot-coach-c', aC);
+  cam('c2', [K(3.3, 1.18, 420, 360, 660, 440), K(5.6, 1.22, 420, 360, 660, 440), K(6.5, 1.0, 720, 450)], t);
+  cam('c3', [K(6.4, 1.08, 560, 360, 720, 420), K(7.4, 1.14, 560, 380, 700, 440), K(10.4, 1.1, 620, 400, 700, 440)], t);
+  hl('hl-coach-summary', win(t, 1.2, 1.8, 2.9, 3.3), T, '56,200,255');
+  hl('hl-coach-denom', win(t, 1.7, 2.2, 2.9, 3.3), T);
+  hl('hl-coach-card', win(t, 3.8, 4.4, 5.8, 6.3), T);
+  hl('hl-coach-p1', win(t, 7.0, 7.6, 9.6, 10.2), T);
+  hl('hl-coach-samples', win(t, 7.4, 8.0, 9.6, 10.2), T, '52,211,153');
+  hl('hl-coach-copy', win(t, 8.0, 8.5, 9.6, 10.2), T, '56,200,255');
+};
+
+/* ---------- 9 · SANDBOX ---------- */
+UPD.sandbox = (t, S, T) => {
+  cam('sd1', [K(0.0, 0.9, 720, 450), K(0.7, 0.93, 720, 450), K(1.6, 1.04, 720, 450, 648, 420), K(4.4, 1.08, 720, 450, 648, 420)], t);
+  const aB = io(t, 4.5, 5.1);
+  setShot('shot-sandbox-a', 1 - aB); setShot('shot-sandbox-b', aB);
+  cam('sd2', [
+    K(4.5, 1.32, 800, 440, 720, 430), K(5.6, 1.52, 1262, 340, 880, 400), K(7.4, 1.58, 1262, 340, 880, 400),
+    K(8.2, 1.42, 1262, 420, 880, 420), K(10.4, 1.38, 1262, 440, 880, 420),
+  ], t);
+  hl('hl-sandbox-banner', win(t, 0.9, 1.5, 2.6, 3.1), T);
+  hl('hl-sandbox-map', win(t, 1.6, 2.2, 3.4, 3.9), T, '56,200,255');
+  hl('hl-sandbox-insp', win(t, 3.4, 4.0, 4.5, 4.9), T, '167,139,250');
+  hl('hl-score', win(t, 5.4, 6.0, 7.4, 7.9), T);
+  hl('hl-deploy', win(t, 8.0, 8.6, 10.2, 10.7), T, '56,200,255');
+};
+
+/* ---------- 10 · TECH ---------- */
+UPD.tech = (t, S, T) => {
+  const k = $('tech-kick'); if (k) setT(k, 0, (1 - eo(t, 0.25, 0.8)) * 12, 1, eo(t, 0.25, 0.8));
+  const h = $('tech-h'); if (h) setT(h, 0, (1 - eo(t, 0.4, 1.05)) * 26, 1, eo(t, 0.4, 1.05));
+  const boxT = [0.9, 2.0, 3.3, 4.6];
+  document.querySelectorAll('.arch-box').forEach((el, i) => {
+    const a = eo(t, boxT[i], boxT[i] + 0.6);
+    el.style.opacity = a.toFixed(3); el.style.transform = `translateX(${(1 - a) * -34}px)`;
+  });
+  const term = $('term'); if (term) { const a = eo(t, 1.6, 2.3); setT(term, (1 - a) * 40, 0, 1, a); }
+  const tlT = [2.4, 3.2, 3.8, 4.6, 5.2, 6.0, 7.4];
+  document.querySelectorAll('.term-line').forEach((el, i) => { el.style.opacity = eo(t, tlT[i], tlT[i] + 0.35).toFixed(3); });
+  const cur = $('term-cursor'); if (cur) cur.style.opacity = (0.25 + 0.75 * (Math.sin(t * 7) > 0 ? 1 : 0)).toFixed(2);
+  const stT = [6.6, 6.9, 7.2, 7.5, 7.8, 8.1, 8.4];
+  document.querySelectorAll('.stat').forEach((el, i) => {
+    const a = eo(t, stT[i], stT[i] + 0.45);
+    el.style.opacity = a.toFixed(3); el.style.transform = `translateY(${(1 - a) * 12}px)`;
+  });
+};
+
+/* ---------- 11 · JETBRAINS ---------- */
+UPD.jetbrains = (t, S, T) => {
+  const k = $('jb-kick'); if (k) setT(k, 0, (1 - eo(t, 0.25, 0.8)) * 12, 1, eo(t, 0.25, 0.8));
+  const h = $('jb-h'); if (h) setT(h, 0, (1 - eo(t, 0.4, 1.05)) * 26, 1, eo(t, 0.4, 1.05));
+  const cardT = [0.7, 1.25, 1.8, 2.35, 2.9];
+  const focusT = [3.9, 6.2, 9.4, 11.6, 14.0];
+  document.querySelectorAll('.jb-card').forEach((el, i) => {
+    const a = eo(t, cardT[i], cardT[i] + 0.6);
+    const f = win(t, focusT[i], focusT[i] + 0.5, focusT[i] + 1.9, focusT[i] + 2.4);
+    const lift = -10 * f - 6 * a * 0;
+    el.style.opacity = a.toFixed(3);
+    el.style.transform = `translateY(${((1 - a) * 40 + lift).toFixed(2)}px) scale(${(1 + 0.035 * f).toFixed(4)})`;
+    el.style.borderColor = f > 0.02 ? `rgba(0,174,239,${(0.35 + 0.55 * f).toFixed(3)})` : 'rgba(60,100,150,.5)';
+    el.style.boxShadow = f > 0.02 ? `0 30px 80px rgba(0,0,0,.5), 0 0 ${Math.round(60 * f)}px rgba(0,174,239,${(0.28 * f).toFixed(3)})` : '0 26px 70px rgba(0,0,0,.45)';
+  });
+  const foot = $('jb-foot'); if (foot) { const a = eo(t, 9.0, 9.7); setT(foot, 0, (1 - a) * 14, 1, a); }
+};
+
+/* ---------- 12 · OUTRO ---------- */
+UPD.outro = (t, S, T) => {
+  const rings = $('outro-rings');
+  if (rings) {
+    rings.style.opacity = (0.9 * eo(t, 0.1, 1.2)).toFixed(3);
+    rings.querySelectorAll('.ring').forEach((r, i) => {
+      const s = 0.62 + 0.1 * i + 0.025 * Math.sin(t * 0.8 + i);
+      r.style.transform = `scale(${s.toFixed(4)})`;
+      r.style.opacity = (0.85 - 0.17 * i).toFixed(3);
+    });
+  }
+  const logo = $('outro-logo'); if (logo) { const a = eo(t, 0.3, 1.0); setT(logo, 0, (1 - a) * 22, lerp(0.94, 1, a), a); }
+  const tag = $('outro-tag'); if (tag) { const a = eo(t, 0.9, 1.5); setT(tag, 0, (1 - a) * 20, 1, a); }
+  const sub = $('outro-sub'); if (sub) { const a = eo(t, 1.4, 2.0); setT(sub, 0, (1 - a) * 14, 1, a); }
+  const url = $('outro-url'); if (url) { const a = eo(t, 1.9, 2.5); setT(url, 0, (1 - a) * 16, 1, a); }
+  ['outro-c1', 'outro-c2', 'outro-c3', 'outro-c4'].forEach((id, i) => {
+    const el = $(id); if (!el) return; const a = eo(t, 2.4 + i * 0.2, 2.9 + i * 0.2); setT(el, 0, (1 - a) * 12, 1, a);
+  });
+};
+
+/* ===================== master seek ===================== */
+let lastScene = null;
+function buildTicker(scene) {
+  const tick = $('tick-' + scene); if (!tick) return;
+  Array.from(tick.children).forEach((c) => { c.style.opacity = '0'; });
+}
+function seek(t) {
+  const sc = TL.scenes;
+  let active = null, activeA = 0;
+  for (const s of sc) {
+    const el = $('s-' + s.id); if (!el) continue;
+    const fin = p(t, s.start, s.start + 0.55);
+    const fout = 1 - p(t, s.end - 0.5, s.end);
+    const a = clamp(Math.min(fin, fout));
+    el.style.opacity = a.toFixed(3);
+    el.style.visibility = a > 0.001 ? 'visible' : 'hidden';
+    if (t >= s.start - 0.001 && t < s.end) { active = s; activeA = a; }
+    if (a > 0.001 && UPD[s.id]) UPD[s.id](t - s.start, s, t);
+  }
+  const chrome = $('chrome');
+  if (chrome) {
+    const isContent = active && !['intro', 'outro'].includes(active.id);
+    chrome.style.opacity = isContent ? clamp(activeA * 1.2).toFixed(3) : '0';
+  }
+  if (active && active.id !== lastScene) {
+    lastScene = active.id;
+    const title = $('chrome-title'); if (title) title.textContent = TITLES[active.id] || '';
+    buildTicker(active.id);
+  }
+  if (active) {
+    const tick = $('tick-' + active.id);
+    if (tick) Array.from(tick.children).forEach((c, i) => {
+      const tau = t - active.start;
+      const a = eo(tau, 0.75 + i * 0.22, 0.75 + i * 0.22 + 0.45);
+      c.style.opacity = a.toFixed(3); c.style.transform = `translateY(${(1 - a) * 12}px)`;
+    });
+  }
+  const fill = $('progress-fill'); if (fill) fill.style.width = (clamp(t / TL.total) * 100).toFixed(3) + '%';
+  const fade = $('fade');
+  if (fade) {
+    const fin = 1 - p(t, 0.0, 0.45);
+    const fout = p(t, TL.total - 1.1, TL.total - 0.05);
+    fade.style.opacity = clamp(Math.max(fin, fout)).toFixed(3);
+  }
+}
+window.SG = { seek, total: () => TL.total };
+/* first paint */
+seek(0);
+</script>
+</body>
+</html>
