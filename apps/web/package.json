@@ -2,11 +2,12 @@
   "name": "stratusgrid-web",
   "version": "1.0.0",
   "private": true,
-  "description": "StratusGrid \u2014 High-Altitude Tactical Telemetry & Counter-Strat War Room (Next.js 15 + React-Konva)",
+  "description": "StratusGrid — High-Altitude Tactical Telemetry & Counter-Strat War Room (Next.js 15 + React-Konva)",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start -p 3000",
+    "prestart": "next build",
+    "start": "next start -H 0.0.0.0 -p ${PORT:-3000}",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test"
   },

@@ -11,6 +11,21 @@ Built for **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — Category 1
 
 ---
 
+## Judge's 60-second tour
+
+**Live demo:** <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM> — no login, no install. The hosted build runs on the embedded official-GRID snapshot (the header badge reads `SNAPSHOT`; start the engine locally for `ENGINE LIVE`).
+
+1. **Open the demo** → the **Scouting Room** loads on official GRID aggregates (857 series · 42,607 rounds · 13 maps · 176 teams). Every insight card states its sample size and 95% Wilson interval.
+2. **Pick the matchup** in the left rail: team **Team Liquid Visa**, map **Fracture** (or any team and map).
+3. **Click `Coach Mode`** (top right) → Step 1 shows the round-denominator check → **Build scouting brief**.
+4. **Read three tendencies** → Step 2: three plain-language tendencies with evidence bars and hot-zone maps → **Build counter blueprint**.
+5. **Step 3 · Counter blueprint** → prioritised actions (P1/P2/P3) with a sample-size check → **Copy brief** copies the coach-ready text.
+6. *(Optional)* Back in the Scouting Room: the **Utility** tab toggles **Cast origins (observed)** vs **Inferred landings (modelled)**; the **Sniper** tab shows holders, buy rate with 95% CI, handoffs, timing windows and setup depth; **Scout Cloud9 ourselves** opens the self-scout; the **AI Analyst** tab answers plain-English questions with evidence citations.
+
+Hosted routes: [`/ai-workflow`](https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/ai-workflow?sharecode=ZL5VDR6JRM) · [`/dossier`](https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/dossier?sharecode=ZL5VDR6JRM) · [`/war-room`](https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/war-room?sharecode=ZL5VDR6JRM) (synthetic sandbox). Prefer local? See [Quick start](#quick-start).
+
+---
+
 ## What it is
 
 Two surfaces, one codebase:

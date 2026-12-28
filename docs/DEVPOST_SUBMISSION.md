@@ -1,6 +1,6 @@
 # Devpost submission copy — StratusGrid
 
-Ready-to-paste text for the Devpost submission form. Replace the `‹…›` placeholders with the live URLs before submitting.
+Ready-to-paste text for the Devpost submission form. The live demo URL is filled in; the only remaining placeholder is the public YouTube URL for the demo video.
 
 ---
 
@@ -22,10 +22,10 @@ Also submitted for: **Best AI-Powered Workflow Story ($1,000 bonus)**
 | Field | Value |
 | --- | --- |
 | Public repository | `https://github.com/mimimoneydev/stratusgrid` |
-| Live demo | `‹hosted URL — see docs/DEPLOYMENT.md›` |
+| Live demo | <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM> (hosted Scouting Room; runs on the embedded official-GRID snapshot) |
 | Demo video (≤ 3 min) | In-repo: [`docs/video/stratusgrid-demo.mp4`](video/stratusgrid-demo.mp4) (2:52, 1080p30, `en-US-AndrewNeural` narration) · `‹YouTube URL after upload›` |
 | AI workflow story (bonus) | `https://github.com/mimimoneydev/stratusgrid/blob/main/AI_SHOWCASE.md` |
-| AI workflow interactive page | `‹hosted URL›/ai-workflow` |
+| AI workflow interactive page | <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/ai-workflow?sharecode=ZL5VDR6JRM> |
 | Methodology | `https://github.com/mimimoneydev/stratusgrid/blob/main/docs/METHODOLOGY.md` |
 
 ---
