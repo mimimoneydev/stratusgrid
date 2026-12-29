@@ -6,7 +6,7 @@ Built for **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — Category 1
 
 [![CI](https://github.com/mimimoneydev/stratusgrid/actions/workflows/ci.yml/badge.svg)](https://github.com/mimimoneydev/stratusgrid/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00AEEF.svg)](LICENSE)
-![Tests](https://img.shields.io/badge/pytest-54%20passed-10B981)
+![Tests](https://img.shields.io/badge/pytest-55%20passed-10B981)
 ![E2E](https://img.shields.io/badge/playwright-7%20passed-10B981)
 
 ---
@@ -305,11 +305,11 @@ Interactive docs at `http://localhost:8000/docs`.
 
 | Tool | Installed locally | Role | Committed artifacts |
 | --- | --- | --- | --- |
-| **JetBrains Air** | Air CLI **3.3.0** (`~/.local/bin/air`) + Air plugin bundled in each 2026.3 IDE | Agent task briefs and agent sessions spanning web + engine | `.air/README.md`, `.air/tasks/*.md` |
+| **JetBrains Air** | Air CLI **3.3.0** (`~/.local/bin/air`) + Air plugin bundled in each 2026.3 IDE | Agent task briefs spanning web + engine. `air login` is currently refused at account level (`no AI access sources`), so briefs run through Junie CLI | `.air/README.md`, `.air/tasks/*.md` |
 | **WebStorm** | **2026.3.2** (`WS-263.9005.87`, arm64) | Frontend development, headless inspections, e2e | `.idea/runConfigurations/Web_Frontend__WebStorm_.xml`, `Web_E2E__WebStorm_.xml` |
 | **PyCharm** | **2026.3.2** (`PY-263.9005.85`, arm64) | Engine, ETL, tests, headless inspections | `.idea/runConfigurations/Analytics_Engine__PyCharm_.xml`, `Engine_Tests__PyCharm_.xml`, `Export_Warehouse__PyCharm_.xml` |
 | **DataGrip** | **2026.3.2** (`DB-263.9005.88`, arm64) | DuckDB views and bundle inspection | `.idea/sqldialects.xml`, `.idea/dataSources.xml`, `data/warehouse/stratusgrid.duckdb` via `python -m app.export_warehouse` |
-| **Junie** | `ej-263.2144.30` plugin + repo rules | Repo rules and gates | `.junie/guidelines.md` |
+| **Junie** | **Junie CLI 26.12.2** (`~/.local/bin/junie`, free Junie Lite tier) + `ej-263.2144.30` plugin + repo rules | Real agent task: wrote a regression test (**55 passed**) and ran a read-only review of the Air brief | `.junie/guidelines.md`, `docs/jetbrains/junie-session/` (`transcript.txt`, `change.diff`, `air-brief-review.txt`), `docs/screenshots/jetbrains/Junie-cli-auth.png` |
 
 Installation details, first-run status and the raw inspection receipts are in [`docs/jetbrains/README.md`](docs/jetbrains/README.md). The full AI-powered workflow story, including receipts and real iteration loops, is in [`AI_SHOWCASE.md`](AI_SHOWCASE.md). The interactive version is at `/ai-workflow`.
 
@@ -319,13 +319,14 @@ Installation details, first-run status and the raw inspection receipts are in [`
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Backend tests | `cd services/engine && pytest -q` | **54 passed** (36 sandbox + 18 real GRID) |
+| Backend tests | `cd services/engine && pytest -q` | **55 passed** (36 sandbox + 19 real GRID) |
 | TypeScript | `cd apps/web && npx tsc --noEmit` | clean |
 | Production build | `cd apps/web && npm run build` | clean — `/`, `/war-room`, `/dossier`, `/ai-workflow`, `/engine/*` |
 | Browser e2e | `cd apps/web && npm run test:e2e` | **7 passed** (Scouting Room, filters, tabs, analyst, Coach Mode, sandbox label, dossier/workflow) |
 | Offline mode | stop the engine, reload `/` | badge reads `SNAPSHOT`; profiles, Coach Mode, analyst snapshot all work |
 | Dossier print | print `/dossier` to PDF | 3 A4 pages, white margins, verified page by page |
 | JetBrains inspections | `scripts/jetbrains/inspect.sh` | WebStorm **51 → 19** findings on `apps/web`; PyCharm **228 → 198** on `services/engine` (raw XML in `docs/jetbrains/inspections/`) |
+| Junie CLI session | `docs/jetbrains/junie-session/` | Junie CLI 26.12.2 (Junie Lite) added `test_utility_rows_merge_opponents_unfiltered_and_filter_when_requested` → **55 passed**; read-only review of `.air/tasks/01-real-grid-scouting.md` |
 | Demo video | `docs/video/stratusgrid-demo.mp4` | 1920×1080 · 30 fps · **2:52** (< 3:00) · narrated by `en-US-AndrewNeural` · rebuild with `./video/build.sh` |
 | CI | `.github/workflows/ci.yml` | engine + web + e2e jobs on every push/PR |
 | Docker | `docker compose up --build` | files provided; not executed in the build sandbox (no Docker daemon) |
@@ -351,7 +352,7 @@ Installation details, first-run status and the raw inspection receipts are in [`
 - **Small samples are flagged.** Coach Mode marks cards with fewer than 8 rounds as *directional only*; Wilson intervals widen.
 - **The sandbox is simulated.** It is labelled everywhere and never mixed with official aggregates.
 - **No live feed.** Pre-match scouting on historical series, not a live overlay.
-- **JetBrains IDEs.** WebStorm, PyCharm, DataGrip 2026.3.2 and Air CLI 3.3.0 are installed on the build machine; headless inspections and DataGrip's warehouse export run without a GUI. First-run activation/trust dialogs and GUI screen recordings need one human click-through — see [`docs/jetbrains/README.md`](docs/jetbrains/README.md) for the exact state and screenshots.
+- **JetBrains IDEs.** WebStorm, PyCharm, DataGrip 2026.3.2, Air CLI 3.3.0 and Junie CLI 26.12.2 are installed on the build machine; headless inspections, DataGrip's warehouse export and Junie CLI sessions run without a GUI. Junie CLI is authenticated on the free Junie Lite tier and ran a real task (Loop 10); `air login` is refused at account level (`no AI access sources` — no AI Pro/Ultimate plan), and IDE activation/trust dialogs still need one human click — see [`docs/jetbrains/README.md`](docs/jetbrains/README.md) for the exact state and screenshots.
 
 ---
 

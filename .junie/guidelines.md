@@ -82,7 +82,7 @@ Run these before claiming a change is done:
 ```bash
 # Backend
 cd services/engine
-.venv/bin/pytest -q                      # 54 tests (36 sandbox + 18 real GRID), all green
+.venv/bin/pytest -q                      # 55 tests (36 sandbox + 19 real GRID), all green
 
 # Frontend
 cd apps/web

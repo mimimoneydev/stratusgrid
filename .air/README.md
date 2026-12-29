@@ -14,7 +14,7 @@ This folder holds the self-contained task briefs used for agentic work on Stratu
 
 ## Local toolchain (verified on the build machine)
 
-WebStorm 2026.3.2, PyCharm 2026.3.2, DataGrip 2026.3.2 (arm64), Air CLI 3.3.0 and the Junie plugin are installed. Headless inspections and DataGrip's warehouse export work before any GUI login:
+WebStorm 2026.3.2, PyCharm 2026.3.2, DataGrip 2026.3.2 (arm64), Air CLI 3.3.0, Junie CLI 26.12.2 (free Junie Lite tier, authenticated) and the Junie plugin are installed. `air login` is currently refused at account level (`no AI access sources`), so these briefs are executed by Junie CLI — see [`docs/jetbrains/README.md`](../docs/jetbrains/README.md) §5. Headless inspections and DataGrip's warehouse export work before any GUI login:
 
 ```bash
 scripts/jetbrains/inspect.sh              # WebStorm (apps/web) + PyCharm (services/engine) → docs/jetbrains/inspections/

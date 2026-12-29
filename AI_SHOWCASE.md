@@ -141,7 +141,7 @@ StratusGrid was built through an AI-native engineering loop: a principal-enginee
 | AI accelerated | Humans owned |
 | --- | --- |
 | Scaffolding the monorepo, FastAPI service, Next.js pages, real-GRID components and the React-Konva sandbox | Product thesis: auditable spatial evidence with denominators rather than a chatbot or a heatmap dump |
-| Drafting the ETL, the 13 DuckDB views, 54 pytest tests, strict TypeScript types and the Playwright suite | Tactical definitions and thresholds: 12×12 zone bins, Wilson intervals, category priorities, sandbox thresholds (4.0s/220px, 180px/3.5s, 55px/s, 48/34/18 weights) |
+| Drafting the ETL, the 13 DuckDB views, 55 pytest tests, strict TypeScript types and the Playwright suite | Tactical definitions and thresholds: 12×12 zone bins, Wilson intervals, category priorities, sandbox thresholds (4.0s/220px, 180px/3.5s, 55px/s, 48/34/18 weights) |
 | Writing the analyst's intent router, entity resolution, evidence builders and offline snapshot | IP and data rules: original maps, agents and roles; no third-party assets; only aggregates committed |
 | Producing docs, Devpost copy, demo script, JetBrains run configurations, DataGrip data source, Junie guidelines and Air task briefs | Verification gates: reading generated analytics, running pytest / tsc / build / Playwright, inspecting screenshots and PDF output |
 | Iterating on layout from browser screenshots | Final coaching judgment: which setups surface first, which map to show, what ships |
@@ -150,11 +150,11 @@ StratusGrid was built through an AI-native engineering loop: a principal-enginee
 
 | Tool | What it owns | Committed proof |
 | --- | --- | --- |
-| **JetBrains Air** | Self-contained agent task briefs that span both apps; Air CLI 3.3.0 + bundled Air plugin | `.air/README.md`, `.air/tasks/01-real-grid-scouting.md`, `02-operator-utility-blueprints.md`, `03-coach-mode-and-verification.md` |
+| **JetBrains Air** | Self-contained agent task briefs that span both apps; Air CLI 3.3.0 + bundled Air plugin (`air login` is refused at account level — `no AI access sources` — so briefs are executed by Junie CLI) | `.air/README.md`, `.air/tasks/01-real-grid-scouting.md`, `02-operator-utility-blueprints.md`, `03-coach-mode-and-verification.md` |
 | **WebStorm** | Next.js 15 App Router, React 19, Tailwind, Playwright e2e, headless inspections | `.idea/runConfigurations/Web_Frontend__WebStorm_.xml`, `Web_E2E__WebStorm_.xml`, `docs/jetbrains/inspections/webstorm/`, `docs/screenshots/jetbrains/WebStorm-project.png` |
 | **PyCharm** | FastAPI engine, DuckDB warehouse, ETL, pytest suite, headless inspections | `.idea/runConfigurations/Analytics_Engine__PyCharm_.xml`, `Engine_Tests__PyCharm_.xml`, `Export_Warehouse__PyCharm_.xml`, `docs/jetbrains/inspections/pycharm/` |
 | **DataGrip** | DuckDB dialect mapping, datasource and SQL views | `.idea/sqldialects.xml`, `.idea/dataSources.xml`, `data/warehouse/stratusgrid.duckdb` (via `python -m app.export_warehouse`), `sql/tactical_views.sql` |
-| **Junie** | Repo rules applied before every edit; `ej-263.2144.30` plugin | `.junie/guidelines.md` |
+| **Junie** | Repo rules applied before every edit; **Junie CLI 26.12.2** authenticated on the free Junie Lite tier — wrote a real regression test and ran a read-only review of the Air brief | `.junie/guidelines.md`, `docs/jetbrains/junie-session/` (`transcript.txt`, `change.diff`, `air-brief-review.txt`), `docs/screenshots/jetbrains/Junie-cli-auth.png` |
 
 Installation details, build numbers and first-run state: [`docs/jetbrains/README.md`](docs/jetbrains/README.md).
 
@@ -196,6 +196,8 @@ These are the moments that make the workflow credible: the AI produced plausible
 
 **Loop 9 — Curated denominators vs. the round scan.** Curated insight cards and dynamic cards could disagree on the denominator for the same team-map-side. The ETL now recomputes every utility insight's denominator, percentage and CI from the single round scan, and a test rebuilds the bundle from itself to prove the counts are stable.
 
+**Loop 10 — Junie CLI wrote a real regression test (and flagged an ambiguity in our own brief).** Junie CLI 26.12.2 was authenticated on JetBrains' free **Junie Lite** tier (Chrome OAuth → *"Congrats, you are in!"*, `docs/screenshots/jetbrains/Junie-cli-auth.png`) and given a task under `.junie/guidelines.md`: add a regression test for the per-opponent row merge in `grid_real.query_utility`. Junie read the test file, the query code and the committed bundle, found 316 multi-opponent keys, picked a real one — Team Liquid Visa · lotus · attacker · toxic-screen · 0-20s · cell (3, 8): Leviatan 32 casts + Las Cabras GC 15 — added `test_utility_rows_merge_opponents_unfiltered_and_filter_when_requested`, and ran the suite: **55 passed** (up from 54). A second, read-only run checked the `.air/tasks/01-real-grid-scouting.md` acceptance criteria and flagged that `operatorHeat`/`operatorBuy` carry public player-handle fields — required by the Operator/Sniper blueprint, with no GRID IDs, match IDs or raw events present — which we recorded rather than hid. `air login` itself is still refused (`no AI access sources available for your account`: no AI Pro/Ultimate plan on the account), so the `.air/` briefs are executed through Junie CLI; the Air CLI and bundled Air plugin stay installed. Transcripts, diff and review: [`docs/jetbrains/junie-session/`](docs/jetbrains/junie-session/).
+
 Each loop followed the same pattern: **AI proposes → deterministic gate or visual evidence checks → human interprets → targeted fix → regression check.** That is the workflow we are showcasing, not the fantasy of one-shot generation.
 
 ---
@@ -205,7 +207,7 @@ Each loop followed the same pattern: **AI proposes → deterministic gate or vis
 1. **Evidence before generation.** The analyst classifies intent, resolves entities and retrieves aggregates before any synthesis. If evidence is empty, the answer says so.
 2. **Sample size on every card.** Each insight states `rounds / denominator (share, 95% CI)` or explains why no denominator exists; Coach Mode labels thin samples *directional only*.
 3. **LLM optional, never required.** No key → deterministic synthesis; key + failure → deterministic synthesis. The UI shows which engine answered.
-4. **Deterministic core, test-gated.** 54 pytest checks, strict TypeScript, a production build and 7 Playwright browser tests guard the analytics and UI; GitHub Actions runs all of it on every push.
+4. **Deterministic core, test-gated.** 55 pytest checks, strict TypeScript, a production build and 7 Playwright browser tests guard the analytics and UI; GitHub Actions runs all of it on every push.
 5. **Observed vs. modelled is explicit.** Cast origins are observed; inferred landings are labelled as modelled from the ability supplement.
 6. **No fabricated telemetry.** No hand-typed stats in the UI; the sandbox data is generated from a fixed seed and the official bundle is produced by the committed ETL.
 7. **IP and data hygiene.** Original schematics and sandbox maps/agents only; no third-party assets; no raw licensed feeds, player IDs or match IDs committed.
@@ -219,7 +221,8 @@ Numbers from the shipped bundle and sandbox:
 - **857 series · 42,607 rounds · 13 maps · 891,082 ability casts · 19,348 sniper damage events** in the official corpus; **28 series · 1,404 rounds** in the Cloud9 self-scout slice.
 - **176 teams** scouted; **~2,400** utility placement cells (cast + landing); **~920** sniper damage cells; **~300** possession rows; **~144** handoff rows; **24** curated insight cards plus dynamic cards for any slice.
 - **13 DuckDB analytical views**, **6 real-GRID endpoints**, **5 inspector tabs**, **3-step Coach Mode**, **7 interactive pipeline stages**.
-- **JetBrains inspections:** WebStorm 51 → **19** findings on `apps/web`; PyCharm 228 → **198** on `services/engine`; **4** JetBrains tools installed (WebStorm, PyCharm, DataGrip 2026.3.2 + Air CLI 3.3.0).
+- **JetBrains inspections:** WebStorm 51 → **19** findings on `apps/web`; PyCharm 228 → **198** on `services/engine`; **5** JetBrains tools installed (WebStorm, PyCharm, DataGrip 2026.3.2, Air CLI 3.3.0, Junie CLI 26.12.2).
+- **Junie CLI session:** 1 regression test added, **55 passed**; read-only acceptance review of the Air brief with two flags resolved in `docs/jetbrains/junie-session/`.
 - Sandbox: **3 original maps**, **3 matches**, **24 rounds each**; **31–39 execute sequences**, **36–46 sightlines**, **21–24 flagged over-rotations** per match; Quick setup on the Citadel seed scores **46% projected disruption (Grade C)**.
 - Dossier print: **3 A4 pages**, verified page by page.
 - **0 API keys required**; **0 console errors** in the headless browser runs.

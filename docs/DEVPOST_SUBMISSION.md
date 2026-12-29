@@ -60,8 +60,8 @@ Supporting pages: a printable **Coach Dossier** (`/dossier`) and the interactive
 - **Backend** — Python 3.12, FastAPI, DuckDB, pandas, NumPy, Pydantic v2. A spatial analytics engine (`services/engine`) with 13 DataGrip-compatible SQL views, deterministic telemetry generation for the sandbox, a GRID ingestion adapter, a What-If counter-strat evaluator and a grounded analyst with deterministic fallback.
 - **Real-data layer** — a reproducible ETL (`python -m app.etl_grid`) that scans the official corpus for round denominators and assembles the committed aggregate-only bundle (`data/real/grid_scouting.json`). No raw licensed feeds, player IDs or match IDs are redistributed.
 - **Frontend** — Next.js 15 App Router, React 19, TypeScript, Tailwind CSS, React-Konva, custom SVG floorplans and Wilson-interval evidence bars. The app ships a complete offline snapshot so judges can explore without starting the backend.
-- **JetBrains tooling** — WebStorm for the frontend, PyCharm for the engine, DataGrip for the DuckDB views (`data/warehouse/stratusgrid.duckdb`), Junie guidelines (`.junie/guidelines.md`) and JetBrains Air task briefs (`.air/tasks/`). Run configurations, SQL dialect mappings and the DataGrip data source are committed in `.idea/`.
-- **Verification** — 54 pytest tests, strict TypeScript, a production build, 7 Playwright browser tests and GitHub Actions CI.
+- **JetBrains tooling** — WebStorm for the frontend, PyCharm for the engine, DataGrip for the DuckDB views (`data/warehouse/stratusgrid.duckdb`), Junie guidelines (`.junie/guidelines.md`) and JetBrains Air task briefs (`.air/tasks/`). Junie CLI 26.12.2 (free Junie Lite tier) executed a real task on the repo — it added a regression test that brought the engine suite to 55 passing — and ran a read-only acceptance review of the Air brief; transcripts and diff are in `docs/jetbrains/junie-session/`. Run configurations, SQL dialect mappings and the DataGrip data source are committed in `.idea/`.
+- **Verification** — 55 pytest tests, strict TypeScript, a production build, 7 Playwright browser tests and GitHub Actions CI.
 
 ## Challenges we ran into
 
@@ -102,7 +102,7 @@ Supporting pages: a printable **Coach Dossier** (`/dossier`) and the interactive
 
 ## Bonus track — Best AI-Powered Workflow Story (short answer)
 
-**What was the workflow?** StratusGrid was built as an evidence-first agent workflow. `.junie/guidelines.md` encodes IP rules, coordinate contracts, analytics thresholds and verification gates; `.air/tasks/*.md` holds self-contained task briefs; JetBrains Air / Junie execute them across the Next.js app and the Python engine; DataGrip verifies the DuckDB views; and every change is gated by pytest, strict TypeScript, a production build and Playwright.
+**What was the workflow?** StratusGrid was built as an evidence-first agent workflow. `.junie/guidelines.md` encodes IP rules, coordinate contracts, analytics thresholds and verification gates; `.air/tasks/*.md` holds self-contained task briefs; JetBrains Air task briefs are executed by the Junie CLI (free Junie Lite tier) across the Next.js app and the Python engine; DataGrip verifies the DuckDB views; and every change is gated by pytest, strict TypeScript, a production build and Playwright.
 
 **What did AI do that a human couldn't easily do?** It turned the official GRID corpus into coach-readable evidence: scanning 857 compressed feeds for round denominators, clustering placement cells into tendencies, and drafting cited briefs that only ever restate retrieved aggregates.
 

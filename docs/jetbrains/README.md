@@ -18,7 +18,7 @@ Notes on Air:
 - The standalone **Air desktop preview** (build 262.834.70, the only build on the Homebrew cask) **expires after 60 days and cannot start** (`ShipExpirationValidation`). It was removed.
 - JetBrains now ships Air as **(a)** the **Air plugin bundled in the 2026.3 IDEs**, **(b)** the **Air CLI** (`air 3.3.0`), and **(c)** the Air web app. Both (a) and (b) are installed here.
 - `air --version` → `air 3.3.0 (commit: 58c03600…, built: 2026-12-18T14:03:35Z)`.
-- `air status` → `Auth: not connected`, `Proxy: stopped`, `Version: 3.3.0`, `Track: stable`; supported agents listed: Junie, Claude Agent, Codex (detected, not configured), Antigravity, Pi, GitHub Copilot. `air login` is interactive and needs a JetBrains account.
+- `air status` → `Auth: not connected`, `Proxy: stopped`, `Version: 3.3.0`, `Track: stable`; supported agents listed: Junie, Claude Agent, Codex (detected, not configured), Antigravity, Pi, GitHub Copilot. `air login` completes OAuth in the browser but is refused at account level: `no AI access sources available for your account` (the account has no AI Pro/Ultimate licence or workspace). Junie CLI's own free **Junie Lite** tier works — see §5.
 
 ### Plugins
 
@@ -86,7 +86,45 @@ Suggested shots for the Devpost gallery (save under `docs/screenshots/jetbrains/
 3. DataGrip — `StratusGrid DuckDB` data source with `SELECT * FROM v_execute_sequences` results.
 4. Air — `air status` + `air agents add codex` / an agent session inside WebStorm's Air tool window.
 
-## 5. Reproducing the install
+## 5. Junie CLI session — a real task, a real diff
+
+Junie CLI **26.12.2** (`~/.local/bin/junie`, installed by the Air CLI agent registry) was authenticated interactively on 2026-12-29 and then ran two real tasks on this repository. Evidence is committed in [`junie-session/`](junie-session/).
+
+| Step | What happened |
+| --- | --- |
+| Install | `air agents add junie` → Junie CLI 26.12.2 at `~/.local/bin/junie` |
+| Auth | `junie` → declined anonymous statistics → **Continue with JetBrains AI (individual, free tier included)** → Chrome OAuth (`junie.jetbrains.com/cli-auth`) → *"Congrats, you are in!"* — `docs/screenshots/jetbrains/Junie-cli-auth.png` |
+| Tier | **Junie Lite** — free in every JetBrains account, no card required; no AI Pro/Ultimate plan needed |
+| Air CLI | `air login` still refuses with `no AI access sources available for your account` (no AI Pro/Ultimate licence or workspace on the account). Air CLI 3.3.0 and the bundled Air plugin stay installed; the `.air/tasks/*.md` briefs are executed through Junie CLI instead. |
+
+### Task 1 — write a regression test (the change Junie produced)
+
+Prompt (condensed): *"Add one regression test to `services/engine/tests/test_grid_real.py` for the per-opponent row merge in `grid_real.query_utility` … test-only change … run `pytest -q` from `services/engine` and make sure it passes."* Run from the repository root with `--trust-project`, so `.junie/guidelines.md` was loaded.
+
+What Junie did, from [`junie-session/transcript.txt`](junie-session/transcript.txt):
+
+1. Read `test_grid_real.py`, `app/grid_real.py` (lines 200–320), `data/real/grid_scouting.json` and `data/real/README.md`.
+2. Scanned the committed bundle for keys shared by several opponents (316 candidate groups) and picked a real one: **Team Liquid Visa · lotus · attacker · cast · toxic-screen · 0-20s · cell (3, 8)** — Leviatan (32 casts) + Las Cabras GC (15 casts).
+3. Added `test_utility_rows_merge_opponents_unfiltered_and_filter_when_requested`: unfiltered query returns one merged row with `opponent == "multiple"`, `casts` and `landingEstimates` summed, `rounds`/`matches` = max; an explicit `opponent=` filter returns only that opponent's rows.
+4. Ran `.venv/bin/pytest -q` → **55 passed** (54 before; +1).
+
+Exact diff: [`junie-session/change.diff`](junie-session/change.diff). No app code or data was touched.
+
+### Task 2 — read-only review of the Air brief
+
+Prompt (condensed): *"Read `.air/tasks/01-real-grid-scouting.md` and verify each Acceptance criterion against the current repository. Read-only task … PASS or FAIL with one-line evidence."* Transcript: [`junie-session/air-brief-review.txt`](junie-session/air-brief-review.txt).
+
+| Criterion | Junie's verdict | Resolution |
+| --- | --- | --- |
+| `pytest -q` green | not run (the suite writes a temp slice file; the run was read-only) | verified separately: **55 passed** |
+| `/` shows `OFFICIAL GRID DATA`, 857-series coverage, Cloud9/opponent cards | PASS (`GridTopBar.tsx`, `e2e/scouting.spec.ts`) | — |
+| No raw GRID events or identifiers in `data/real/grid_scouting.json` | flagged: `operatorHeat` (921 rows) and `operatorBuy` (300 rows) carry **player handle** fields | Intentional: public esports handles are required by the Operator/Sniper blueprint ("which specific agent/player is using it"). No GRID IDs, match IDs, series IDs, event IDs or timestamps exist — enforced by `test_bundle_is_committed_aggregate_only` and re-checked in the review. |
+| `npx tsc --noEmit` | PASS (exit 0) | — |
+| `npx playwright test` | not run (starts services / writes build artifacts) | verified separately in CI and locally: **7 passed** |
+
+The honest loop: Junie found a real ambiguity in our own brief and we documented the resolution instead of hiding it.
+
+## 6. Reproducing the install
 
 ```bash
 # IDE DMGs (arm64) from JetBrains' official CDN, then drag into /Applications
@@ -96,6 +134,9 @@ Suggested shots for the Devpost gallery (save under `docs/screenshots/jetbrains/
 # Air CLI
 curl -fsSL https://download.jetbrains.com/air-cli/stable/install.sh | bash
 air --version   # air 3.3.0
+# Junie CLI (installed by the Air CLI agent registry; then authenticate in the TUI)
+air agents add junie
+junie --version # Junie 26.12.2 (4327.12)
 ```
 
 Homebrew casks exist (`webstorm`, `pycharm`, `datagrip`, `jetbrains-air`) but could not be used on this machine because the Homebrew prefix (`/usr/local/libexec`) is not writable without `sudo`, and the `jetbrains-air` cask still points at the expired preview build.
