@@ -1,8 +1,12 @@
+![StratusGrid — Evidence first. AI second.](docs/readme/cover.png)
+
 # StratusGrid
 
 **High-Altitude Tactical Telemetry & Counter-Strat War Room** — an AI-assisted scouting suite that turns **official GRID match data** into coach-ready, evidence-cited counter-strats.
 
 Built for **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — Category 1 (Tactical FPS Scouting) and the Best AI-Powered Workflow Story bonus.
+
+![StratusGrid at a glance — MIT license, languages, 55 pytest, 7 Playwright, CI green](docs/readme/badges.gif)
 
 [![CI](https://github.com/mimimoneydev/stratusgrid/actions/workflows/ci.yml/badge.svg)](https://github.com/mimimoneydev/stratusgrid/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00AEEF.svg)](LICENSE)
@@ -41,13 +45,27 @@ No API keys, no external downloads. The app ships a complete offline snapshot: w
 
 ---
 
+## Architecture & data flow
+
+**System architecture, start → end.** Colour is the flow: cyan = official GRID data, amber = query/serve, violet = AI workflow, emerald = synthetic sandbox (kept separate), rose = coach output & verification.
+
+![StratusGrid system architecture — animated, start to end](docs/readme/architecture.gif)
+
+**Data flow, raw feed → coach brief.** Ingest → scan → aggregate → serve → explain → decide → verify, with the real numbers on every step.
+
+![StratusGrid data flow — animated, raw feed to coach brief](docs/readme/dataflow.gif)
+
+Both GIFs are generated from [`scripts/readme/diagrams.html`](scripts/readme/diagrams.html) by `./scripts/readme/build.sh` (Playwright frames → ffmpeg palette GIF); the cover and the info strip above come from the same source.
+
+---
+
 ## Demo video (2:52)
 
 [![StratusGrid demo video](docs/video/poster.jpg)](docs/video/stratusgrid-demo.mp4)
 
 **▶ [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4)** — 1920×1080, 30 fps, H.264/AAC, 2:52.
 
-A narrated walkthrough (Microsoft neural voice **`en-US-AndrewNeural`**) covering the problem, the Scouting Room on official GRID data, Utility Placement, the Sniper/Operator profiler, Cloud9 self-scout, the grounded AI analyst, Coach Mode, the synthetic what-if sandbox, the architecture and verification (54 tests · 7 Playwright · CI), and the JetBrains toolchain (WebStorm, PyCharm, DataGrip, Junie, JetBrains Air). Intro, animated scene graphics and outro are original; the music bed is synthesized from scratch.
+A narrated walkthrough (Microsoft neural voice **`en-US-AndrewNeural`**) covering the problem, the Scouting Room on official GRID data, Utility Placement, the Sniper/Operator profiler, Cloud9 self-scout, the grounded AI analyst, Coach Mode, the synthetic what-if sandbox, the architecture and verification (54 tests at recording time · 7 Playwright · CI), and the JetBrains toolchain (WebStorm, PyCharm, DataGrip, Junie, JetBrains Air). Intro, animated scene graphics and outro are original; the music bed is synthesized from scratch.
 
 The full source is in [`video/`](video/README.md): narration script (`narration.json`), TTS (`tts.py`), timeline builder, NumPy music generator, sidechain mix, the HTML/CSS scene player (`scenes.html`) and the Playwright frame renderer (`render.mjs`). `./video/build.sh` rebuilds the MP4 end to end.
 
@@ -239,16 +257,18 @@ stratusgrid/
 │   │   ├── ai_analyst.py              # Sandbox grounded analyst
 │   │   └── export_sample.py, export_fallback.py
 │   ├── sql/tactical_views.sql         # 13 DuckDB views (DataGrip dialect)
-│   └── tests/                         # 36 sandbox + 18 real-GRID tests
+│   └── tests/                         # 36 sandbox + 19 real-GRID tests
 ├── data/
 │   ├── real/grid_scouting.json        # Official GRID aggregate bundle
 │   └── samples/c9_scrim_citadel_grid.jsonl  # Deterministic sandbox sample
 ├── deploy/fly/                        # Fly.io templates
 ├── docs/                              # methodology, Devpost copy, demo script, deployment,
 │                                      #   JetBrains receipts (jetbrains/), screenshots, video/
+├── docs/readme/                       # cover.png, architecture.gif, dataflow.gif, badges.gif
 ├── docs/video/stratusgrid-demo.mp4    # 2:52 narrated demo video (1080p30)
 ├── video/                             # video source: narration, TTS, music synth, scenes.html, renderer
 ├── scripts/jetbrains/inspect.sh       # headless WebStorm + PyCharm inspections → summary.json
+├── scripts/readme/                    # diagrams.html + render.mjs + build.sh → cover + 3 GIFs
 ├── render.yaml, docker-compose.yml, LICENSE, README.md, AI_SHOWCASE.md
 ```
 
@@ -326,6 +346,7 @@ Installation details, first-run status and the raw inspection receipts are in [`
 | Offline mode | stop the engine, reload `/` | badge reads `SNAPSHOT`; profiles, Coach Mode, analyst snapshot all work |
 | Dossier print | print `/dossier` to PDF | 3 A4 pages, white margins, verified page by page |
 | JetBrains inspections | `scripts/jetbrains/inspect.sh` | WebStorm **51 → 19** findings on `apps/web`; PyCharm **228 → 198** on `services/engine` (raw XML in `docs/jetbrains/inspections/`) |
+| README diagrams | `./scripts/readme/build.sh` | cover PNG + 3 animated GIFs (architecture, data flow, info strip) rebuilt from `scripts/readme/diagrams.html` |
 | Junie CLI session | `docs/jetbrains/junie-session/` | Junie CLI 26.12.2 (Junie Lite) added `test_utility_rows_merge_opponents_unfiltered_and_filter_when_requested` → **55 passed**; read-only review of `.air/tasks/01-real-grid-scouting.md` |
 | Demo video | `docs/video/stratusgrid-demo.mp4` | 1920×1080 · 30 fps · **2:52** (< 3:00) · narrated by `en-US-AndrewNeural` · rebuild with `./video/build.sh` |
 | CI | `.github/workflows/ci.yml` | engine + web + e2e jobs on every push/PR |
@@ -356,8 +377,37 @@ Installation details, first-run status and the raw inspection receipts are in [`
 
 ---
 
-## License & IP
+## License
 
-- Code: [MIT](LICENSE).
-- StratusGrid is an independent hackathon project, not affiliated with or endorsed by Riot Games, Cloud9, GRID or JetBrains. Sandbox maps, agents, roles and weapon codenames are original; real-data schematics are original vector diagrams with generic architectural callouts.
-- GRID data is used under the hackathon's data terms; only aggregates are redistributed.
+**MIT License** — © 2026 StratusGrid contributors. Full text in [`LICENSE`](LICENSE).
+
+```text
+MIT License
+
+Copyright (c) 2026 StratusGrid contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Data, IP & attribution
+
+- **Code:** MIT (above). Diagrams, cover art and the demo video are original work released under the same licence.
+- **Official GRID data:** used under the hackathon's data terms; only **aggregates** are redistributed in `data/real/grid_scouting.json` (no raw feeds, match IDs, series IDs, event IDs or timestamps). Raw feeds stay outside git.
+- **Third-party names:** VALORANT, League of Legends, Cloud9, JetBrains and GRID are trademarks of their respective owners. StratusGrid is an independent hackathon project, not affiliated with or endorsed by Riot Games, Cloud9, GRID or JetBrains.
+- **Original assets:** sandbox maps, agents, roles and weapon codenames are original; real-data schematics are original vector diagrams with generic architectural callouts; the demo-video music bed is synthesized from scratch.

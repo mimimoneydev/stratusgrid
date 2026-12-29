@@ -26,6 +26,7 @@ apps/web/playwright/.cache/
 data/warehouse/
 data/real/.round_scan_cache.json
 video/build/
+build/
 video/node_modules/
 
 # OS / editor noise (JetBrains project config IS committed on purpose)
