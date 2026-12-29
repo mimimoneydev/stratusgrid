@@ -1,0 +1,48 @@
+diff --git a/services/engine/tests/test_grid_real.py b/services/engine/tests/test_grid_real.py
+index e36900e..817afce 100644
+--- a/services/engine/tests/test_grid_real.py
++++ b/services/engine/tests/test_grid_real.py
+@@ -124,6 +124,43 @@ def test_utility_profile_slices_and_shares():
+     assert placeable["totals"]["casts"] <= profile["totals"]["casts"] + grid_real.query_utility(team="Team Liquid Visa", map_name="fracture")["totals"]["casts"]
+ 
+ 
++def test_utility_rows_merge_opponents_unfiltered_and_filter_when_requested(bundle):
++    team, map_name, side, kind = "Team Liquid Visa", "lotus", "attacker", "cast"
++    key = ("toxic-screen", "0-20s", 3, 8)
++    source_rows = [
++        row
++        for row in bundle["utility"]
++        if row["team"] == team
++        and row["map"] == map_name
++        and row["side"] == side
++        and row["kind"] == kind
++        and (row["ability"], row["bucket"], row["bx"], row["by"]) == key
++    ]
++    assert len({row["opponent"] for row in source_rows}) > 1
++
++    profile = grid_real.query_utility(team=team, map_name=map_name, side=side, kind=kind)
++    merged = [
++        row
++        for row in profile["rows"]
++        if (row["ability"], row["bucket"], row["bx"], row["by"]) == key
++    ]
++    assert len(merged) == 1
++    merged_row = merged[0]
++    assert merged_row["opponent"] == "multiple"
++    assert merged_row["casts"] == sum(row["casts"] for row in source_rows)
++    assert merged_row["casts"] > max(row["casts"] for row in source_rows)
++    assert merged_row["landingEstimates"] == sum(row["landingEstimates"] for row in source_rows)
++    assert merged_row["rounds"] == max(row["rounds"] for row in source_rows)
++    assert merged_row["matches"] == max(row["matches"] for row in source_rows)
++
++    opponent = source_rows[0]["opponent"]
++    filtered_rows = grid_real.query_utility(
++        team=team, opponent=opponent, map_name=map_name, side=side, kind=kind
++    )["rows"]
++    assert filtered_rows
++    assert all(row["opponent"] == opponent for row in filtered_rows)
++
++
+ def test_utility_placeable_priority_has_agents_and_counts():
+     rows = grid_real.query_utility(team="MIBR (2)", map_name="fracture", category="placeable", side="attacker")["rows"]
+     assert rows

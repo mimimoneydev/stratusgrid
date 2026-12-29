@@ -1,0 +1,54 @@
+Junie 26.12.2 (4327.12) (pid=63548): log file: /Users/mike/.junie/logs/log-2026-12-29_205749-pid-63548.log
+Authenticated successfully
+● Found "def query_utility|query_utility\(" in services/engine
+services/engine/app/grid_real.py [232—236]
+services/engine/app/grid_real.py [782—786]
+services/engine/app/main.py [416—420]
+services/engine/tests/test_grid_real.py [105—109]
+services/engine/tests/test_grid_real.py [117—130]
+● Found "services/engine/tests/test_grid_real.py" 
+services/engine/tests/test_grid_real.py
+● Found "data/real/*" 
+data/real/README.md
+data/real/grid_scouting.json
+● Opened file
+services/engine/tests/test_grid_real.py [1 - 111]
+The current test conventions and utility-query aggregation expectations were opened for inspection.
+● Opened file
+services/engine/app/grid_real.py [200 - 320]
+The aggregation logic was opened and partially displayed; the result was truncated.
+● Opened file
+data/real/grid_scouting.json
+The scouting data bundle was opened, but its single-line contents were truncated in the output.
+● Opened file
+data/real/README.md
+The GRID aggregate bundle documentation was opened. No changes were made.
+! Running: cd services/engine && .venv/bin/python -c 'import json; from collections import defaultdict; b=json.load(open("../../data/real/grid_scouting.json")); groups=defaultdict(list); [groups[(r["team"],r["map"],r["side"],r["kind"],r["ability"],r["bucket"],r["bx"],r["by"])].append(r) for r in b["utility"]]; candidates=[(k,rs) for k,rs in groups.items() if len({r["opponent"] for r in rs})>1]; print("candidate groups",len(candidates)); print("\n".join(repr((k, [(r["opponent"],r["casts"],r.get("landingEstimates",0),r["rounds"],r["matches"]) for r in rs])) for k,rs in candidates[:12]))'
+● cd services/engine && .venv/bin/python -c 'import json; from collections import defaultdict; b=json.load(open("../../data/real/grid_scouting.json")); groups=defaultdict(list); [groups[(r["team"],r["map"],r["side"],r["kind"],r["ability"],r["bucket"],r["bx"],r["by"])].append(r) for r in b["utility"]]; candidates=[(k,rs) for k,rs in groups.items() if len({r["opponent"] for r in rs})>1]; print("candidate groups",len(candidates)); print("\n".join(repr((k, [(r["opponent"],r["casts"],r.get("landingEstimates",0),r["rounds"],r["matches"]) for r in rs])) for k,rs in candidates[:12]))'
+| candidate groups 316
+| ...
+| (('MIBR (2)', 'icebox', 'defender', 'cast', 'toxic-screen', '0-20s', 3, 7), [('2Game', 32, 32, 32, 3), ('Team Liquid Visa', 28, 28, 28, 3)])
+| (('VISA KRÜ Blaze', 'lotus', 'attacker', 'cast', 'toxic-screen', '0-20s', 3, 8), [('Leviatan', 32, 32, 32, 4), ('Las Cabras GC', 15, 15, 15, 2)])
+The committed bundle contains 316 groups with records from multiple opponents. Sample groups show opponent-specific cast, landing, round, and match values.
+● Opened file
+services/engine/tests/test_grid_real.py [91 - 211]
+The test file was opened for inspection; no changes or test results were reported.
+● Edited files
+Updated tests/test_grid_real.py
+Added a test verifying utility rows merge across opponents when unfiltered and remain opponent-specific when filtered.
+! Running: .venv/bin/pytest -q
+● .venv/bin/pytest -q
+| .......................................................                  [100%]
+| ...
+| -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+| 55 passed, 1 warning in 7.48s
+All 55 tests passed. One deprecation warning was reported.
+● TASK RESULT
+Added a regression test covering per-opponent utility row merging and explicit opponent filtering using a qualifying committed-bundle slice.
+### Changes
+- Added coverage for summed casts/landing estimates, max rounds/matches, and the `multiple` opponent marker.
+- Verified merged casts exceed each contributing opponent row and filtered results retain the requested opponent.
+### Verification
+- Ran `.venv/bin/pytest -q` from `services/engine`: 55 passed.
+# FILES
+Updated tests/test_grid_real.py

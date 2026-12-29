@@ -1,0 +1,140 @@
+Junie 26.12.2 (4327.12) (pid=64474): log file: /Users/mike/.junie/logs/log-2026-12-29_210116-pid-64474.log
+Authenticated successfully
+● Opened file
+.air/tasks/01-real-grid-scouting.md
+The task specifies replacing the fictional-data landing page with an official GRID Scouting Room while retaining the synthetic war room as a labeled sandbox.
+● Found "apps/web/src/app/page.tsx" 
+apps/web/src/app/page.tsx
+● Found "**/package.json" 
+apps/web/package.json
+● Found "**/grid_scouting.json" 
+data/real/grid_scouting.json
+● Found "**/test_grid_real.py" 
+services/engine/tests/test_grid_real.py
+● Found "OFFICIAL GRID DATA|857-series|857" 
+.air/tasks/01-real-grid-scouting.md [1—3]
+.air/tasks/01-real-grid-scouting.md [18—22]
+.junie/guidelines.md [106—110]
+AI_SHOWCASE.md [48—52]
+AI_SHOWCASE.md [167—171]
+...
+26 files more
+● Opened file
+apps/web/package.json
+The web package configuration was opened.
+● Opened file
+data/real/README.md
+The README was opened for review.
+● Opened file
+services/engine/tests/test_grid_real.py [1 - 111]
+The GRID aggregate scouting test file was opened, but its contents are not summarized.
+● Opened file
+apps/web/src/app/page.tsx [1 - 111]
+The requested file was opened.
+● Opened file
+apps/web/e2e/scouting.spec.ts
+A browser smoke test file was opened; its contents were not summarized.
+● Opened file
+data/real/grid_scouting.json
+The grid scouting data file was opened, but its single line was truncated in the output.
+● Found "OFFICIAL GRID DATA|857 series|insight|C9|opponent" in apps/web/src/app/page.tsx
+apps/web/src/app/page.tsx [4—8]
+apps/web/src/app/page.tsx [23—27]
+apps/web/src/app/page.tsx [29—33]
+apps/web/src/app/page.tsx [42—46]
+apps/web/src/app/page.tsx [163—167]
+...
+13 files more
+● Searched "**/conftest.py" in services/engine
+No matches found
+● Searched "apps/web/node_modules/.bin/tsc" 
+No matches found
+● Found "write_text|open\(|to_csv|to_parquet|mkdir|unlink|copy|export" in services/engine/tests
+services/engine/tests/test_analytics.py [474—478]
+services/engine/tests/test_analytics.py [591—595]
+services/engine/tests/test_grid_real.py [313—317]
+services/engine/tests/test_grid_real.py [324—328]
+● Opened file
+apps/web/playwright.config.ts
+The Playwright configuration file was opened.
+● Opened file
+apps/web/tsconfig.json
+The web TypeScript configuration file was opened.
+! Running: if [ -x services/engine/.venv/bin/python ]; then printf 'engine-python=available\n'; else printf 'engine-python=missing\n'; fi; if [ -x apps/web/node_modules/.bin/tsc ]; then printf 'tsc=available\n'; else printf 'tsc=missing\n'; fi; if [ -x apps/web/node_modules/.bin/playwright ]; then printf 'playwright=available\n'; else printf 'playwright=missing\n'; fi; if [ -e services/engine/tests/_tmp_etl_slice.json ]; then printf 'etl-temp=present\n'; else printf 'etl-temp=absent\n'; fi
+! Running: python -B -c 'import json,re; p="data/real/grid_scouting.json"; d=json.load(open(p,encoding="utf-8")); bad={"event_id","eventid","player_id","playerid","match_id","matchid","timestamp","datetime"}; found=[]; events=[]; stack=[("$",d)]; count=0
+while stack:
+ path,obj=stack.pop()
+ if isinstance(obj,dict):
+  for k,v in obj.items():
+   low=k.lower().replace("-", "_")
+   if low in bad or ("player" in low and "id" in low) or ("match" in low and "id" in low): found.append(path+"."+k)
+   if isinstance(v,str) and re.search(r"player[-_]frame|player[-_]killed|game[-_]started[-_]round|player[-_]died",v,re.I): events.append(path+"."+k)
+   stack.append((path+"."+k,v))
+ elif isinstance(obj,list):
+  for i,v in enumerate(obj): stack.append((f"{path}[{i}]",v))
+print("coverage",d.get("coverage")); print("cloud9Coverage",d.get("cloud9Coverage")); print("identifier-key paths",found[:10],"count",len(found)); print("raw-event-label paths",events[:10],"count",len(events))'
+● Found ""series":857|"rounds":42607|"team":"Cloud9"|"event_id"|player-frame|player-killed" in apps/web/src/lib/fallback/grid-scouting.json
+apps/web/src/lib/fallback/grid-scouting.json [1—1]
+● Found "OFFICIAL GRID DATA|857 series|sample|Cloud9" in apps/web/src/components/grid
+apps/web/src/components/grid/CoachMode.tsx [29—33]
+apps/web/src/components/grid/CoachMode.tsx [86—90]
+apps/web/src/components/grid/CoachMode.tsx [131—135]
+apps/web/src/components/grid/CoachMode.tsx [199—208]
+apps/web/src/components/grid/CoachMode.tsx [240—244]
+...
+38 files more
+● Opened file
+apps/web/src/app/page.tsx [228 - 348]
+The Scouting Room page was opened for inspection; no tests or changes were reported.
+● python -B -c 'import json,re; p="data/real/grid_scouting.json"; d=json.load(open(p,encoding="utf-8")); bad={"event_id","eventid","player_id","playerid","match_id","matchid","timestamp","datetime"}; found=[]; events=[]; stack=[("$",d)]; count=0
+while stack:
+ path,obj=stack.pop()
+ if isinstance(obj,dict):
+  for k,v in obj.items():
+   low=k.lower().replace("-", "_")
+   if low in bad or ("player" in low and "id" in low) or ("match" in low and "id" in low): found.append(path+"."+k)
+   if isinstance(v,str) and re.search(r"player[-_]frame|player[-_]killed|game[-_]started[-_]round|player[-_]died",v,re.I): events.append(path+"."+k)
+   stack.append((path+"."+k,v))
+ elif isinstance(obj,list):
+  for i,v in enumerate(obj): stack.append((f"{path}[{i}]",v))
+print("coverage",d.get("coverage")); print("cloud9Coverage",d.get("cloud9Coverage")); print("identifier-key paths",found[:10],"count",len(found)); print("raw-event-label paths",events[:10],"count",len(events))'
+| coverage {'series': 857, 'maps': 13, 'rounds': 42607, 'abilityCasts': 891082, 'operatorDamageEvents': 19348}
+| ...
+| identifier-key paths [] count 0
+| raw-event-label paths [] count 0
+The data contains coverage for series, maps, rounds, ability casts, and operator damage events. No identifier-key paths or raw event-label paths were found.
+● if [ -x services/engine/.venv/bin/python ]; then printf 'engine-python=available\n'; else printf 'engine-python=missing\n'; fi; if [ -x apps/web/node_modules/.bin/tsc ]; then printf 'tsc=available\n'; else printf 'tsc=missing\n'; fi; if [ -x apps/web/node_modules/.bin/playwright ]; then printf 'playwright=available\n'; else printf 'playwright=missing\n'; fi; if [ -e services/engine/tests/_tmp_etl_slice.json ]; then printf 'etl-temp=present\n'; else printf 'etl-temp=absent\n'; fi
+| engine-python=available
+| ...
+| playwright=available
+| etl-temp=absent
+The Python environment, TypeScript compiler, and Playwright are available. The ETL temporary file is absent.
+! Running: python -B -c 'import json,collections; d=json.load(open("data/real/grid_scouting.json",encoding="utf-8")); print("top-level keys:",sorted(d));
+for section in ("utility","operatorHeat","operatorBuy","operatorHandoffs","teams","teamSideRounds"):
+ rows=d.get(section,[]); fields=sorted({k for r in rows if isinstance(r,dict) for k in r}); pfields=[k for k in fields if "player" in k.lower()]; print(section,"rows",len(rows),"player-named fields",pfields,"id-named fields",[k for k in fields if k.lower().endswith("id") or "_id" in k.lower()])'
+! Running: cd apps/web && ./node_modules/.bin/tsc --noEmit --incremental false
+● Opened file
+services/engine/tests/test_grid_real.py [293 - 333]
+The test file was opened, but its contents are not summarized.
+● Opened file
+apps/web/src/components/grid/GridTopBar.tsx
+The grid top bar component was opened for inspection.
+● python -B -c 'import json,collections; d=json.load(open("data/real/grid_scouting.json",encoding="utf-8")); print("top-level keys:",sorted(d));
+for section in ("utility","operatorHeat","operatorBuy","operatorHandoffs","teams","teamSideRounds"):
+ rows=d.get(section,[]); fields=sorted({k for r in rows if isinstance(r,dict) for k in r}); pfields=[k for k in fields if "player" in k.lower()]; print(section,"rows",len(rows),"player-named fields",pfields,"id-named fields",[k for k in fields if k.lower().endswith("id") or "_id" in k.lower()])'
+| top-level keys: ['_etl', 'assembledAt', 'cloud9Coverage', 'coverage', 'denominatorCoverage', 'generatedAt', 'insights', 'mapMeta', 'maps', 'note', 'operatorBuy', 'operatorHandoffs', 'operatorHeat', 'selection', 'source', 'teamSideRounds', 'teams', 'utility']
+| ...
+| teams rows 176 player-named fields [] id-named fields []
+| teamSideRounds rows 2361 player-named fields [] id-named fields []
+The data contains player-named fields in operator heat and operator buy records, but not in the other checked sections.
+● cd apps/web && ./node_modules/.bin/tsc --noEmit --incremental false
+The TypeScript check completed successfully with no errors.
+● TASK RESULT
+Read-only acceptance review; no files were changed.
+### Changes
+- No changes made, as requested.
+### Verification
+- **FAIL (unverified)** — Backend suite not run: `services/engine/tests/test_grid_real.py:314-326` creates and deletes a temporary file.
+- **PASS** — Provenance/coverage and sample cards are implemented: `GridTopBar.tsx:81-84`, `apps/web/e2e/scouting.spec.ts:22-33` (857 series, Cloud9/opponent cards, sample size).
+- **FAIL** — Bundle contains per-player fields in `operatorHeat` (921 rows) and `operatorBuy` (300 rows): `data/real/grid_scouting.json`; no raw event labels or ID-named keys were found in the scan.
+- **FAIL (partially verified)** — `tsc --noEmit --incremental false` exited 0; Playwright was not run because its config starts services and can create build/browser artifacts (`playwright.config.ts:16-18,21-39`).
