@@ -18,7 +18,7 @@ Notes on Air:
 - The standalone **Air desktop preview** (build 262.834.70, the only build on the Homebrew cask) **expires after 60 days and cannot start** (`ShipExpirationValidation`). It was removed.
 - JetBrains now ships Air as **(a)** the **Air plugin bundled in the 2026.3 IDEs**, **(b)** the **Air CLI** (`air 3.3.0`), and **(c)** the Air web app. Both (a) and (b) are installed here.
 - `air --version` → `air 3.3.0 (commit: 58c03600…, built: 2026-12-18T14:03:35Z)`.
-- `air status` → `Auth: not connected`, `Proxy: stopped`, `Version: 3.3.0`, `Track: stable`; supported agents listed: Junie, Claude Agent, Codex (detected, not configured), Antigravity, Pi, GitHub Copilot. `air login` completes OAuth in the browser but is refused at account level: `no AI access sources available for your account` (the account has no AI Pro/Ultimate licence or workspace). Junie CLI's own free **Junie Lite** tier works — see §5.
+- `air status` → `Auth: Mike Ns`, `Proxy: running on port 19516` once an agent runs, `Version: 3.3.0`, `Track: stable`; agents: Junie (installed · configured), Codex (installed), others not installed. `air access` lists two AI access sources: All Products Pack (`LQ8QCX40QC`) and AI Ultimate (`UY4JNO2CDE`), both valid through 2027-02-27 — see §5 for how the hackathon codes were redeemed.
 
 ### Plugins
 
@@ -86,16 +86,17 @@ Suggested shots for the Devpost gallery (save under `docs/screenshots/jetbrains/
 3. DataGrip — `StratusGrid DuckDB` data source with `SELECT * FROM v_execute_sequences` results.
 4. Air — `air status` + `air agents add codex` / an agent session inside WebStorm's Air tool window.
 
-## 5. Junie CLI session — a real task, a real diff
+## 5. Junie CLI + Air CLI sessions — real tasks, real diffs
 
-Junie CLI **26.12.2** (`~/.local/bin/junie`, installed by the Air CLI agent registry) was authenticated interactively on 2026-12-29 and then ran two real tasks on this repository. Evidence is committed in [`junie-session/`](junie-session/).
+Junie CLI **26.12.2** (`~/.local/bin/junie`, installed by the Air CLI agent registry) was authenticated interactively on 2026-12-29 and ran two real tasks directly; on 2026-12-30 the hackathon JetBrains codes were redeemed, **Air CLI** was logged in, and a third task ran through `air agents run junie`. Evidence is committed in [`junie-session/`](junie-session/).
 
 | Step | What happened |
 | --- | --- |
 | Install | `air agents add junie` → Junie CLI 26.12.2 at `~/.local/bin/junie` |
-| Auth | `junie` → declined anonymous statistics → **Continue with JetBrains AI (individual, free tier included)** → Chrome OAuth (`junie.jetbrains.com/cli-auth`) → *"Congrats, you are in!"* — `docs/screenshots/jetbrains/Junie-cli-auth.png` |
-| Tier | **Junie Lite** — free in every JetBrains account, no card required; no AI Pro/Ultimate plan needed |
-| Air CLI | `air login` still refuses with `no AI access sources available for your account` (no AI Pro/Ultimate licence or workspace on the account). Air CLI 3.3.0 and the bundled Air plugin stay installed; the `.air/tasks/*.md` briefs are executed through Junie CLI instead. |
+| Auth (direct) | `junie` → declined anonymous statistics → **Continue with JetBrains AI (individual, free tier included)** → Chrome OAuth (`junie.jetbrains.com/cli-auth`) → *"Congrats, you are in!"* — `docs/screenshots/jetbrains/Junie-cli-auth.png` |
+| Codes | "Cloud9 x JetBrains Hackathon – Welcome & AI Credits" (Devpost) → **All Products Pack** `HA988-BMT4V-DHVTY-GPG92-F5A8T` + **AI Ultimate** `6T8TL-R8PGD-3T3CF-KGGRU-2XFE4`. Redeemed via `POST https://account.jetbrains.com/services/rest/coupon/v1/redeem` (`product: ALL`, then `AIPU`; email `mimimoneyapp@gmail.com`, country `UG`) → `{"result":"OK"}` both times. Account page: *"All Products Pack has successfully been added"* (`LQ8QCX40QC`, valid to 2027-02-27). |
+| Air CLI login | `air login` → OAuth in Chrome → EAP terms accepted → *Choose AI access* → picked the licence. Driven without GUI input: the EAP-terms and licence-picker pages were posted over HTTP, the TUI menu over a PTY. Result: `air status` → `Auth: Mike Ns`; `air access` → two sources (`LQ8QCX40QC` current, `UY4JNO2CDE`). |
+| Air agent | `air agents add junie` → *"Junie configured via port 19516"*; `air status` → Junie **installed · configured**; proxy running. |
 
 ### Task 1 — write a regression test (the change Junie produced)
 
@@ -123,6 +124,19 @@ Prompt (condensed): *"Read `.air/tasks/01-real-grid-scouting.md` and verify each
 | `npx playwright test` | not run (starts services / writes build artifacts) | verified separately in CI and locally: **7 passed** |
 
 The honest loop: Junie found a real ambiguity in our own brief and we documented the resolution instead of hiding it.
+
+### Task 3 — Air CLI run (AI Ultimate): operator holder aggregation
+
+Run through JetBrains Air: `air agents run junie -- --skip-update-check --trust-project -p <repo> --task "…"`. Transcript: [`junie-session/air-cli-run.txt`](junie-session/air-cli-run.txt); diff: [`junie-session/air-cli-change.diff`](junie-session/air-cli-change.diff).
+
+Prompt (condensed): *"Add one regression test for the holder aggregation in `grid_real.query_operator` when no map filter is given — summed possession/rounds → buyRate, Wilson CI, bestMap, descending order … test-only change … run `pytest -q`."*
+
+What Junie did:
+
+1. Queried the committed bundle for team-player pairs with `operatorBuy` rows on ≥ 2 maps and chose **Cloud9 · OXY** (5 maps: haven, pearl, bind, ascent, abyss; Bind the single best map at 0.333).
+2. Added `test_operator_holders_aggregate_across_maps_without_map_filter`: sums `possessionRounds` / `roundsPlayed` across rows, asserts `buyRate == round(sum/sum, 3)`, `ci == wilson(...)` rounded to 3 dp, `bestMap` unique and equal to the highest-rate map, `maps` sorted, and `holders` ordered by `possessionRounds` descending.
+3. Ran `.venv/bin/pytest -q` → **56 passed** (55 before; +1).
+4. Flagged a stale count in our own docs: `.junie/guidelines.md` still said "55 tests" → updated to 56.
 
 ## 6. Reproducing the install
 

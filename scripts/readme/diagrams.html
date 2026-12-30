@@ -162,7 +162,7 @@
       <div class="cov-chips">
         <span class="cov-chip" style="--c:#38C8FF"><b></b>Live demo</span>
         <span class="cov-chip" style="--c:#34D399"><b></b>MIT License</span>
-        <span class="cov-chip" style="--c:#FBBF24"><b></b>55 pytest · 7 Playwright</span>
+        <span class="cov-chip" style="--c:#FBBF24"><b></b>56 pytest · 7 Playwright</span>
         <span class="cov-chip" style="--c:#B49CFF"><b></b>2:52 demo video</span>
       </div>
     </div>
@@ -358,11 +358,11 @@
     <div class="panel" id="ap2" style="--c:#FB7185;left:483px;top:540px;width:434px;height:228px">
       <div class="pt"><b></b>Verification · CI</div>
       <ul>
-        <li><b>pytest 55 passed</b> (36 sandbox + 19 real GRID)</li>
+        <li><b>pytest 56 passed</b> (36 sandbox + 20 real GRID)</li>
         <li>Playwright 7 passed · tsc clean · next build clean</li>
         <li>GitHub Actions: engine · web · e2e on every push</li>
         <li>WebStorm <b>51 → 19</b> · PyCharm <b>228 → 198</b> findings</li>
-        <li>Junie CLI 26.12.2 (Junie Lite): +1 test → 55 passed</li>
+        <li>Air CLI + Junie (AI Ultimate): +2 tests → 56 passed</li>
       </ul>
       <div class="tag">Every claim on a card is test-gated</div>
     </div>
@@ -493,7 +493,7 @@
     <div class="fcard" data-step="7" style="--c:#34D399;left:372px;top:474px">
       <div class="num">07</div><div class="ttl">Verify &amp; ship</div><div class="sub">CI · inspections · hosted demo</div>
       <div class="lines">
-        <p>pytest 55 passed · Playwright 7 passed</p>
+        <p>pytest 56 passed · Playwright 7 passed</p>
         <p>tsc clean · next build clean</p>
         <p>WebStorm 51→19 · PyCharm 228→198</p>
         <p>hosted demo (SNAPSHOT fallback) · 2:52 video</p>
@@ -530,7 +530,7 @@
         </div>
         <div class="bdiv"></div>
         <div class="bsec b-lang">
-          <div class="b-lbl">Languages · 22,130 lines · 69 source files</div>
+          <div class="b-lbl">Languages · 22,297 lines · 71 source files</div>
           <div class="b-stack">
             <i data-seg="0" style="background:#38C8FF"></i>
             <i data-seg="1" style="background:#FBBF24"></i>
@@ -540,18 +540,18 @@
             <i data-seg="5" style="background:#94A3B8"></i>
           </div>
           <div class="b-legend">
-            <span data-lg="0"><b style="background:#38C8FF"></b>TypeScript <em>53.1%</em></span>
-            <span data-lg="1"><b style="background:#FBBF24"></b>Python <em>43.5%</em></span>
+            <span data-lg="0"><b style="background:#38C8FF"></b>TypeScript <em>52.7%</em></span>
+            <span data-lg="1"><b style="background:#FBBF24"></b>Python <em>43.3%</em></span>
             <span data-lg="2"><b style="background:#B49CFF"></b>CSS <em>1.2%</em></span>
             <span data-lg="3"><b style="background:#FB7185"></b>SQL <em>1.1%</em></span>
-            <span data-lg="4"><b style="background:#34D399"></b>Shell <em>0.7%</em></span>
-            <span data-lg="5"><b style="background:#94A3B8"></b>JS <em>0.4%</em></span>
+            <span data-lg="4"><b style="background:#34D399"></b>Shell <em>0.8%</em></span>
+            <span data-lg="5"><b style="background:#94A3B8"></b>JS <em>0.9%</em></span>
           </div>
         </div>
         <div class="bdiv"></div>
         <div class="bsec">
           <div class="b-facts">
-            <div class="b-fact" data-fact="0"><div class="v">55</div><div class="l">pytest passed</div></div>
+            <div class="b-fact" data-fact="0"><div class="v">56</div><div class="l">pytest passed</div></div>
             <div class="b-fact" data-fact="1"><div class="v">7</div><div class="l">Playwright e2e</div></div>
             <div class="b-fact" data-fact="2"><div class="v"><span class="dot" id="ci-dot"></span>CI green</div><div class="l">GitHub Actions</div></div>
             <div class="b-fact" data-fact="3"><div class="v">2:52</div><div class="l">Demo video</div></div>
@@ -739,7 +739,7 @@
   }
 
   // ---------- badges strip ----------
-  const SEG = [53.1, 43.5, 1.2, 1.1, 0.7, 0.4];
+  const SEG = [52.7, 43.3, 1.2, 1.1, 0.8, 0.9];
   const BAD = { dur: 6.0 };
   function seekBadges(t) {
     const gin = smooth(0, 0.5, t), gout = 1 - smooth(BAD.dur - 0.5, BAD.dur, t);
