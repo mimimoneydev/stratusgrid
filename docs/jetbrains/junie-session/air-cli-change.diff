@@ -1,0 +1,38 @@
+diff --git a/services/engine/tests/test_grid_real.py b/services/engine/tests/test_grid_real.py
+index 817afce..92360f1 100644
+--- a/services/engine/tests/test_grid_real.py
++++ b/services/engine/tests/test_grid_real.py
+@@ -188,6 +188,33 @@ def test_operator_profile_buy_handoffs_timing_depth():
+     assert all(z["samples"] > 0 for z in with_heat["zones"])
+ 
+ 
++def test_operator_holders_aggregate_across_maps_without_map_filter(bundle):
++    team, player = "Cloud9", "OXY"
++    rows = [r for r in bundle["operatorBuy"] if r["team"] == team and r["player"] == player]
++    assert len({r["map"] for r in rows}) >= 2
++
++    profile = grid_real.query_operator(team=team)
++    holder = next(h for h in profile["holders"] if h["player"] == player)
++
++    possession = sum(r["possessionRounds"] for r in rows)
++    played = sum(r["roundsPlayed"] for r in rows)
++    assert holder["possessionRounds"] == possession
++    assert holder["roundsPlayed"] == played
++    assert holder["buyRate"] == round(possession / played, 3)
++
++    low, high = grid_real.wilson(possession, played)
++    assert holder["ci"] == [round(low, 3), round(high, 3)]
++
++    best_rate = max(r["buyRate"] for r in rows)
++    best_maps = {r["map"] for r in rows if r["buyRate"] == best_rate}
++    assert len(best_maps) == 1
++    assert holder["bestMap"] == best_maps.pop()
++    assert holder["maps"] == sorted({r["map"] for r in rows})
++
++    possession_order = [h["possessionRounds"] for h in profile["holders"]]
++    assert possession_order == sorted(possession_order, reverse=True)
++
++
+ def test_insights_curated_plus_dynamic_and_self_scout():
+     opp = grid_real.get_insights(team="Team Liquid Visa", map_name="fracture", limit=6)
+     assert opp["count"] >= 1
