@@ -38,7 +38,7 @@ cd video
 | 7 | Grounded Analyst | 1:27.4 | 11.2s | Retrieve → ground → cite, no API key |
 | 8 | Coach Mode | 1:38.6 | 10.6s | Pick → read → blueprint → copy brief |
 | 9 | Synthetic Sandbox | 1:49.1 | 10.6s | Labelled sandbox, 60 FPS map, what-if counter-strat (46%, Grade C) |
-| 10 | Architecture & verification | 1:59.7 | 19.5s | ETL, FastAPI + DuckDB, Next.js 15 / React 19 / React-Konva, 54 tests, 7 e2e, CI |
+| 10 | Architecture & verification | 1:59.7 | 19.5s | ETL, FastAPI + DuckDB, Next.js 15 / React 19 / React-Konva, 56 tests, 7 e2e, CI |
 | 11 | JetBrains toolchain | 2:19.2 | 18.6s | WebStorm, PyCharm, DataGrip, Junie, JetBrains Air + inspection receipts |
 | 12 | Outro | 2:37.8 | 14.6s | Repo URL, hackathon, closing tagline |
 
@@ -51,4 +51,4 @@ cd video
 ## Notes
 
 - To regenerate `assets/*.png` and `assets/boxes.json`, run the app (`uvicorn` on :8000, `npm run dev` on :3000) and capture at 1440×900 with `deviceScaleFactor: 1.5`; the highlight rectangles are viewport coordinates of the real UI elements, so they stay aligned with the screenshots.
-- Frames are rendered at 30 fps, 1920×1080, JPEG q93 → H.264 High, CRF 18, yuv420p, `+faststart`; audio AAC 256 kbps.
+- Frames are rendered at 30 fps, 1920×1080, JPEG q93 → H.264 High, CRF 21, yuv420p, `+faststart` (≈ 40 MB, under GitHub's 50 MB warning threshold); audio AAC 256 kbps.

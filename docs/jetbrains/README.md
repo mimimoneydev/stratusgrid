@@ -64,7 +64,7 @@ scripts/jetbrains/inspect.sh          # writes docs/jetbrains/inspections/{webst
 | WebStorm 2026.3.2 | `apps/web` | **51** | **19** | `inspections/webstorm/`, `inspections/summary.json` |
 | PyCharm 2026.3.2 | `services/engine` | **228** | **198** | `inspections/pycharm/`, `inspections/summary.json` |
 
-Fixes driven by the first inspection pass (all re-verified with `pytest` 54 passed, `tsc --noEmit`, `next build`, Playwright 7 passed):
+Fixes driven by the first inspection pass (all re-verified with `pytest` — 54 passed at the time, 56 today — `tsc --noEmit`, `next build`, Playwright 7 passed):
 
 - **WebStorm** — removed 20 unused imports across the sandbox and real-GRID components; replaced 9 UMD `React.*` namespace references with imported `ReactNode` types; removed 6 dead exported helpers (`TIER_COLORS`, `filterKillsByRoles`, `filterSequencesByRoles`, `sideLabel`, `topInsightForTeam`, `teamOptions`), 2 unused locals, a redundant local and a simplifiable regex.
 - **PyCharm** — removed 15 unused imports in the engine (`models.py`, `generator.py`, `main.py`, `ingest.py`, `analytics.py`, tests), 7 unused locals, and a redundant validation parse in the upload handler.

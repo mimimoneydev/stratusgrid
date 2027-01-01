@@ -25,7 +25,7 @@ echo "==> 6/6 encode H.264/AAC"
 mkdir -p ../docs/video
 "$FFMPEG" -y -hide_banner -loglevel error \
   -framerate 30 -i build/frames/f_%05d.jpg -i build/mix.m4a \
-  -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -level 4.1 \
+  -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -profile:v high -level 4.1 \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart \
   -c:a copy -shortest ../docs/video/stratusgrid-demo.mp4
 

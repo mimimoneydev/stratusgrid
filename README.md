@@ -65,7 +65,7 @@ Both GIFs are generated from [`scripts/readme/diagrams.html`](scripts/readme/dia
 
 **▶ [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4)** — 1920×1080, 30 fps, H.264/AAC, 2:52.
 
-A narrated walkthrough (Microsoft neural voice **`en-US-AndrewNeural`**) covering the problem, the Scouting Room on official GRID data, Utility Placement, the Sniper/Operator profiler, Cloud9 self-scout, the grounded AI analyst, Coach Mode, the synthetic what-if sandbox, the architecture and verification (54 tests at recording time · 7 Playwright · CI), and the JetBrains toolchain (WebStorm, PyCharm, DataGrip, Junie, JetBrains Air). Intro, animated scene graphics and outro are original; the music bed is synthesized from scratch.
+A narrated walkthrough (Microsoft neural voice **`en-US-AndrewNeural`**) covering the problem, the Scouting Room on official GRID data, Utility Placement, the Sniper/Operator profiler, Cloud9 self-scout, the grounded AI analyst, Coach Mode, the synthetic what-if sandbox, the architecture and verification (56 pytest · 7 Playwright · CI), and the JetBrains toolchain (WebStorm, PyCharm, DataGrip, Junie, JetBrains Air). Intro, animated scene graphics and outro are original; the music bed is synthesized from scratch.
 
 The full source is in [`video/`](video/README.md): narration script (`narration.json`), TTS (`tts.py`), timeline builder, NumPy music generator, sidechain mix, the HTML/CSS scene player (`scenes.html`) and the Playwright frame renderer (`render.mjs`). `./video/build.sh` rebuilds the MP4 end to end.
 
