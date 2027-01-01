@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StratusGrid — Devpost thumbnail (3:2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1500px; height: 1000px; overflow: hidden; background: #040B16; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: #EAF3FF;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    position: relative;
+    width: 1500px;
+    height: 1000px;
+    padding: 86px 88px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(820px 620px at 80% 46%, rgba(56, 200, 255, .20), transparent 68%),
+      radial-gradient(620px 420px at 4% 96%, rgba(43, 227, 194, .10), transparent 70%),
+      radial-gradient(520px 340px at 62% 0%, rgba(255, 194, 75, .07), transparent 70%),
+      linear-gradient(158deg, #081830 0%, #050D1C 46%, #03080F 100%);
+    overflow: hidden;
+  }
+  /* faint tactical grid, masked toward the edges */
+  .canvas::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(86, 150, 210, .085) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(86, 150, 210, .085) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(1150px 760px at 58% 48%, rgba(0,0,0,.9), transparent 78%);
+            mask-image: radial-gradient(1150px 760px at 58% 48%, rgba(0,0,0,.9), transparent 78%);
+  }
+  .canvas::after { /* vignette */
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(1500px 1000px at 50% 46%, transparent 58%, rgba(1, 4, 9, .55) 100%);
+    pointer-events: none;
+  }
+  .stage { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+
+  /* ── main lockup ─────────────────────────────────────────── */
+  .lockup { flex: 1 1 auto; display: flex; align-items: center; gap: 62px; padding-bottom: 10px; }
+  .mark-wrap { position: relative; flex: 0 0 auto; width: 446px; height: 446px; }
+  .mark-wrap .halo {
+    position: absolute; inset: -46px;
+    background: radial-gradient(closest-side, rgba(56, 200, 255, .30), rgba(56, 200, 255, .08) 55%, transparent 74%);
+    filter: blur(6px);
+  }
+  .mark-wrap img {
+    position: relative;
+    width: 446px; height: 446px;
+    display: block;
+  }
+
+  .text { flex: 1 1 auto; min-width: 0; padding-top: 2px; }
+  .kicker {
+    display: flex; align-items: center; gap: 14px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: .27em;
+    color: #7BDCFF;
+    margin-bottom: 26px;
+    white-space: nowrap;
+  }
+  .kicker .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #38C8FF;
+    box-shadow: 0 0 14px rgba(56, 200, 255, .95);
+    flex: 0 0 auto;
+  }
+  .kicker .sep { color: rgba(123, 220, 255, .45); letter-spacing: 0; }
+
+  .wordmark {
+    font-weight: 900;
+    font-size: 112px;
+    line-height: .94;
+    letter-spacing: -.022em;
+    white-space: nowrap;
+    margin-left: -6px;
+  }
+  .wordmark .a { color: #F4FAFF; text-shadow: 0 0 46px rgba(160, 220, 255, .18); }
+  .wordmark .b {
+    background: linear-gradient(92deg, #9BE9FF 0%, #38C8FF 46%, #2BE3C2 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+
+  .rule {
+    width: 132px; height: 4px; border-radius: 2px;
+    margin: 34px 0 26px;
+    background: linear-gradient(90deg, #38C8FF, #2BE3C2 70%, rgba(43, 227, 194, 0));
+  }
+  .tagline {
+    font-weight: 800;
+    font-size: 49px;
+    letter-spacing: -.015em;
+    line-height: 1.1;
+    color: #FFFFFF;
+  }
+  .tagline .hl {
+    background: linear-gradient(92deg, #8FE6FF 0%, #38C8FF 55%, #2BE3C2 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .descriptor {
+    margin-top: 24px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: rgba(196, 219, 242, .74);
+    max-width: 660px;
+    letter-spacing: .002em;
+  }
+
+  /* ── footer strip ────────────────────────────────────────── */
+  .footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(86, 150, 210, .30);
+    padding-top: 26px;
+  }
+  .repo {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    color: rgba(178, 204, 230, .82);
+  }
+  .repo b { color: #9BE9FF; font-weight: 700; }
+  .facts {
+    display: flex; align-items: center; gap: 12px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 15px; font-weight: 600;
+    letter-spacing: .16em;
+  }
+  .pill {
+    padding: 9px 15px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 200, 255, .34);
+    color: #9BE9FF;
+    background: rgba(56, 200, 255, .07);
+    white-space: nowrap;
+  }
+  .pill.amber { border-color: rgba(255, 194, 75, .40); color: #FFD27A; background: rgba(255, 194, 75, .08); }
+  .pill.mint  { border-color: rgba(43, 227, 194, .36); color: #7FF0DC; background: rgba(43, 227, 194, .07); }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="stage">
+
+      <div class="lockup">
+        <div class="mark-wrap">
+          <div class="halo"></div>
+          <img src="../../docs/readme/logo-src/stratusgrid-mark-glow.png" alt="">
+        </div>
+
+        <div class="text">
+          <div class="kicker">
+            <span class="dot"></span>
+            <span>CLOUD9 <span class="sep">×</span> JETBRAINS HACKATHON</span>
+            <span class="sep">·</span>
+            <span>2026</span>
+          </div>
+
+          <div class="wordmark"><span class="a">STRATUS</span><span class="b">GRID</span></div>
+
+          <div class="rule"></div>
+
+          <div class="tagline">Evidence first. <span class="hl">AI second.</span></div>
+
+          <div class="descriptor">Tactical telemetry for VALORANT coaches — every claim carries its sample size and a 95% confidence interval.</div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="repo"><b>github.com/</b>mimimoneydev/stratusgrid</div>
+        <div class="facts">
+          <span class="pill">OFFICIAL GRID DATA</span>
+          <span class="pill mint">56 PYTEST · 7 E2E</span>
+          <span class="pill amber">2:52 DEMO</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
