@@ -43,3 +43,6 @@ data/**/.idea/
 .idea/dataSources/
 *.iml.bak
 .vscode/
+
+# Per-user IDE state written by DataGrip/PyCharm
+.idea/dataSources.local.xml

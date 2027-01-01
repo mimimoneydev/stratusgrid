@@ -29,17 +29,21 @@ Notes on Air:
 
 > A note for anyone repeating this: do **not** overwrite the bundled `air-plugin` with the Marketplace zip. The Marketplace archive is missing classes that the IDE-bundled plugin provides (`AirProcessPlacementKt`), and PyCharm logs `NoClassDefFoundError` at startup. Each IDE's bundled Air plugin is already the right build.
 
-## 2. First-run state (needs one human interaction per IDE)
+## 2. IDE activation (done — JetBrains Account, All Products Pack)
 
-macOS blocks synthetic mouse/keyboard input for this session (no Accessibility permission), so the legal and security dialogs were **not** clicked on your behalf. Each IDE was launched with the StratusGrid project and captured by window ID (`screencapture -l`):
+macOS blocks synthetic mouse/keyboard input for this session (no Accessibility permission), so the legal and security dialogs were clicked by hand. On 2026-12-30 the **Log in to JetBrains Account** flow was completed once per IDE with `mimimoneyapp@gmail.com` — the account that carries the redeemed **All Products Pack** (`LQ8QCX40QC`, valid through 2027-02-27). On 2027-01-01 all three IDEs were relaunched and came up licensed: no activation dialog, no *Non-commercial use* / *Unlock Pro* pill in the status bar, and no `#LicenseManager - License required` warnings in `idea.log` (those warnings appeared on every pre-activation launch).
 
-| IDE | Current state | Screenshot | What you need to click |
-| --- | --- | --- | --- |
-| **WebStorm** | Project **opened** (`StratusGrid`, README tab, the committed `Web E2E (WebStorm)` run configuration is already loaded in the toolbar). Activation dialog open. | `docs/screenshots/jetbrains/WebStorm-project.png`, `WebStorm-first-run.png` | **Manage Licenses** → choose **Non-commercial use** (free), **Start trial**, or **Log in to JetBrains Account**. |
-| **PyCharm** | `Trust and Open Project 'StratusGrid'?` prompt | `docs/screenshots/jetbrains/PyCharm-first-run.png` | **Trust Project**, then activate (same options as WebStorm). |
-| **DataGrip** | `Trust and Open Project 'StratusGrid'?` prompt | `docs/screenshots/jetbrains/DataGrip-first-run.png` | **Trust Project**, then activate. |
+| IDE | State (2027-01-01) | Screenshot |
+| --- | --- | --- |
+| **WebStorm** | Project open (`StratusGrid`, README tab, `Web E2E (WebStorm)` run configuration in the toolbar), JetBrains Account signed in | `docs/screenshots/jetbrains/WebStorm-licensed.png` |
+| **PyCharm** | Project open, Air tool window, JetBrains Account signed in | `docs/screenshots/jetbrains/PyCharm-licensed.png` |
+| **DataGrip** | Project open, `StratusGrid DuckDB` data source registered | `docs/screenshots/jetbrains/DataGrip-licensed.png` |
 
-After you click through once, the committed run configurations work as-is:
+Cross-check from the CLI against the same account and licence: `air access` lists both licences as current — `Mike Ns (license, ID: LQ8QCX40QC, valid through 2027-02-27, current)` and `Mike Ns (license, ID: UY4JNO2CDE, valid through 2027-02-27)` — and `air limit` reports the AI Ultimate quota (`0.53 / 10.00 credits`, period 2026-12-30 → 2027-01-29).
+
+> Billing note: the pack is a 12-month hackathon licence that shows **Billing date Feb 28 2027, US $32.50, auto-renew unless cancelled**. The licences stay valid through 2027-02-27 either way; to stop the renewal, open the JetBrains Account subscriptions page and choose **Downgrade ▾** → cancel auto-renewal before that date.
+
+With the IDEs activated, the committed run configurations work as-is:
 
 - WebStorm: `Web Frontend (WebStorm)` and `Web E2E (WebStorm)` — the latter is visible in the captured toolbar.
 - PyCharm: `Analytics Engine (PyCharm)`, `Engine Tests (PyCharm)`, `Export DuckDB Warehouse (PyCharm / DataGrip)`.
@@ -97,6 +101,7 @@ Junie CLI **26.12.2** (`~/.local/bin/junie`, installed by the Air CLI agent regi
 | Codes | "Cloud9 x JetBrains Hackathon – Welcome & AI Credits" (Devpost) → **All Products Pack** `HA988-BMT4V-DHVTY-GPG92-F5A8T` + **AI Ultimate** `6T8TL-R8PGD-3T3CF-KGGRU-2XFE4`. Redeemed via `POST https://account.jetbrains.com/services/rest/coupon/v1/redeem` (`product: ALL`, then `AIPU`; email `mimimoneyapp@gmail.com`, country `UG`) → `{"result":"OK"}` both times. Account page: *"All Products Pack has successfully been added"* (`LQ8QCX40QC`, valid to 2027-02-27). |
 | Air CLI login | `air login` → OAuth in Chrome → EAP terms accepted → *Choose AI access* → picked the licence. Driven without GUI input: the EAP-terms and licence-picker pages were posted over HTTP, the TUI menu over a PTY. Result: `air status` → `Auth: Mike Ns`; `air access` → two sources (`LQ8QCX40QC` current, `UY4JNO2CDE`). |
 | Air agent | `air agents add junie` → *"Junie configured via port 19516"*; `air status` → Junie **installed · configured**; proxy running. |
+| IDE activation | WebStorm, PyCharm and DataGrip each signed in to JetBrains Account (2026-12-30) and relaunched licensed on 2027-01-01 — see §2. `air access` (2027-01-01): `LQ8QCX40QC` **current**, `UY4JNO2CDE` current, both valid through 2027-02-27; `air limit`: `0.53 / 10.00 credits` (period 2026-12-30 → 2027-01-29). |
 
 ### Task 1 — write a regression test (the change Junie produced)
 
