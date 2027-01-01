@@ -19,6 +19,8 @@ Built for **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — Category 1
 
 **Live demo:** <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM> — no login, no install. The hosted build runs on the embedded official-GRID snapshot (the header badge reads `SNAPSHOT`; start the engine locally for `ENGINE LIVE`).
 
+**Demo video (2:52):** <https://www.youtube.com/watch?v=Vpzp911jVmA>
+
 1. **Open the demo** → the **Scouting Room** loads on official GRID aggregates (857 series · 42,607 rounds · 13 maps · 176 teams). Every insight card states its sample size and 95% Wilson interval.
 2. **Pick the matchup** in the left rail: team **Team Liquid Visa**, map **Fracture** (or any team and map).
 3. **Click `Coach Mode`** (top right) → Step 1 shows the round-denominator check → **Build scouting brief**.
@@ -61,9 +63,9 @@ Both GIFs are generated from [`scripts/readme/diagrams.html`](scripts/readme/dia
 
 ## Demo video (2:52)
 
-[![StratusGrid demo video](docs/video/poster.jpg)](docs/video/stratusgrid-demo.mp4)
+[![StratusGrid demo video](docs/video/poster.jpg)](https://www.youtube.com/watch?v=Vpzp911jVmA)
 
-**▶ [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4)** — 1920×1080, 30 fps, H.264/AAC, 2:52.
+**▶ [Watch the demo on YouTube](https://www.youtube.com/watch?v=Vpzp911jVmA)** — 2:52, 1920×1080, 30 fps, H.264/AAC. In-repo copy: [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4).
 
 A narrated walkthrough (Microsoft neural voice **`en-US-AndrewNeural`**) covering the problem, the Scouting Room on official GRID data, Utility Placement, the Sniper/Operator profiler, Cloud9 self-scout, the grounded AI analyst, Coach Mode, the synthetic what-if sandbox, the architecture and verification (56 pytest · 7 Playwright · CI), and the JetBrains toolchain (WebStorm, PyCharm, DataGrip, Junie, JetBrains Air). Intro, animated scene graphics and outro are original; the music bed is synthesized from scratch.
 
@@ -265,7 +267,7 @@ stratusgrid/
 ├── docs/                              # methodology, Devpost copy, demo script, deployment,
 │                                      #   JetBrains receipts (jetbrains/), screenshots, video/
 ├── docs/readme/                       # cover.png, architecture.gif, dataflow.gif, badges.gif
-├── docs/video/stratusgrid-demo.mp4    # 2:52 narrated demo video (1080p30)
+├── docs/video/stratusgrid-demo.mp4    # 2:52 narrated demo video (1080p30) · YouTube: https://www.youtube.com/watch?v=Vpzp911jVmA
 ├── video/                             # video source: narration, TTS, music synth, scenes.html, renderer
 ├── scripts/jetbrains/inspect.sh       # headless WebStorm + PyCharm inspections → summary.json
 ├── scripts/readme/                    # diagrams.html + render.mjs + build.sh → cover + 3 GIFs
@@ -348,7 +350,7 @@ Installation details, first-run status and the raw inspection receipts are in [`
 | JetBrains inspections | `scripts/jetbrains/inspect.sh` | WebStorm **51 → 19** findings on `apps/web`; PyCharm **228 → 198** on `services/engine` (raw XML in `docs/jetbrains/inspections/`) |
 | README diagrams | `./scripts/readme/build.sh` | cover PNG + 3 animated GIFs (architecture, data flow, info strip) rebuilt from `scripts/readme/diagrams.html` |
 | JetBrains Air + Junie sessions | `docs/jetbrains/junie-session/` | Junie (direct, Junie Lite) added `test_utility_rows_merge_opponents_unfiltered_and_filter_when_requested`; **Air CLI** (`air agents run junie`, AI Ultimate) added `test_operator_holders_aggregate_across_maps_without_map_filter` → **56 passed**; read-only review of `.air/tasks/01-real-grid-scouting.md` |
-| Demo video | `docs/video/stratusgrid-demo.mp4` | 1920×1080 · 30 fps · **2:52** (< 3:00) · narrated by `en-US-AndrewNeural` · rebuild with `./video/build.sh` |
+| Demo video | <https://www.youtube.com/watch?v=Vpzp911jVmA> · in-repo `docs/video/stratusgrid-demo.mp4` | 1920×1080 · 30 fps · **2:52** (< 3:00) · narrated by `en-US-AndrewNeural` · rebuild with `./video/build.sh` |
 | CI | `.github/workflows/ci.yml` | engine + web + e2e jobs on every push/PR |
 | Docker | `docker compose up --build` | files provided; not executed in the build sandbox (no Docker daemon) |
 
@@ -357,7 +359,7 @@ Installation details, first-run status and the raw inspection receipts are in [`
 ## Submission package
 
 - [`docs/DEVPOST_SUBMISSION.md`](docs/DEVPOST_SUBMISSION.md) — ready-to-paste Devpost copy, links table and bonus-track answer.
-- [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4) — finished 2:52 demo video (source in [`video/`](video/README.md)).
+- [Watch the 2:52 demo video on YouTube](https://www.youtube.com/watch?v=Vpzp911jVmA) — in-repo copy: [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4) (source in [`video/`](video/README.md)).
 - [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) — shot-by-shot script with voice-over (the structure the video follows).
 - [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — data source, ETL, metric definitions, limitations, attribution.
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Render blueprint, Fly.io templates, Vercel + engine host, post-deploy checklist.
