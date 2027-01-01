@@ -1,7 +1,7 @@
 name: Demo uptime
 
 # Keeps the hosted demo warm and fails loudly if it stops answering.
-# Scheduled workflows only run once this file is on the default branch.
+# The host can answer 502 for ~20-40 s while it wakes from idle, so the ping retries.
 
 on:
   schedule:
@@ -13,10 +13,18 @@ jobs:
     name: Ping hosted demo
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch the live demo (first load can take ~20–30 s)
+      - name: Fetch the live demo (cold start can take ~20-40 s)
         run: |
           url="https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM"
-          code=$(curl -sS -o /tmp/demo.html -w "%{http_code}" --max-time 90 "$url" || true)
-          echo "HTTP $code · $(wc -c < /tmp/demo.html 2>/dev/null || echo 0) bytes"
-          test "$code" = "200"
-          grep -qi "StratusGrid" /tmp/demo.html
+          for attempt in 1 2 3 4 5; do
+            code=$(curl -sS -o /tmp/demo.html -w "%{http_code}" --max-time 90 "$url" || true)
+            bytes=$(wc -c < /tmp/demo.html 2>/dev/null || echo 0)
+            echo "attempt $attempt: HTTP $code · $bytes bytes"
+            if [ "$code" = "200" ] && grep -qi "StratusGrid" /tmp/demo.html; then
+              echo "demo is up"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "demo did not come up after 5 attempts"
+          exit 1
