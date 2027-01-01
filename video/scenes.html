@@ -86,6 +86,18 @@
   .tick-item.amber i { background: #F59E0B; box-shadow: 0 0 8px #F59E0B; } .tick-item.amber { color: #FDE3A7; border-color: rgba(245,158,11,.45); }
   .tick-item.violet i { background: #A78BFA; box-shadow: 0 0 8px #A78BFA; } .tick-item.emerald i { background: #34D399; box-shadow: 0 0 8px #34D399; }
 
+  /* ---------- cold open (scene 1) ---------- */
+  #cold-shots { position: absolute; inset: 0; }
+  .cold-lower { position: absolute; left: 351px; top: 786px; width: 920px; padding: 18px 24px 20px; border-radius: 16px; opacity: 0;
+    background: rgba(6,12,24,.92); border: 1px solid rgba(56,200,255,.42); box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 60px rgba(0,174,239,.14); }
+  .cold-lower-k { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8FB4D6; }
+  .cold-lower-v { margin-top: 9px; font-size: 33px; font-weight: 800; letter-spacing: -.015em; color: #F4FAFF; line-height: 1.08; white-space: nowrap; }
+  .cold-lower-v .num { font-size: 54px; font-weight: 900; color: #FFD27A; letter-spacing: -.02em; }
+  .cold-lower-v .pct { color: #7FDCFF; }
+  .cold-lower-v .ci { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; letter-spacing: .04em; color: #9BE9FF; margin-left: 8px; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(56,200,255,.42); background: rgba(56,200,255,.08); vertical-align: 4px; }
+  .cold-lower.amber { border-color: rgba(251,191,36,.45); }
+  .cold-lower.amber .cold-lower-v .num { color: #FBBF24; }
+  #cold-title { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
   /* ---------- intro ---------- */
   #s-intro .intro-left { position: absolute; left: 120px; top: 190px; width: 980px; }
   .intro-kicker { display: inline-flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: .26em; color: #8FB4D6; text-transform: uppercase; opacity: 0; }
@@ -201,8 +213,39 @@
     <div class="chrome-right"><span class="cd"></span> Cloud9 × JetBrains · Sky's The Limit 2026</div>
   </div>
 
-  <!-- ======================= 1 · INTRO ======================= -->
+  <!-- ======================= 1 · COLD OPEN (product money-moment → title) ======================= -->
   <section class="scene" id="s-intro">
+    <div id="cold-shots">
+      <div class="frame" id="cold-frame">
+        <div class="frame-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <div class="url"><span class="lock">●</span> localhost:3000<b>/</b> — Scouting Room</div>
+          <div class="live"><span class="live-dot"></span> OFFICIAL GRID DATA</div></div>
+        <div class="frame-view">
+          <div class="shot" id="cold-shot-a">
+            <div class="camera" id="cam-cold-a">
+              <img src="assets/scouting-room.png">
+              <div class="hl" id="hl-cold-ev"><div class="hl-label"><span class="n">25 of 101 attack rounds</span> · 25% · 95% CI 17–34%</div></div>
+            </div>
+          </div>
+          <div class="shot" id="cold-shot-b">
+            <div class="camera" id="cam-cold-b">
+              <img src="assets/coach-blueprint.png">
+              <div class="hl" id="hl-cold-p1"><div class="hl-label"><span class="n">P1 counter-strat</span> · one action per tendency</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cold-lower" id="cold-lower-a">
+        <div class="cold-lower-k">Team Liquid Visa · Fracture · attack · 0–20s</div>
+        <div class="cold-lower-v"><b>Trapwire → A Main</b> · <span class="num">25</span> of 101 attack rounds · <span class="pct">25%</span> <span class="ci">95% CI 17–34%</span></div>
+      </div>
+      <div class="cold-lower amber" id="cold-lower-b">
+        <div class="cold-lower-k">Coach Mode · step 3 · counter blueprint</div>
+        <div class="cold-lower-v"><span class="num">P1 → P2 → P3</span> · one action per tendency, sample-checked</div>
+      </div>
+    </div>
+
+    <div id="cold-title">
     <div class="plate" id="intro-plate">
       <div class="plate-inner">
         <div id="plate-grid"></div>
@@ -227,6 +270,7 @@
         <span class="intro-chip amber" id="chip-2">Category 1 · Tactical FPS Scouting</span>
         <span class="intro-chip violet" id="chip-3">Best AI-Powered Workflow Story</span>
       </div>
+    </div>
     </div>
   </section>
 
@@ -437,27 +481,27 @@
         <div><div class="arch-t">ETL · <span class="mono" style="font-size:17px">python -m app.etl_grid</span></div><div class="arch-s">round-denominator scan → aggregate-only bundle · 2,361 team-map-side denominators</div></div>
         <div class="arch-tag">aggregates only</div></div>
       <div class="arch-box" data-ab="2"><div class="arch-num" style="background:rgba(0,174,239,.14);border:1px solid rgba(0,174,239,.55);color:#7FDCFF">03</div>
-        <div><div class="arch-t">Engine · FastAPI + DuckDB</div><div class="arch-s">placement &amp; sniper profiles · grounded analyst · 6 /api/grid endpoints · 13 SQL views</div></div>
-        <div class="arch-tag">56 pytest checks</div></div>
+        <div><div class="arch-t">Engine · FastAPI + DuckDB</div><div class="arch-s">placement &amp; sniper profiles · grounded analyst · 8 /api/grid endpoints · 13 SQL views</div></div>
+        <div class="arch-tag">61 pytest checks</div></div>
       <div class="arch-box" data-ab="3"><div class="arch-num" style="background:rgba(139,92,246,.16);border:1px solid rgba(167,139,250,.55);color:#B49CFF">04</div>
         <div><div class="arch-t">Web · Next.js 15 · React 19 · React-Konva</div><div class="arch-s">Scouting Room · Coach Mode · Synthetic sandbox · Dossier · AI Workflow</div></div>
-        <div class="arch-tag">7 Playwright e2e</div></div>
+        <div class="arch-tag">9 Playwright e2e</div></div>
     </div>
     <div class="term" id="term">
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">stratusgrid — verification</span></div>
       <div class="term-body">
         <div class="term-line" data-tl="0"><span class="cmd">$ pytest -q</span></div>
-        <div class="term-line" data-tl="1"><span class="ok">56 passed</span><span class="dim"> in 6.4s</span></div>
+        <div class="term-line" data-tl="1"><span class="ok">61 passed</span><span class="dim"> in 6.4s</span></div>
         <div class="term-line" data-tl="2"><span class="cmd">$ npx playwright test</span></div>
-        <div class="term-line" data-tl="3"><span class="ok">7 passed</span><span class="dim"> (15.5s) — Scouting Room · Coach Mode · Sandbox</span></div>
+        <div class="term-line" data-tl="3"><span class="ok">9 passed</span><span class="dim"> (15.5s) — Scouting Room · Coach Mode · Sandbox</span></div>
         <div class="term-line" data-tl="4"><span class="cmd">$ scripts/jetbrains/inspect.sh</span></div>
         <div class="term-line" data-tl="5"><span class="dim">WebStorm </span><span class="ok">51 → 19</span><span class="dim"> · PyCharm </span><span class="ok">228 → 198</span><span class="dim"> findings</span></div>
         <div class="term-line" data-tl="6"><span class="cmd">$ docker compose up --build</span><span class="cursor" id="term-cursor"></span></div>
       </div>
     </div>
     <div class="tech-stats">
-      <div class="stat" data-ts="0"><b>56</b> pytest checks</div>
-      <div class="stat em" data-ts="1"><b>7</b> Playwright e2e</div>
+      <div class="stat" data-ts="0"><b>61</b> pytest checks</div>
+      <div class="stat em" data-ts="1"><b>9</b> Playwright e2e</div>
       <div class="stat" data-ts="2">GitHub Actions <b>CI</b></div>
       <div class="stat" data-ts="3">Docker Compose</div>
       <div class="stat" data-ts="4">MIT licence</div>
@@ -509,7 +553,7 @@
         <div class="jb-ver">plugin ej-263.2144.30</div>
         <div class="jb-lines"><div>Repo rules read before every edit</div><div>IP · coordinates · thresholds · verification gates</div><div class="dim">.junie/guidelines.md</div></div>
         <div class="jb-code"><span class="d">## 8. Verification gates</span>
-<span class="g">pytest -q</span> <span class="d">→ 56 passed</span>
+<span class="g">pytest -q</span> <span class="d">→ 61 passed</span>
 <span class="g">npx tsc --noEmit && npm run build</span>
 <span class="g">scripts/jetbrains/inspect.sh</span></div>
       </div>
@@ -547,7 +591,7 @@
         <span class="outro-chip amber" id="outro-c1">Cloud9 × JetBrains · Sky's The Limit 2026</span>
         <span class="outro-chip" id="outro-c2">Category 1 · Tactical FPS Scouting</span>
         <span class="outro-chip violet" id="outro-c3">Best AI-Powered Workflow Story</span>
-        <span class="outro-chip emerald" id="outro-c4">MIT · 56 tests · 7 e2e · 0 API keys</span>
+        <span class="outro-chip emerald" id="outro-c4">MIT · 61 tests · 9 e2e · 0 API keys</span>
       </div>
     </div>
   </section>
@@ -657,7 +701,7 @@ function setShot(id, a) { const el = $(id); if (el) el.style.opacity = clamp(a).
   const s = B.scouting || {}, sl = B.sliced || {}, u = B.utility || {}, ul = B.utilityLanding || {}, sn = B.sniper || {};
   const ss = B.selfscout || {}, an = B.analyst || {}, c1 = B.coach1 || {}, c2 = B.coach2 || {}, c3 = B.coach3 || {}, sd = B.sandbox || {}, ct = B.counter || {};
   placeHl('hl-badge', s.badge, 4); placeHl('hl-rail', { x: 12, y: 160, w: 268, h: 120 }, 2);
-  placeHl('hl-card1', s.card1, 3); placeHl('hl-ev1', s.card1Evidence, 4);
+  placeHl('hl-card1', s.card1, 3); placeHl('hl-ev1', s.card1Evidence, 4); placeHl('hl-cold-ev', s.card1Evidence, 4); placeHl('hl-cold-p1', c3.p1, 4);
   const map = sl.map || s.map || { x: 359, y: 168, w: 630, h: 630 };
   const cell = 630 / 12;
   placeHl('hl-cell', { x: map.x + cell * 1, y: map.y + cell * 7, w: cell, h: cell }, 3);
@@ -676,34 +720,65 @@ function setShot(id, a) { const el = $(id); if (el) el.style.opacity = clamp(a).
 /* ===================== per-scene updaters ===================== */
 const UPD = {};
 
-/* ---------- 1 · INTRO ---------- */
+/* ---------- 1 · COLD OPEN (product money-moment → title) ---------- */
 UPD.intro = (t) => {
+  /* Timing is aligned to the narration pauses in build/audio/intro.mp3:
+     "Team Liquid Visa. Fracture." 0.75-2.73 · "Trapwire ... 17-34" 3.20-9.98 ·
+     "Evidence first." 10.46 · "AI second." 11.67 · "This is StratusGrid." 12.79 */
+  const TITLE_AT = 11.55;
+  const shots = $('cold-shots'), title = $('cold-title');
+  const aOut = io(t, TITLE_AT - 0.35, TITLE_AT + 0.25);
+  if (shots) { shots.style.opacity = (1 - aOut).toFixed(3); shots.style.visibility = aOut > 0.999 ? 'hidden' : 'visible'; }
+  if (title) { title.style.opacity = aOut.toFixed(3); title.style.visibility = aOut < 0.001 ? 'hidden' : 'visible'; }
+
+  /* Phase A · product shots: wide room → the money moment → the counter blueprint */
+  const fr = $('cold-frame');
+  if (fr) { const a = eo(t, 0.0, 0.55); fr.style.opacity = a.toFixed(3); fr.style.transform = `translateY(${(1 - a) * 20}px) scale(${lerp(0.97, 1, a).toFixed(4)})`; }
+  const aB = io(t, 9.85, 10.3);
+  setShot('cold-shot-a', 1 - aB); setShot('cold-shot-b', aB);
+  cam('cold-a', [
+    K(0.0, 0.9, 720, 450), K(1.2, 0.92, 720, 450),
+    K(2.9, 1.1, 1000, 360, 760, 400), K(4.0, 1.44, 1248, 298, 880, 400),
+    K(9.9, 1.54, 1248, 298, 875, 400),
+  ], t);
+  cam('cold-b', [
+    K(9.85, 1.06, 720, 450, 648, 405), K(10.5, 1.42, 420, 318, 640, 390),
+    K(11.55, 1.48, 420, 318, 640, 390), K(12.1, 1.48, 420, 318, 640, 390),
+  ], t);
+  hl('hl-cold-ev', win(t, 3.3, 3.8, 9.5, 9.9), t);
+  hl('hl-cold-p1', win(t, 10.3, 10.75, 11.3, 11.6), t);
+  const la = $('cold-lower-a'), lb = $('cold-lower-b');
+  if (la) { const a = win(t, 3.4, 3.9, 9.5, 9.9); la.style.opacity = clamp(a).toFixed(3); la.style.transform = `translateY(${(1 - eo(t, 3.4, 3.9)) * 16}px)`; }
+  if (lb) { const a = win(t, 10.0, 10.4, 11.3, 11.6); lb.style.opacity = clamp(a).toFixed(3); lb.style.transform = `translateY(${(1 - eo(t, 10.0, 10.4)) * 16}px)`; }
+
+  /* Phase B · title card */
+  const tr = t - TITLE_AT;
   const plate = $('intro-plate');
   if (plate) {
-    const a = eo(t, 0.0, 1.4);
+    const a = eo(tr, 0.0, 1.0);
     plate.style.opacity = a.toFixed(3);
     plate.style.transform = `translate(${(1 - a) * 60}px, ${(1 - a) * 30}px)`;
   }
   document.querySelectorAll('#plate-grid .pc.hot').forEach((c, i) => {
     const ph = parseFloat(c.dataset.phase || '0'); const col = c.dataset.color;
-    const base = eo(t, 0.7 + (i % 9) * 0.11, 1.6 + (i % 9) * 0.11);
-    const pulse = 0.55 + 0.45 * Math.sin(t * 1.25 + ph * 1.7);
+    const base = eo(tr, 0.05 + (i % 9) * 0.07, 0.75 + (i % 9) * 0.07);
+    const pulse = 0.55 + 0.45 * Math.sin(tr * 1.25 + ph * 1.7);
     c.style.opacity = (base * (0.35 + 0.6 * pulse)).toFixed(3);
     c.style.background = col; c.style.borderColor = col;
     c.style.boxShadow = `0 0 ${(14 + 10 * pulse).toFixed(1)}px ${col}`;
   });
   document.querySelectorAll('#plate-grid .pc:not(.hot)').forEach((c, i) => {
-    c.style.opacity = (0.55 * eo(t, 0.2 + (i % 12) * 0.03, 1.4)).toFixed(3);
+    c.style.opacity = (0.55 * eo(tr, 0.0 + (i % 12) * 0.03, 0.9)).toFixed(3);
   });
-  const scan = $('plate-scan'); if (scan) { scan.style.opacity = '0.85'; scan.style.top = (2 + ((t * 9) % 94)) + '%'; }
-  const kick = $('intro-kicker'); if (kick) { const a = eo(t, 0.25, 0.9); setT(kick, 0, (1 - a) * 14, 1, a); }
-  const logo = $('intro-logo'); if (logo) { const a = eo(t, 0.55, 1.25); setT(logo, 0, (1 - a) * 18, lerp(0.92, 1, a), a); }
+  const scan = $('plate-scan'); if (scan) { scan.style.opacity = '0.85'; scan.style.top = (2 + ((tr * 9) % 94)) + '%'; }
+  const kick = $('intro-kicker'); if (kick) { const a = eo(tr, 0.02, 0.45); setT(kick, 0, (1 - a) * 14, 1, a); }
+  const logo = $('intro-logo'); if (logo) { const a = eo(tr, 0.12, 0.62); setT(logo, 0, (1 - a) * 18, lerp(0.92, 1, a), a); }
   const l1 = $('h1-l1'), l2 = $('h1-l2');
-  if (l1) setT(l1, 0, (1 - eo(t, 0.95, 1.65)) * 120, 1, 1);
-  if (l2) setT(l2, 0, (1 - eo(t, 1.15, 1.85)) * 120, 1, 1);
-  const sub = $('intro-sub'); if (sub) { const a = eo(t, 1.75, 2.35); setT(sub, 0, (1 - a) * 16, 1, a); }
+  if (l1) setT(l1, 0, (1 - eo(tr, 0.22, 0.78)) * 120, 1, 1);
+  if (l2) setT(l2, 0, (1 - eo(tr, 0.34, 0.90)) * 120, 1, 1);
+  const sub = $('intro-sub'); if (sub) { const a = eo(tr, 0.58, 0.98); setT(sub, 0, (1 - a) * 16, 1, a); }
   ['chip-1', 'chip-2', 'chip-3'].forEach((id, i) => {
-    const el = $(id); if (!el) return; const a = eo(t, 2.3 + i * 0.22, 2.8 + i * 0.22);
+    const el = $(id); if (!el) return; const a = eo(tr, 0.86 + i * 0.12, 1.24 + i * 0.12);
     setT(el, 0, (1 - a) * 16, 1, a);
   });
 };

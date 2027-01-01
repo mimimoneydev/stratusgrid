@@ -2,7 +2,7 @@
 
 **Watch:** <https://www.youtube.com/watch?v=Vpzp911jVmA> · in-repo: [`docs/video/stratusgrid-demo.mp4`](../docs/video/stratusgrid-demo.mp4)
 
-The 2:52 demo video is fully reproducible from this folder: narration is synthesized with the Microsoft neural voice **`en-US-AndrewNeural`** (via `edge-tts`), the music bed is generated from scratch with NumPy (no third-party audio), every scene is an HTML/CSS/JS composition driven deterministically by time, frames are captured with Playwright and encoded with ffmpeg.
+The 2:55 demo video is fully reproducible from this folder: narration is synthesized with the Microsoft neural voice **`en-US-AndrewNeural`** (via `edge-tts`), the music bed is generated from scratch with NumPy (no third-party audio), every scene is an HTML/CSS/JS composition driven deterministically by time, frames are captured with Playwright and encoded with ffmpeg.
 
 ## Files
 
@@ -27,7 +27,7 @@ cd video
 
 `build/` is git-ignored (frames, WAVs, previews); the final MP4 lives in `docs/video/`.
 
-## Scene timeline (2:52.4)
+## Scene timeline (2:55)
 
 | # | Scene | Start | Length | What the narration covers |
 | --- | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ cd video
 | 7 | Grounded Analyst | 1:27.4 | 11.2s | Retrieve → ground → cite, no API key |
 | 8 | Coach Mode | 1:38.6 | 10.6s | Pick → read → blueprint → copy brief |
 | 9 | Synthetic Sandbox | 1:49.1 | 10.6s | Labelled sandbox, 60 FPS map, what-if counter-strat (46%, Grade C) |
-| 10 | Architecture & verification | 1:59.7 | 19.5s | ETL, FastAPI + DuckDB, Next.js 15 / React 19 / React-Konva, 56 tests, 7 e2e, CI |
+| 10 | Architecture & verification | 1:59.7 | 19.5s | ETL, FastAPI + DuckDB, Next.js 15 / React 19 / React-Konva, 61 tests, 9 e2e, CI |
 | 11 | JetBrains toolchain | 2:19.2 | 18.6s | WebStorm, PyCharm, DataGrip, Junie, JetBrains Air + inspection receipts |
 | 12 | Outro | 2:37.8 | 14.6s | Repo URL, hackathon, closing tagline |
 

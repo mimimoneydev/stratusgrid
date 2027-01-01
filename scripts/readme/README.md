@@ -7,7 +7,7 @@ Generates the assets used at the top of the root README:
 | `docs/readme/cover.png` | `cover` | 1600×640 cover banner |
 | `docs/readme/architecture.gif` | `arch` | Animated system architecture, start → end (colour-coded flows) |
 | `docs/readme/dataflow.gif` | `flow` | Animated data flow, raw feed → coach brief (7 steps) |
-| `docs/readme/badges.gif` | `badges` | Animated info strip: MIT licence, languages (real line counts), 56 pytest, 7 Playwright, CI green |
+| `docs/readme/badges.gif` | `badges` | Animated info strip: MIT licence, languages (real line counts), 61 pytest, 9 Playwright, CI green |
 
 ```bash
 ./scripts/readme/build.sh            # renders frames (Playwright) + encodes GIFs (ffmpeg)

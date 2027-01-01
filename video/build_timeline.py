@@ -18,7 +18,7 @@ SR = 48000
 ORDER = ["intro", "problem", "scouting", "utility", "sniper", "selfscout", "analyst", "coach", "sandbox", "tech", "jetbrains", "outro"]
 # (lead-in before narration, tail after narration)
 PADS = {
-    "intro": (0.85, 1.15),
+    "intro": (0.75, 1.05),
     "problem": (0.45, 0.45),
     "scouting": (0.55, 0.55),
     "utility": (0.50, 0.45),
