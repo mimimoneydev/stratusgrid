@@ -22,11 +22,18 @@ Also submitted for: **Best AI-Powered Workflow Story ($1,000 bonus)**
 | Field | Value |
 | --- | --- |
 | Public repository | `https://github.com/mimimoneydev/stratusgrid` |
-| Live demo | <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM> (hosted Scouting Room; runs on the embedded official-GRID snapshot) |
-| Demo video (≤ 3 min) | <https://www.youtube.com/watch?v=Vpzp911jVmA> — 2:52, 1080p30, `en-US-AndrewNeural` narration · in-repo copy: [`docs/video/stratusgrid-demo.mp4`](video/stratusgrid-demo.mp4) |
+| Live demo | <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM> (hosted Scouting Room; runs on the embedded official-GRID snapshot — first load after idle can take ~20–30 s while the host wakes; reload once if it shows a 502) |
+| Demo video (≤ 3 min) | <https://www.youtube.com/watch?v=Vpzp911jVmA> — 2:55, 1080p30, `en-US-AndrewNeural` narration · in-repo copy: [`docs/video/stratusgrid-demo.mp4`](video/stratusgrid-demo.mp4) |
 | AI workflow story (bonus) | `https://github.com/mimimoneydev/stratusgrid/blob/main/AI_SHOWCASE.md` |
 | AI workflow interactive page | <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/ai-workflow?sharecode=ZL5VDR6JRM> |
 | Methodology | `https://github.com/mimimoneydev/stratusgrid/blob/main/docs/METHODOLOGY.md` |
+
+### Try it out (Devpost "Try it out" links)
+
+- **Live demo:** <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM> — first load after idle can take ~20–30 s while the host wakes; reload once if it ever shows a 502, then it is instant.
+- **Code:** `https://github.com/mimimoneydev/stratusgrid`
+- **Video:** <https://www.youtube.com/watch?v=Vpzp911jVmA>
+- **AI workflow story (bonus):** `https://github.com/mimimoneydev/stratusgrid/blob/main/AI_SHOWCASE.md`
 
 ---
 
@@ -38,7 +45,11 @@ We watched people answer those questions the only way available to them: scrubbi
 
 We also had a second, slightly contrarian itch. Every team in 2026 can bolt a chatbot onto a dashboard; very few can tell you where the number in the chatbot's sentence came from. So we wrote our thesis on the wall before writing any code: **Evidence first. AI second.** Every claim in StratusGrid shows its denominator and a 95% Wilson interval, and the AI is only allowed to explain numbers that were retrieved *before* it opened its mouth. And because we are Cloud9 fans building on Cloud9's own data, we made sure the same engine can be turned on Cloud9 itself — self-scout is just scouting with the mirror pointed at you.
 
+The numbers also say why this matters. A single tendency backed by 101 attack rounds — Team Liquid Visa's Trapwire to A Main on Fracture — spans four matches of official play. Reproducing that one line by hand means scrubbing roughly four matches of VOD (an order-of-magnitude 3–5 hours of frame-stepping and counting); in StratusGrid it is three clicks and a few seconds, with the sample size and confidence interval printed next to it.
+
 ## What it does
+
+**StratusGrid is the scouting room that shows its work: every tendency comes with its round denominator, a 95% Wilson interval and the counter-strat Cloud9 can run.** Example — Team Liquid Visa on Fracture: Trapwire to A Main in **25 of 101 attack rounds (25%, 95% CI 17–34%)**, followed by the actions that punish it and a coach playbook you can download.
 
 Open the live demo and you land in the **Scouting Room** on official GRID aggregates. Pick any of 176 teams and one of their maps — say Team Liquid Visa on Fracture — and the room fills with evidence instead of opinions:
 
@@ -47,7 +58,8 @@ Open the live demo and you land in the **Scouting Room** on official GRID aggreg
 - **Insight cards that argue with themselves.** Each card states the evidence first (`25 of 101 attack rounds — 25%, 95% CI 17%–34%`), then a plain-language "So what", then how Cloud9 punishes it. The grey band on every bar is the Wilson interval.
 - **Cloud9 self-scout** — the same engine run on Cloud9 and Cloud9 GC, showing the habits opponents can read and the fixes for them.
 - **A grounded AI analyst.** Ask in plain English ("Where does OXY hold on Haven?"); it resolves the team, map and player, retrieves the aggregates first, and answers with citations. No API key needed — an optional OpenAI key only rewrites the already-grounded draft.
-- **Coach Mode** — a three-step path for coaches with no analytics background: pick the matchup → read three tendencies → get a prioritised counter blueprint you can copy into a team meeting.
+- **Coach Mode** — a three-step path for coaches with no analytics background: pick the matchup → read three tendencies → get a prioritised counter blueprint you can copy into a team meeting, or **Download playbook** to save it as a Markdown file (`GET /api/grid/playbook`).
+- **Evidence coverage at a glance** — a strip under the brief reports the strength of the whole corpus: **1,484 of 2,361** team-map-side slices (63%) carry **n ≥ 20** rounds, median **25 rounds** (`GET /api/grid/coverage`).
 
 Then there is the **synthetic sandbox** (`/war-room`): three deterministic 24-round scrims on original maps with a 60 FPS React-Konva map, timeline playback, execute choreography, first-duel sightlines and rotation velocity — plus a **What-If counter-strat** tool where you drag defensive utility onto the map and watch the disruption score recompute live against the opponent's historical executes. Everything in the sandbox is stamped as synthetic; the provenance badge in the header flips between `OFFICIAL GRID DATA` and the sandbox so nobody ever confuses the two.
 
@@ -63,7 +75,7 @@ Around the two main surfaces sit a print-ready **Coach Dossier** (`/dossier`, th
 
 **JetBrains tooling, used for real.** WebStorm for the frontend, PyCharm for the engine, DataGrip for the DuckDB views. `.junie/guidelines.md` encodes our IP rules, coordinate contracts and verification gates; `.air/tasks/` holds self-contained task briefs. Junie CLI 26.12.2 (Junie Lite) wrote a real regression test for the per-opponent row merge and a read-only acceptance review of one Air brief; the Air CLI, logged in with the hackathon's AI Ultimate licence, ran a second test through `air agents run junie`. Transcripts, diffs and receipts are in `docs/jetbrains/junie-session/`. The headless inspection script runs WebStorm and PyCharm over the repo: WebStorm went from 51 findings to 19, PyCharm from 228 to 198, and the remaining ones are documented as intentional.
 
-**Verification and storytelling.** 56 pytest checks, strict TypeScript, a production build, 7 Playwright browser tests and GitHub Actions CI on every push. Even the 2:52 narrated demo video is code: narration via edge-tts (`en-US-AndrewNeural`), music synthesized from scratch in NumPy, scenes in HTML/CSS rendered frame by frame through Playwright, assembled with ffmpeg. The README cover and animated architecture/data-flow GIFs come from the same kind of script.
+**Verification and storytelling.** 61 pytest checks, strict TypeScript, a production build, 9 Playwright browser tests and GitHub Actions CI on every push. Even the 2:55 narrated demo video is code: narration via edge-tts (`en-US-AndrewNeural`), music synthesized from scratch in NumPy, scenes in HTML/CSS rendered frame by frame through Playwright, assembled with ffmpeg. The README cover and animated architecture/data-flow GIFs come from the same kind of script.
 
 ## Challenges we ran into
 
@@ -86,9 +98,9 @@ Around the two main surfaces sit a print-ready **Coach Dossier** (`/dossier`, th
 - Three original vector floorplans and a data-driven renderer with zero third-party game art.
 - A grounded analyst that cites the exact evidence it used and works with or without an LLM key.
 - A print-ready dossier and an interactive AI workflow story that shows retrieval-before-generation step by step.
-- An engineering bar we didn't cut: 56 pytest, 7 Playwright, CI green, inspection findings cut from 51→19 (WebStorm) and 228→198 (PyCharm), and a 2:52 demo video built entirely from code.
+- An engineering bar we didn't cut: 61 pytest, 9 Playwright, CI green, inspection findings cut from 51→19 (WebStorm) and 228→198 (PyCharm), and a 2:55 demo video built entirely from code.
 - JetBrains tooling used for real, not for show: three IDEs signed in and licensed, Junie CLI writing two actual regression tests, the second routed through the Air CLI.
-- The honesty to rebuild the video when the test count changed from 54 to 56 so nothing in the submission contradicts the README.
+- The honesty to rebuild the video when the test count changed — 54 → 56, then 56 → 61 — so nothing in the submission contradicts the README.
 
 ## What we learned
 
@@ -97,7 +109,7 @@ Around the two main surfaces sit a print-ready **Coach Dossier** (`/dossier`, th
 - Separating observed data from modelled data is a product feature, not a disclaimer.
 - A labelled sandbox is genuinely useful for what-if modelling, but it must never be mistaken for real data — the provenance badge and route naming do that job quietly, every round.
 - The AI workflow that actually works is not one-shot generation. It is a loop where a test, a screenshot or a schema catches the model's plausible-but-wrong output. Almost every one of our iteration loops started with something that looked right and wasn't.
-- And a small one: never let a demo lie. When the suite went from 54 to 56 tests we rebuilt the narrated video rather than leave a stale number in the terminal mock.
+- And a small one: never let a demo lie. When the suite grew from 54 to 56 tests we rebuilt the narrated video rather than leave a stale number in the terminal mock — and rebuilt it again when new features took it to 61.
 
 ## What's next for StratusGrid
 

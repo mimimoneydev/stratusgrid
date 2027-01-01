@@ -90,3 +90,31 @@ jobs:
           name: playwright-results
           path: apps/web/test-results
           retention-days: 7
+
+  docker:
+    name: Docker · compose build & smoke
+    runs-on: ubuntu-latest
+    needs: [engine, web]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images
+        run: docker compose build
+      - name: Start the stack (waits for health checks)
+        run: docker compose up -d --wait
+      - name: Smoke-test the engine
+        run: |
+          curl -fsS http://127.0.0.1:8000/api/health
+          curl -fsS "http://127.0.0.1:8000/api/grid/overview" | python3 -c "import json,sys; d=json.load(sys.stdin); c=d['coverage']; assert c['series']==857 and c['rounds']==42607 and c['maps']==13, c; print('engine overview ok:', c)"
+      - name: Smoke-test the web app
+        run: |
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:3000/ -o /tmp/web.html; then break; fi; sleep 3; done
+          test -s /tmp/web.html
+          grep -qi "StratusGrid" /tmp/web.html
+          grep -qiE "Official GRID data|Scouting Room" /tmp/web.html
+          echo "web ok: $(wc -c < /tmp/web.html) bytes"
+      - name: Stack logs on failure
+        if: failure()
+        run: docker compose logs --no-color | tail -120
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

@@ -6,27 +6,50 @@
 
 Built for **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — Category 1 (Tactical FPS Scouting) and the Best AI-Powered Workflow Story bonus.
 
-![StratusGrid at a glance — MIT license, languages, 56 pytest, 7 Playwright, CI green](docs/readme/badges.gif)
+**Every tendency shows its work** — the round denominator, the share, a 95% Wilson interval and the counter-strat Cloud9 can run. Example: Team Liquid Visa on Fracture → Trapwire to A Main in **25 of 101 attack rounds (25%, 95% CI 17–34%)**.
+
+![StratusGrid at a glance — MIT license, languages, 61 pytest, 9 Playwright, CI green](docs/readme/badges.gif)
 
 [![CI](https://github.com/mimimoneydev/stratusgrid/actions/workflows/ci.yml/badge.svg)](https://github.com/mimimoneydev/stratusgrid/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00AEEF.svg)](LICENSE)
-![Tests](https://img.shields.io/badge/pytest-56%20passed-10B981)
-![E2E](https://img.shields.io/badge/playwright-7%20passed-10B981)
+![Tests](https://img.shields.io/badge/pytest-61%20passed-10B981)
+![E2E](https://img.shields.io/badge/playwright-9%20passed-10B981)
+
+---
+
+## Category 1 blueprint coverage — at a glance
+
+| What the category asks for (VAL/GC) | Where it lives | Proof it is real |
+| --- | --- | --- |
+| **Utility Placement & Ability Analysis** | Scouting Room → *Utility* tab: 12×12 placement heatmaps, cast origins (observed) vs inferred landings (modelled), side / window / category / ability filters | `UtilityPanel.tsx` · `GET /api/grid/utility` · 25 real-GRID tests |
+| **Operator Tendency & Sniper Profiler** | Scouting Room → *Sniper* tab: holders, buy rate + 95% CI, handoffs, timing windows, setup depth, ranked zones | `OperatorPanel.tsx` · `GET /api/grid/operator` |
+| **Evidence behind every tendency** | Every card shows n, the share, a 95% Wilson interval and the round denominator; `Evidence coverage` strip reports sample strength | `InsightCard.tsx` · `GET /api/grid/coverage` · `docs/METHODOLOGY.md` |
+| **Anti-strat for Cloud9** | "How Cloud9 punishes it" on every card, Coach Mode's P1→P3 counter blueprint and a downloadable Markdown playbook | `CoachMode.tsx` · `GET /api/grid/playbook` |
+| **Self-scouting** | Cloud9 / Cloud9 GC self-scout cards with the habit and the fix | `SelfScoutPanel.tsx` · `GET /api/grid/insights?scope=self` |
+| **JetBrains toolchain** | WebStorm · PyCharm · DataGrip · Junie · JetBrains Air — with receipts | `docs/jetbrains/README.md` |
+
+## Impact in numbers
+
+- **1,484 of 2,361** team-map-side slices (63%) carry **n ≥ 20** rounds; median slice **25 rounds** (max 241) — `GET /api/grid/coverage`.
+- The headline tendency — Team Liquid Visa · Fracture → Trapwire to A Main, **25 of 101 attack rounds (25%, 95% CI 17–34%)** — is backed by **4 matches** of the official corpus.
+- Reproducing that one line by hand means scrubbing roughly **4 matches of VOD (≈3–5 h)**; in Coach Mode it is **3 clicks (< 10 s)** — an order-of-magnitude estimate, not a timed study.
+- **857 series · 42,607 rounds · 13 maps · 176 teams** scouted; **28 series / 1,404 rounds** in the Cloud9 self-scout slice.
 
 ---
 
 ## Judge's 60-second tour
 
-**Live demo:** <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM> — no login, no install. The hosted build runs on the embedded official-GRID snapshot (the header badge reads `SNAPSHOT`; start the engine locally for `ENGINE LIVE`).
+**Live demo:** <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM> — no login, no install. The hosted build runs on the embedded official-GRID snapshot (the header badge reads `SNAPSHOT`; start the engine locally for `ENGINE LIVE`). **First load after idle can take ~20–30 s while the host wakes** — if you ever see a 502, reload once; it is instant after that.
 
-**Demo video (2:52):** <https://www.youtube.com/watch?v=Vpzp911jVmA>
+**Demo video (2:55):** <https://www.youtube.com/watch?v=Vpzp911jVmA>
 
 1. **Open the demo** → the **Scouting Room** loads on official GRID aggregates (857 series · 42,607 rounds · 13 maps · 176 teams). Every insight card states its sample size and 95% Wilson interval.
 2. **Pick the matchup** in the left rail: team **Team Liquid Visa**, map **Fracture** (or any team and map).
 3. **Click `Coach Mode`** (top right) → Step 1 shows the round-denominator check → **Build scouting brief**.
 4. **Read three tendencies** → Step 2: three plain-language tendencies with evidence bars and hot-zone maps → **Build counter blueprint**.
-5. **Step 3 · Counter blueprint** → prioritised actions (P1/P2/P3) with a sample-size check → **Copy brief** copies the coach-ready text.
-6. *(Optional)* Back in the Scouting Room: the **Utility** tab toggles **Cast origins (observed)** vs **Inferred landings (modelled)**; the **Sniper** tab shows holders, buy rate with 95% CI, handoffs, timing windows and setup depth; **Scout Cloud9 ourselves** opens the self-scout; the **AI Analyst** tab answers plain-English questions with evidence citations.
+5. **Step 3 · Counter blueprint** → prioritised actions (P1/P2/P3) with a sample-size check → **Copy brief** copies the coach-ready text, **Download playbook** saves the same brief as a Markdown playbook (`GET /api/grid/playbook`).
+6. **Check the sample strength** → the `Evidence coverage` strip at the bottom of the brief tab shows how many team-map-side slices carry n ≥ 20 (1,484 of 2,361 · median 25 rounds).
+7. *(Optional)* Back in the Scouting Room: the **Utility** tab toggles **Cast origins (observed)** vs **Inferred landings (modelled)**; the **Sniper** tab shows holders, buy rate with 95% CI, handoffs, timing windows and setup depth; **Scout Cloud9 ourselves** opens the self-scout; the **AI Analyst** tab answers plain-English questions with evidence citations.
 
 Hosted routes: [`/ai-workflow`](https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/ai-workflow?sharecode=ZL5VDR6JRM) · [`/dossier`](https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/dossier?sharecode=ZL5VDR6JRM) · [`/war-room`](https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/war-room?sharecode=ZL5VDR6JRM) (synthetic sandbox). Prefer local? See [Quick start](#quick-start).
 
@@ -61,13 +84,13 @@ Both GIFs are generated from [`scripts/readme/diagrams.html`](scripts/readme/dia
 
 ---
 
-## Demo video (2:52)
+## Demo video (2:55)
 
 [![StratusGrid demo video](docs/video/poster.jpg)](https://www.youtube.com/watch?v=Vpzp911jVmA)
 
-**▶ [Watch the demo on YouTube](https://www.youtube.com/watch?v=Vpzp911jVmA)** — 2:52, 1920×1080, 30 fps, H.264/AAC. In-repo copy: [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4).
+**▶ [Watch the demo on YouTube](https://www.youtube.com/watch?v=Vpzp911jVmA)** — 2:55, 1920×1080, 30 fps, H.264/AAC. In-repo copy: [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4).
 
-A narrated walkthrough (Microsoft neural voice **`en-US-AndrewNeural`**) covering the problem, the Scouting Room on official GRID data, Utility Placement, the Sniper/Operator profiler, Cloud9 self-scout, the grounded AI analyst, Coach Mode, the synthetic what-if sandbox, the architecture and verification (56 pytest · 7 Playwright · CI), and the JetBrains toolchain (WebStorm, PyCharm, DataGrip, Junie, JetBrains Air). Intro, animated scene graphics and outro are original; the music bed is synthesized from scratch.
+A narrated walkthrough (Microsoft neural voice **`en-US-AndrewNeural`**) covering the problem, the Scouting Room on official GRID data, Utility Placement, the Sniper/Operator profiler, Cloud9 self-scout, the grounded AI analyst, Coach Mode, the synthetic what-if sandbox, the architecture and verification (61 pytest · 9 Playwright · CI), and the JetBrains toolchain (WebStorm, PyCharm, DataGrip, Junie, JetBrains Air). Intro, animated scene graphics and outro are original; the music bed is synthesized from scratch.
 
 The full source is in [`video/`](video/README.md): narration script (`narration.json`), TTS (`tts.py`), timeline builder, NumPy music generator, sidechain mix, the HTML/CSS scene player (`scenes.html`) and the Playwright frame renderer (`render.mjs`). `./video/build.sh` rebuilds the MP4 end to end.
 
@@ -267,7 +290,7 @@ stratusgrid/
 ├── docs/                              # methodology, Devpost copy, demo script, deployment,
 │                                      #   JetBrains receipts (jetbrains/), screenshots, video/
 ├── docs/readme/                       # cover.png, architecture.gif, dataflow.gif, badges.gif
-├── docs/video/stratusgrid-demo.mp4    # 2:52 narrated demo video (1080p30) · YouTube: https://www.youtube.com/watch?v=Vpzp911jVmA
+├── docs/video/stratusgrid-demo.mp4    # 2:55 narrated demo video (1080p30) · YouTube: https://www.youtube.com/watch?v=Vpzp911jVmA
 ├── video/                             # video source: narration, TTS, music synth, scenes.html, renderer
 ├── scripts/jetbrains/inspect.sh       # headless WebStorm + PyCharm inspections → summary.json
 ├── scripts/readme/                    # diagrams.html + render.mjs + build.sh → cover + 3 GIFs
@@ -341,16 +364,16 @@ Installation details, first-run status and the raw inspection receipts are in [`
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Backend tests | `cd services/engine && pytest -q` | **56 passed** (36 sandbox + 20 real GRID) |
+| Backend tests | `cd services/engine && pytest -q` | **61 passed** (36 sandbox + 25 real GRID) |
 | TypeScript | `cd apps/web && npx tsc --noEmit` | clean |
 | Production build | `cd apps/web && npm run build` | clean — `/`, `/war-room`, `/dossier`, `/ai-workflow`, `/engine/*` |
-| Browser e2e | `cd apps/web && npm run test:e2e` | **7 passed** (Scouting Room, filters, tabs, analyst, Coach Mode, sandbox label, dossier/workflow) |
+| Browser e2e | `cd apps/web && npm run test:e2e` | **9 passed** (Scouting Room, filters, tabs, analyst, coverage summary, Coach Mode, playbook download, sandbox label, dossier/workflow) |
 | Offline mode | stop the engine, reload `/` | badge reads `SNAPSHOT`; profiles, Coach Mode, analyst snapshot all work |
 | Dossier print | print `/dossier` to PDF | 3 A4 pages, white margins, verified page by page |
 | JetBrains inspections | `scripts/jetbrains/inspect.sh` | WebStorm **51 → 19** findings on `apps/web`; PyCharm **228 → 198** on `services/engine` (raw XML in `docs/jetbrains/inspections/`) |
 | README diagrams | `./scripts/readme/build.sh` | cover PNG + 3 animated GIFs (architecture, data flow, info strip) rebuilt from `scripts/readme/diagrams.html` |
 | JetBrains Air + Junie sessions | `docs/jetbrains/junie-session/` | Junie (direct, Junie Lite) added `test_utility_rows_merge_opponents_unfiltered_and_filter_when_requested`; **Air CLI** (`air agents run junie`, AI Ultimate) added `test_operator_holders_aggregate_across_maps_without_map_filter` → **56 passed**; read-only review of `.air/tasks/01-real-grid-scouting.md` |
-| Demo video | <https://www.youtube.com/watch?v=Vpzp911jVmA> · in-repo `docs/video/stratusgrid-demo.mp4` | 1920×1080 · 30 fps · **2:52** (< 3:00) · narrated by `en-US-AndrewNeural` · rebuild with `./video/build.sh` |
+| Demo video | <https://www.youtube.com/watch?v=Vpzp911jVmA> · in-repo `docs/video/stratusgrid-demo.mp4` | 1920×1080 · 30 fps · **2:55** (< 3:00) · narrated by `en-US-AndrewNeural` · rebuild with `./video/build.sh` |
 | CI | `.github/workflows/ci.yml` | engine + web + e2e jobs on every push/PR |
 | Docker | `docker compose up --build` | files provided; not executed in the build sandbox (no Docker daemon) |
 
@@ -359,7 +382,7 @@ Installation details, first-run status and the raw inspection receipts are in [`
 ## Submission package
 
 - [`docs/DEVPOST_SUBMISSION.md`](docs/DEVPOST_SUBMISSION.md) — ready-to-paste Devpost copy, links table and bonus-track answer.
-- [Watch the 2:52 demo video on YouTube](https://www.youtube.com/watch?v=Vpzp911jVmA) — in-repo copy: [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4) (source in [`video/`](video/README.md)).
+- [Watch the 2:55 demo video on YouTube](https://www.youtube.com/watch?v=Vpzp911jVmA) — in-repo copy: [`docs/video/stratusgrid-demo.mp4`](docs/video/stratusgrid-demo.mp4) (source in [`video/`](video/README.md)).
 - [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) — shot-by-shot script with voice-over (the structure the video follows).
 - [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — data source, ETL, metric definitions, limitations, attribution.
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Render blueprint, Fly.io templates, Vercel + engine host, post-deploy checklist.
