@@ -7,6 +7,9 @@ the zstd-compressed GRID upload path.
 
 from __future__ import annotations
 
+import re
+from statistics import median
+
 import io
 import json
 from pathlib import Path
@@ -357,3 +360,107 @@ def test_etl_assemble_is_deterministic_from_bundle(bundle):
     assert len(rebuilt["teams"]) == len(bundle["teams"])
     assert set(rebuilt["mapMeta"]) == set(bundle["mapMeta"])
     assert rebuilt["teamSideRounds"] == bundle["teamSideRounds"]
+
+
+import re
+
+
+# ---------------------------------------------------------------------------
+# Exportable counter-strat playbook
+# ---------------------------------------------------------------------------
+
+
+def test_playbook_team_map_has_ranked_tendencies_evidence_and_markdown():
+    pb = grid_real.build_playbook("Team Liquid Visa", "fracture")
+    assert pb["team"] == "Team Liquid Visa" and pb["map"] == "fracture" and pb["mapLabel"] == "Fracture"
+    assert pb["title"].startswith("StratusGrid counter-strat playbook — Cloud9 vs ")
+    assert pb["source"]["series"] >= 800 and pb["source"]["rounds"] > 40_000
+    tendencies = pb["tendencies"]
+    assert 1 <= len(tendencies) <= 3
+    assert [t["rank"] for t in tendencies] == list(range(1, len(tendencies) + 1))
+    for t in tendencies:
+        assert "%" in t["evidenceLine"] and "CI" in t["evidenceLine"]
+        assert t["n"] > 0 and t["soWhat"] and t["action"]
+        assert t["label"].endswith(f"→ {t['zone']}")
+    assert [a["priority"] for a in pb["actions"]] == [f"P{i}" for i in range(1, len(tendencies) + 1)]
+    assert [a["text"] for a in pb["actions"]] == [t["action"] for t in tendencies]
+    md = pb["markdown"]
+    for needle in ("# StratusGrid counter-strat playbook", "## Tendencies to punish", "Evidence:", "## Check before you use it", "95% CI"):
+        assert needle in md
+    # Deterministic artefact: no date stamp (generatedAt stays in the JSON only).
+    assert re.search(r"\b20\d\d-\d\d-\d\d", md) is None
+    if pb["sniper"] is not None:
+        assert pb["sniper"]["roundsPlayed"] > 0
+        assert "## Sniper check" in md
+
+
+def test_playbook_is_deterministic(client):
+    first = grid_real.build_playbook("Team Liquid Visa", "fracture")
+    second = grid_real.build_playbook("Team Liquid Visa", "fracture")
+    assert first == second
+    res = client.get("/api/grid/playbook", params={"team": "Team Liquid Visa", "map": "fracture"})
+    assert res.status_code == 200
+    assert res.json() == json.loads(json.dumps(first))
+
+
+def test_playbook_unknown_team_returns_empty_tendencies():
+    pb = grid_real.build_playbook("No Such Team")
+    assert pb["tendencies"] == [] and pb["actions"] == [] and pb["sniper"] is None
+    assert pb["map"] is None and pb["mapLabel"] == "all maps"
+    md = pb["markdown"]
+    assert "# StratusGrid counter-strat playbook" in md
+    assert "No scouting tendencies" in md
+    assert "## Sniper check" not in md
+    assert "## Check before you use it" in md
+
+
+from statistics import median
+
+
+def test_coverage_summary_matches_bundle():
+    bundle = grid_real.load_bundle()
+    threshold = 20
+    slice_rounds = [row["rounds"] for row in bundle["teamSideRounds"]]
+    slice_with_n20 = sum(n >= threshold for n in slice_rounds)
+    insight_ns = [
+        evidence.get("rounds") or evidence.get("roundsPlayed") or 0
+        for insight in bundle["insights"]
+        for evidence in [insight.get("evidence", {})]
+    ]
+    insight_with_n20 = sum(n >= threshold for n in insight_ns)
+    teams_with_n20 = {
+        insight["team"]
+        for insight, n in zip(bundle["insights"], insight_ns)
+        if n >= threshold and insight.get("type") != "self"
+    }
+
+    assert grid_real.coverage_summary() == {
+        "threshold": threshold,
+        "slices": {
+            "total": len(slice_rounds),
+            "withN20": slice_with_n20,
+            "shareN20": round(slice_with_n20 / len(slice_rounds), 3),
+            "medianRounds": median(slice_rounds),
+            "minRounds": min(slice_rounds),
+            "maxRounds": max(slice_rounds),
+        },
+        "insights": {
+            "total": len(insight_ns),
+            "withN20": insight_with_n20,
+            "shareN20": round(insight_with_n20 / len(insight_ns), 3),
+            "medianN": median(insight_ns),
+        },
+        "teams": {
+            "total": len(bundle["teams"]),
+            "withInsightN20": len(teams_with_n20),
+        },
+    }
+
+
+def test_coverage_summary_is_deterministic_and_bounded():
+    first = grid_real.coverage_summary()
+    assert first == grid_real.coverage_summary()
+    assert 0 <= first["slices"]["shareN20"] <= 1
+    assert 0 <= first["insights"]["shareN20"] <= 1
+    assert first["slices"]["minRounds"] <= first["slices"]["medianRounds"] <= first["slices"]["maxRounds"]
+    assert first["threshold"] == 20

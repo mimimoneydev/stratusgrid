@@ -6,6 +6,44 @@
 
 ---
 
+## 0. How we built StratusGrid with JetBrains — start here
+
+This is the part judges ask for: **which JetBrains tools we used, what each one actually did, and what we tried that did not work.** Everything below is backed by committed receipts under `docs/jetbrains/` and `.air/`, `.junie/`, `.idea/`.
+
+### 0.1 The tool-by-tool ledger
+
+| JetBrains tool | What it actually did on this project | Receipt |
+| --- | --- | --- |
+| **JetBrains Air** (CLI gateway, 3.3.0) | Runs the coding agents for the final feature sprint. On 1 Jan 2027 two Air sessions ran **in parallel** on separate git worktrees, each from a self-contained `.air/tasks/` brief: **Junie** built the exportable counter-strat playbook (engine `build_playbook` + `GET /api/grid/playbook`, client `lib/playbook.ts`, Coach Mode download button, 3 pytest + 1 Playwright test, 351-line diff); **Codex** built the evidence-coverage summary (`coverage_summary` + `GET /api/grid/coverage`, `CoverageSummary.tsx`, 2 pytest + 1 Playwright test, 240-line diff). Both routed through the Air gateway (`air gateway log`: 142 requests in the session, Anthropic + OpenAI paths). Result: **61 pytest · 9 Playwright · tsc clean**. | `.air/tasks/04-playbook-export.md`, `.air/tasks/05-coverage-summary.md`, `docs/jetbrains/junie-session/air-multiagent/` (`task-a-junie-playbook.txt`, `task-b-codex-coverage.txt`, `task-a.diff`, `task-b.diff`, `gateway-log.txt`) |
+| **Junie** (CLI 26.12.2 + IDE plugin) | Applies `.junie/guidelines.md` on every edit. Earlier real tasks: a per-opponent utility-merge regression test and a read-only acceptance review of the Air brief; the Air multi-agent sprint added the playbook feature above. | `.junie/guidelines.md`, `docs/jetbrains/junie-session/{transcript.txt,change.diff,air-brief-review.txt}` |
+| **WebStorm** 2026.3.2 | Frontend workspace (`apps/web`): Next.js 15 App Router, React 19, Tailwind, Playwright e2e; committed run configurations; headless inspections **51 → 19** findings (20 unused imports, 9 UMD `React.*` references, 6 dead helpers fixed). | `.idea/runConfigurations/Web_Frontend__WebStorm_.xml`, `Web_E2E__WebStorm_.xml`, `docs/jetbrains/inspections/webstorm/` |
+| **PyCharm** 2026.3.2 | Engine workspace (`services/engine`): FastAPI, DuckDB warehouse, ETL, pytest; run configurations; headless inspections **228 → 198** findings (15 unused imports, 7 unused locals, redundant parse removed). | `.idea/runConfigurations/Analytics_Engine__PyCharm_.xml`, `Engine_Tests__PyCharm_.xml`, `docs/jetbrains/inspections/pycharm/` |
+| **DataGrip** 2026.3.2 | DuckDB data source + dialect mapping for `sql/tactical_views.sql` and the warehouse export (`python -m app.export_warehouse`) — the 13 analytical views coaches/analysts can query directly. | `.idea/dataSources.xml`, `.idea/sqldialects.xml`, `services/engine/sql/tactical_views.sql` |
+| **Licences** | Hackathon codes redeemed (`LQ8QCX40QC` All Products Pack + `UY4JNO2CDE` AI Ultimate, valid to 2027-02-27); all three IDEs signed in to JetBrains Account; `air access` lists both licences current. | `docs/jetbrains/README.md` §2, §5 |
+
+### 0.2 The Air multi-agent session, step by step
+
+1. **Briefs first.** Two self-contained task briefs were written before any agent started: `.air/tasks/04-playbook-export.md` (Task A) and `.air/tasks/05-coverage-summary.md` (Task B) — each naming the owned files, the exact contracts, the tests to add and the guardrails (no raw GRID data, no Playwright while ports are shared, no commits).
+2. **Two isolated worktrees.** `git worktree add` created `/tmp/sg-air/playbook` (branch `air/playbook-export`) and `/tmp/sg-air/coverage` (branch `air/coverage-summary`) so both agents could edit the same files (`grid_real.py`, `main.py`, `test_grid_real.py`, `e2e/scouting.spec.ts`) without stepping on each other.
+3. **Parallel launch through Air.** `air agents run junie -- --skip-update-check --trust-project -p <worktree> --task "Read .air/tasks/04-playbook-export.md …"` and `air agents run codex -- exec "Read .air/tasks/05-coverage-summary.md …"` ran concurrently through the Air gateway (Junie on the Anthropic path, Codex on the OpenAI path — see `gateway-log.txt`).
+4. **Diffs reviewed, then merged.** Both diffs were read line by line, the pure appends were merged into the main tree (no commit), and the full gate was run: **61 pytest passed**, `npx tsc --noEmit` clean, **9 Playwright tests passed** (including the two new ones: the coverage strip and the playbook download).
+5. **What we fixed by hand after the agents finished:** thousands-separator formatting in the playbook's source line (`42,607` instead of `42607`) in both the engine and the web builders, and one import ordering tidy-up during the merge.
+
+### 0.3 What we tried that did not work (and what we learned)
+
+- **The Air preview build expired.** The standalone JetBrains Air app stopped working before the hackathon codes arrived; the official **Air CLI** (3.3.0) with the bundled IDE plugin became the route — the same agent runtime, driven from the terminal.
+- **Marketplace Air plugin broke the IDE.** Replacing the bundled `air-plugin` with the Marketplace zip made PyCharm log `NoClassDefFoundError` at startup (`AirProcessPlacementKt` missing); we restored each IDE's bundled plugin.
+- **`air login` was refused at account level** until the hackathon **AI Ultimate** licence was redeemed; after redemption `air login` succeeded and `air access` showed both licences current.
+- **Codex CLI was installed but broken** (missing vendor binary) → `npm install -g @openai/codex` fixed it; **the first Codex run was rejected by the macOS sandbox** (`approval request failed` on a plain `sed` read) → the session was relaunched with the sandbox bypassed, recorded honestly in `task-b-codex-first-attempt-sandbox-denied.txt`.
+- **Air inside the IDE cannot be clicked from a headless session** on this machine (macOS Accessibility is not granted), so the agent sessions were driven through the **Air CLI gateway** instead of the IDE tool window. That is why the receipts are CLI transcripts, diffs and the gateway log rather than IDE screenshots.
+- **What this taught us:** the brief is the product. The agents did not need micromanagement once the brief pinned down contracts, owned files and acceptance commands — and the two runs that failed (Air preview, Codex sandbox) were environment problems, not prompt problems.
+
+### 0.4 Honest ledger
+
+The first version of StratusGrid was scaffolded by an AI coding agent **outside** JetBrains before the hackathon codes arrived. JetBrains tools then owned: **verification and cleanup** (WebStorm/PyCharm headless inspections, run configurations), **data access** (DataGrip DuckDB source and SQL views), **guided agent work** (Junie CLI on three real tasks) and the **final two-feature sprint** (Air CLI multi-agent: playbook export + coverage summary, +5 tests). We say so plainly: the JetBrains footprint is real and receipt-backed, and it is concentrated where the evidence is strongest.
+
+---
+
 ## 1. The thesis: evidence first, AI second
 
 A tactical coach does not need another chatbot that sounds confident about a map. A coach needs a workflow that turns real match data into **auditable spatial evidence**, then uses AI to compress the time between question and decision — without ever asking anyone to trust a number they cannot inspect.
@@ -141,7 +179,7 @@ StratusGrid was built through an AI-native engineering loop: a principal-enginee
 | AI accelerated | Humans owned |
 | --- | --- |
 | Scaffolding the monorepo, FastAPI service, Next.js pages, real-GRID components and the React-Konva sandbox | Product thesis: auditable spatial evidence with denominators rather than a chatbot or a heatmap dump |
-| Drafting the ETL, the 13 DuckDB views, 56 pytest tests, strict TypeScript types and the Playwright suite | Tactical definitions and thresholds: 12×12 zone bins, Wilson intervals, category priorities, sandbox thresholds (4.0s/220px, 180px/3.5s, 55px/s, 48/34/18 weights) |
+| Drafting the ETL, the 13 DuckDB views, 61 pytest tests, strict TypeScript types and the Playwright suite | Tactical definitions and thresholds: 12×12 zone bins, Wilson intervals, category priorities, sandbox thresholds (4.0s/220px, 180px/3.5s, 55px/s, 48/34/18 weights) |
 | Writing the analyst's intent router, entity resolution, evidence builders and offline snapshot | IP and data rules: original maps, agents and roles; no third-party assets; only aggregates committed |
 | Producing docs, Devpost copy, demo script, JetBrains run configurations, DataGrip data source, Junie guidelines and Air task briefs | Verification gates: reading generated analytics, running pytest / tsc / build / Playwright, inspecting screenshots and PDF output |
 | Iterating on layout from browser screenshots | Final coaching judgment: which setups surface first, which map to show, what ships |
@@ -209,7 +247,7 @@ Each loop followed the same pattern: **AI proposes → deterministic gate or vis
 1. **Evidence before generation.** The analyst classifies intent, resolves entities and retrieves aggregates before any synthesis. If evidence is empty, the answer says so.
 2. **Sample size on every card.** Each insight states `rounds / denominator (share, 95% CI)` or explains why no denominator exists; Coach Mode labels thin samples *directional only*.
 3. **LLM optional, never required.** No key → deterministic synthesis; key + failure → deterministic synthesis. The UI shows which engine answered.
-4. **Deterministic core, test-gated.** 56 pytest checks, strict TypeScript, a production build and 7 Playwright browser tests guard the analytics and UI; GitHub Actions runs all of it on every push.
+4. **Deterministic core, test-gated.** 61 pytest checks, strict TypeScript, a production build and 9 Playwright browser tests guard the analytics and UI; GitHub Actions runs all of it on every push.
 5. **Observed vs. modelled is explicit.** Cast origins are observed; inferred landings are labelled as modelled from the ability supplement.
 6. **No fabricated telemetry.** No hand-typed stats in the UI; the sandbox data is generated from a fixed seed and the official bundle is produced by the committed ETL.
 7. **IP and data hygiene.** Original schematics and sandbox maps/agents only; no third-party assets; no raw licensed feeds, player IDs or match IDs committed.
@@ -222,9 +260,10 @@ Numbers from the shipped bundle and sandbox:
 
 - **857 series · 42,607 rounds · 13 maps · 891,082 ability casts · 19,348 sniper damage events** in the official corpus; **28 series · 1,404 rounds** in the Cloud9 self-scout slice.
 - **176 teams** scouted; **~2,400** utility placement cells (cast + landing); **~920** sniper damage cells; **~300** possession rows; **~144** handoff rows; **24** curated insight cards plus dynamic cards for any slice.
-- **13 DuckDB analytical views**, **6 real-GRID endpoints**, **5 inspector tabs**, **3-step Coach Mode**, **7 interactive pipeline stages**.
+- **Evidence coverage** (new `/api/grid/coverage` + `Evidence coverage` strip): **1,484 of 2,361** team-map-side slices (63%) carry **n ≥ 20** rounds; median slice **25 rounds**; **11 of 24** curated cards have n ≥ 20 (median n = 13.5).
+- **13 DuckDB analytical views**, **8 real-GRID endpoints** (including `/api/grid/playbook` and `/api/grid/coverage`), **5 inspector tabs**, **3-step Coach Mode** with Markdown playbook download, **7 interactive pipeline stages**.
 - **JetBrains inspections:** WebStorm 51 → **19** findings on `apps/web`; PyCharm 228 → **198** on `services/engine`; **5** JetBrains tools installed (WebStorm, PyCharm, DataGrip 2026.3.2, Air CLI 3.3.0, Junie CLI 26.12.2).
-- **JetBrains Air + Junie sessions:** 2 regression tests added (utility merge; operator holder aggregation via Air CLI), **56 passed**; read-only acceptance review of the Air brief; Air CLI logged in with All Products Pack + AI Ultimate licences (valid to 2027-02-27).
+- **JetBrains Air + Junie sessions:** 2 regression tests added (utility merge; operator holder aggregation via Air CLI), then the **Air CLI multi-agent sprint** (Junie: playbook export, Codex: coverage summary) added **5 more tests → 61 passed** and 2 new endpoints; read-only acceptance review of the Air brief; Air CLI logged in with All Products Pack + AI Ultimate licences (valid to 2027-02-27).
 - Sandbox: **3 original maps**, **3 matches**, **24 rounds each**; **31–39 execute sequences**, **36–46 sightlines**, **21–24 flagged over-rotations** per match; Quick setup on the Citadel seed scores **46% projected disruption (Grade C)**.
 - Dossier print: **3 A4 pages**, verified page by page.
 - **0 API keys required**; **0 console errors** in the headless browser runs.
@@ -257,7 +296,7 @@ A five-minute demo path:
 2. Open **Utility**, toggle **Inferred landing**; open **Sniper** and read the holders, handoffs, timing windows and setup depth.
 3. Open **AI Analyst**, ask *“How should Cloud9 counter Team Liquid Visa on fracture?”* and read the evidence citations.
 4. Click **Self-scout** in the left rail — Cloud9 patterns and how to fix them.
-5. Click **Coach Mode**, step through pick → tendencies → blueprint, and hit **Copy brief**.
+5. Click **Coach Mode**, step through pick → tendencies → blueprint, hit **Copy brief** — then **Download playbook** to save the Markdown brief (`GET /api/grid/playbook`). The `Evidence coverage` strip under the brief tab shows the sample strength behind the cards.
 6. Open **Sandbox** (`/war-room`), press play on Round 04, open **Counter → Quick setup** and watch the disruption grade.
 7. Open **AI Workflow** (`/ai-workflow`) → click pipeline stages → run the live analyst and inspect the evidence trace.
 

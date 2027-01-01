@@ -1,0 +1,26 @@
+id,round_no,team_id,side,site,name,phase,casts,start_t,end_t,duration_s,callout,plant_linked
+seq-r1-att-0,1,c9,attack,A,A-Main Recon -> A-Main Flash,execute,2,2.33,4.33,2.0,A Main,False
+seq-r2-att-0,2,c9,attack,A,A-Main Recon -> A-Main Flash,fake,2,7.24,7.94,0.7,A Main,False
+seq-r2-att-1,2,c9,attack,B,B-Main Recon -> B-Heaven Smoke -> B-Site Smoke -> B-Main Flash -> B-Site Flash,execute,5,27.9,30.6,2.7,B Site,False
+seq-r3-att-0,3,c9,attack,B,B-Main Recon -> B-Main Flash,execute,2,35.64,37.64,2.0,B Main,True
+seq-r4-att-1,4,c9,attack,B,B-Main Recon -> B-Heaven Smoke -> B-Site Smoke -> B-Main Flash -> B-Site Flash,execute,5,20.79,23.49,2.7,B Site,True
+seq-r5-att-0,5,c9,attack,A,A-Main Recon -> A-Main Flash,fake,2,7.45,8.13,0.68,A Main,False
+seq-r5-att-2,5,c9,attack,B,B-Main Recon -> B-Heaven Smoke -> B-Site Smoke -> B-Main Flash -> B-Site Flash,execute,5,30.43,33.13,2.7,B Site,True
+seq-r5-def-1,5,neb,defense,B,B-Site Smoke -> B-Site Flash,retake,2,49.13,49.93,0.8,B Site,False
+seq-r6-att-1,6,c9,attack,A,A-Main Recon -> A-Main Flash,fake,2,7.29,8.1,0.81,A Main,False
+seq-r6-att-2,6,c9,attack,B,B-Main Recon -> B-Heaven Smoke -> B-Site Smoke -> B-Main Flash -> B-Site Flash,execute,5,30.64,33.34,2.7,B Site,False
+seq-r7-att-1,7,c9,attack,B,B-Main Recon -> B-Heaven Smoke -> B-Site Smoke -> B-Main Flash -> B-Site Flash,execute,5,24.45,27.15,2.7,B Site,True
+seq-r8-att-1,8,c9,attack,A,A-Main Recon -> A-Heaven Smoke -> A-Site Smoke -> A-Main Flash -> A-Site Flash,execute,5,23.64,26.34,2.7,A Site,True
+seq-r8-def-1,8,neb,defense,A,A-Site Smoke -> A-Site Flash,retake,2,41.22,42.02,0.8,A Site,False
+seq-r9-att-1,9,c9,attack,B,B-Main Recon -> B-Heaven Smoke -> B-Site Smoke -> B-Main Flash,execute,4,43.73,45.73,2.0,B Site,False
+seq-r10-att-1,10,c9,attack,B,B-Main Recon -> B-Heaven Smoke -> B-Site Smoke -> B-Main Flash,execute,4,26.73,28.73,2.0,B Site,True
+seq-r11-att-1,11,c9,attack,A,A-Main Recon -> A-Heaven Smoke -> A-Site Smoke -> A-Main Flash -> A-Site Flash,execute,5,22.48,25.18,2.7,A Site,False
+seq-r12-att-1,12,c9,attack,A,A-Main Recon -> A-Heaven Smoke -> A-Site Smoke -> A-Main Flash -> A-Site Flash,execute,5,28.78,31.48,2.7,A Site,False
+seq-r13-att-0,13,neb,attack,B,B-Main Recon -> B-Main Flash,execute,2,2.06,4.06,2.0,B Main,False
+seq-r14-att-1,14,neb,attack,A,A-Main Recon -> A-Heaven Smoke -> A-Site Smoke -> A-Main Flash -> A-Site Flash,execute,5,42.78,45.48,2.7,A Site,True
+seq-r14-def-0,14,c9,defense,A,A-Site Smoke -> A-Site Flash,retake,2,60.61,61.41,0.8,A Site,False
+seq-r15-att-1,15,neb,attack,A,A-Main Recon -> A-Site Smoke -> A-Main Flash,execute,3,19.41,21.41,2.0,A Site,True
+seq-r15-def-0,15,c9,defense,A,A-Site Smoke -> A-Site Flash,retake,2,37.64,38.44,0.8,A Site,False
+seq-r16-att-1,16,neb,attack,B,B-Main Recon -> B-Heaven Smoke -> B-Site Smoke -> B-Main Flash -> B-Site Flash,execute,5,42.44,45.14,2.7,B Site,True
+seq-r17-att-0,17,neb,attack,A,A-Main Recon -> A-Heaven Smoke -> A-Site Smoke -> A-Main Flash -> A-Site Flash,execute,5,24.29,26.99,2.7,A Site,True
+seq-r17-def-0,17,c9,defense,A,A-Site Smoke -> A-Site Flash,retake,2,42.98,43.78,0.8,A Site,False

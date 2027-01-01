@@ -37,6 +37,18 @@ SELECT * FROM v_sniper_kills ORDER BY distance DESC LIMIT 20;
 SELECT * FROM v_rotation_profiles ORDER BY over_rotation_rate_pct DESC;
 ```
 
+## Task briefs
+
+| Brief | Shipped by | What it produced |
+| --- | --- | --- |
+| `tasks/01-real-grid-scouting.md` | Junie / Air | Scouting Room on official GRID aggregates |
+| `tasks/02-operator-utility-blueprints.md` | Junie / Air | Utility Placement + Operator/Sniper Profiler |
+| `tasks/03-coach-mode-and-verification.md` | Junie / Air | Coach Mode, labelled sandbox, verification gates |
+| `tasks/04-playbook-export.md` | **Junie via Air CLI** (1 Jan 2027, parallel session A) | `build_playbook()` + `GET /api/grid/playbook`, Coach Mode **Download playbook**, 3 pytest + 1 Playwright test — receipts in `docs/jetbrains/junie-session/air-multiagent/` |
+| `tasks/05-coverage-summary.md` | **Codex via Air CLI** (1 Jan 2027, parallel session B) | `coverage_summary()` + `GET /api/grid/coverage`, `CoverageSummary` strip, 2 pytest + 1 Playwright test — receipts in `docs/jetbrains/junie-session/air-multiagent/` |
+
+The two 1 Jan 2027 briefs ran **concurrently** in separate git worktrees through the Air CLI gateway (`air agents run junie …` / `air agents run codex -- exec …`), then were reviewed in WebStorm's diff viewer, merged and gated: **61 pytest · 9 Playwright · tsc clean**.
+
 ## Rules every Air task follows
 
 1. Read `.junie/guidelines.md` first; it is the source of truth for IP compliance, coordinate contracts and analytics thresholds.

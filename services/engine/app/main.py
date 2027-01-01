@@ -25,6 +25,8 @@ from .ai_analyst import GroundedAnalyst
 from .analytics import evaluate_counter_strat
 from .generator import MATCH_SPECS, generate_match_events
 from .grid_real import (
+    build_playbook as grid_build_playbook,
+    coverage_summary as grid_coverage_summary,
     get_insights as grid_get_insights,
     get_overview as grid_get_overview,
     get_scouting_bundle as grid_get_scouting_bundle,
@@ -433,6 +435,16 @@ def grid_operator(
 @app.get("/api/grid/insights")
 def grid_insights(team: str | None = None, map: str | None = None, scope: str | None = None, limit: int = 8) -> dict[str, Any]:
     return grid_get_insights(team=team, map_name=map, scope=scope, limit=max(1, min(limit, 24)))
+
+
+@app.get("/api/grid/playbook")
+def grid_playbook(team: str, map: str | None = None) -> dict[str, Any]:
+    return grid_build_playbook(team=team, map_name=map)
+
+
+@app.get("/api/grid/coverage")
+def grid_coverage() -> dict[str, Any]:
+    return grid_coverage_summary()
 
 
 @app.post("/api/grid/analyst/query", response_model=GridAnalystResponse)

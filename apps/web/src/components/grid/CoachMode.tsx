@@ -14,6 +14,7 @@ import {
 } from "@/lib/gridReal";
 import type { GridInsight } from "@/lib/gridTypes";
 import { cn } from "@/lib/analytics";
+import { buildPlaybookMarkdown, playbookFilename } from "@/lib/playbook";
 import { RealMapSvg, type MapHeatCell } from "./RealMapSvg";
 import { InsightCard, evidenceLine, soWhat } from "./InsightCard";
 
@@ -128,6 +129,19 @@ export function CoachMode({ team, mapId, onTeamChange, onMapChange, onOpenAnalys
     }
     setCopied(ok);
     if (ok) window.setTimeout(() => setCopied(false), 2200);
+  };
+
+  const downloadPlaybook = () => {
+    const blob = new Blob([buildPlaybookMarkdown(team, mapId)], { type: "text/markdown" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = playbookFilename(team, mapId);
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    // Revoke once the click has handed the blob to the browser's download manager.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const smallSample = (ins: GridInsight) => {
@@ -407,9 +421,14 @@ export function CoachMode({ team, mapId, onTeamChange, onMapChange, onOpenAnalys
                     {team.startsWith("Cloud9") ? `Cloud9 self-scout · ${mapId ? mapLabel(mapId) : "all maps"}` : `Cloud9 vs ${teamDisplay(team)} · ${mapId ? mapLabel(mapId) : "all maps"}`}
                   </h2>
                 </div>
-                <button type="button" onClick={() => void copyBrief()} className="btn h-8 text-[11px]">
-                  {copied ? "Copied ✓" : "Copy brief"}
-                </button>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button type="button" onClick={() => void copyBrief()} className="btn h-8 text-[11px]">
+                    {copied ? "Copied ✓" : "Copy brief"}
+                  </button>
+                  <button type="button" onClick={downloadPlaybook} className="btn h-8 text-[11px]">
+                    Download playbook
+                  </button>
+                </div>
               </div>
               <p className="mt-1.5 text-[11.5px] leading-relaxed text-slate-500">
                 Each action maps one-to-one to a tendency from Step 2. The sample line is the evidence a coach can check.

@@ -1,0 +1,351 @@
+diff --git a/apps/web/e2e/scouting.spec.ts b/apps/web/e2e/scouting.spec.ts
+index 5626478..da8b24b 100644
+--- a/apps/web/e2e/scouting.spec.ts
++++ b/apps/web/e2e/scouting.spec.ts
+@@ -1,3 +1,4 @@
++import fs from "node:fs";
+ import { expect, test, type Page } from "@playwright/test";
+ 
+ /**
+@@ -101,6 +102,28 @@ test.describe("Coach Mode guided flow", () => {
+     await expect(page.getByRole("button", { name: /Copied/i })).toBeVisible();
+     expect(errors).toEqual([]);
+   });
++
++  test("counter blueprint downloads a Markdown playbook with evidence", async ({ page }) => {
++    const errors = trackErrors(page);
++    await page.goto("/");
++    await page.getByRole("button", { name: /Coach Mode/i }).first().click();
++    await expect(page.getByText("Who are we preparing for?")).toBeVisible();
++    await page.getByRole("button", { name: /MIBR/ }).first().click();
++    await page.getByRole("button", { name: "Fracture", exact: true }).click();
++    await page.getByRole("button", { name: /Build scouting brief/i }).click();
++    await expect(page.getByText("Step 2 · Top tendencies")).toBeVisible();
++    await page.getByRole("button", { name: /Build counter blueprint/i }).click();
++    await expect(page.getByText("Step 3 · Counter blueprint")).toBeVisible();
++
++    const downloadPromise = page.waitForEvent("download");
++    await page.getByRole("button", { name: "Download playbook" }).click();
++    const download = await downloadPromise;
++    expect(download.suggestedFilename()).toMatch(/^stratusgrid-playbook-.*\.md$/);
++    const markdown = fs.readFileSync(await download.path(), "utf8");
++    expect(markdown).toContain("# StratusGrid counter-strat playbook");
++    expect(markdown).toContain("Evidence:");
++    expect(errors).toEqual([]);
++  });
+ });
+ 
+ test.describe("Sandbox and supporting routes", () => {
+diff --git a/apps/web/src/components/grid/CoachMode.tsx b/apps/web/src/components/grid/CoachMode.tsx
+index 911a4b5..98e8f1f 100644
+--- a/apps/web/src/components/grid/CoachMode.tsx
++++ b/apps/web/src/components/grid/CoachMode.tsx
+@@ -14,6 +14,7 @@ import {
+ } from "@/lib/gridReal";
+ import type { GridInsight } from "@/lib/gridTypes";
+ import { cn } from "@/lib/analytics";
++import { buildPlaybookMarkdown, playbookFilename } from "@/lib/playbook";
+ import { RealMapSvg, type MapHeatCell } from "./RealMapSvg";
+ import { InsightCard, evidenceLine, soWhat } from "./InsightCard";
+ 
+@@ -130,6 +131,19 @@ export function CoachMode({ team, mapId, onTeamChange, onMapChange, onOpenAnalys
+     if (ok) window.setTimeout(() => setCopied(false), 2200);
+   };
+ 
++  const downloadPlaybook = () => {
++    const blob = new Blob([buildPlaybookMarkdown(team, mapId)], { type: "text/markdown" });
++    const url = URL.createObjectURL(blob);
++    const a = document.createElement("a");
++    a.href = url;
++    a.download = playbookFilename(team, mapId);
++    document.body.appendChild(a);
++    a.click();
++    document.body.removeChild(a);
++    // Revoke once the click has handed the blob to the browser's download manager.
++    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
++  };
++
+   const smallSample = (ins: GridInsight) => {
+     const ev = ins.evidence;
+     const n = ev.possessionRounds ?? ev.rounds ?? 0;
+@@ -407,9 +421,14 @@ export function CoachMode({ team, mapId, onTeamChange, onMapChange, onOpenAnalys
+                     {team.startsWith("Cloud9") ? `Cloud9 self-scout · ${mapId ? mapLabel(mapId) : "all maps"}` : `Cloud9 vs ${teamDisplay(team)} · ${mapId ? mapLabel(mapId) : "all maps"}`}
+                   </h2>
+                 </div>
+-                <button type="button" onClick={() => void copyBrief()} className="btn h-8 text-[11px]">
+-                  {copied ? "Copied ✓" : "Copy brief"}
+-                </button>
++                <div className="flex shrink-0 items-center gap-2">
++                  <button type="button" onClick={() => void copyBrief()} className="btn h-8 text-[11px]">
++                    {copied ? "Copied ✓" : "Copy brief"}
++                  </button>
++                  <button type="button" onClick={downloadPlaybook} className="btn h-8 text-[11px]">
++                    Download playbook
++                  </button>
++                </div>
+               </div>
+               <p className="mt-1.5 text-[11.5px] leading-relaxed text-slate-500">
+                 Each action maps one-to-one to a tendency from Step 2. The sample line is the evidence a coach can check.
+diff --git a/services/engine/app/grid_real.py b/services/engine/app/grid_real.py
+index a478bfd..6b0d98e 100644
+--- a/services/engine/app/grid_real.py
++++ b/services/engine/app/grid_real.py
+@@ -870,3 +870,169 @@ def grid_analyst_query(question: str, team: str | None = None, map_name: str | N
+         "evidence_count": len(insights) + len(util["rows"]) + len(op["heat"]),
+         "latency_ms": elapsed,
+     }
++
++
++# ---------------------------------------------------------------------------
++# Exportable counter-strat playbook
++# ---------------------------------------------------------------------------
++
++
++def _ui_pct(value: float) -> str:
++    """Half-up percentage, mirroring the web ``pct`` helper (``toFixed(0)``)."""
++    return f"{math.floor(value * 100 + 0.5)}%"
++
++
++def _team_display(team: str) -> str:
++    return re.sub(r"\s*\(\d+\)$", "", team)
++
++
++def _playbook_evidence(ins: dict[str, Any]) -> tuple[str, int]:
++    """Evidence line + sample size, same wording as ``InsightCard.tsx::evidenceLine``."""
++    ev = ins.get("evidence") or {}
++    if ins.get("category") == "operator" and ev.get("possessionRounds") is not None and ev.get("roundsPlayed"):
++        share = ev["possessionRounds"] / ev["roundsPlayed"]
++        ci = ev.get("ci")
++        ci_txt = f", 95% CI {_ui_pct(ci[0])}–{_ui_pct(ci[1])}" if ci and len(ci) == 2 else ""
++        return f"{ev['possessionRounds']} of {ev['roundsPlayed']} rounds ({_ui_pct(share)}{ci_txt})", int(ev["roundsPlayed"])
++    denom = ev.get("denominator") or 0
++    rounds = ev.get("rounds") or 0
++    if denom and rounds and rounds <= denom:
++        share = _round3(rounds / denom)
++        ci = ev.get("ci")
++        ci = ci if ci and len(ci) == 2 and ci[1] > 0 else None
++        side = ins.get("side")
++        side_txt = f"{SIDE_LABELS.get(side, side).lower()} " if side else ""
++        ci_txt = f", 95% CI {_ui_pct(ci[0])}–{_ui_pct(ci[1])}" if ci else ""
++        return f"{rounds} of {denom} {side_txt}rounds ({_ui_pct(share)}{ci_txt})", int(denom)
++    raw_n = next((ev[k] for k in ("rounds", "possessionRounds", "samples", "casts") if ev.get(k) is not None), 0)
++    return f"n={raw_n} rounds · {ev.get('matches') or 0} matches · no round denominator in this slice", int(raw_n)
++
++
++def _playbook_ability_label(bundle: dict[str, Any], ins: dict[str, Any]) -> str | None:
++    """Ability label as the web enrichment resolves it (curated cards carry only the ability id)."""
++    ability = ins.get("ability")
++    if not ability:
++        return ins.get("abilityLabel")
++    return bundle.get("abilityLabels", {}).get(ability) or ins.get("abilityLabel") or ability.replace("-", " ")
++
++
++def _playbook_so_what(ins: dict[str, Any]) -> str:
++    """Plain-language sentence, mirroring ``InsightCard.tsx::soWhat``."""
++    zone = ins.get("zone") or "the key angle"
++    agent_raw = ins.get("agent")
++    agent = agent_raw[:1].upper() + agent_raw[1:] if agent_raw else None
++    bucket = ins.get("bucket")
++    timing = "early in the round" if bucket == "0-20s" else "mid-round" if bucket == "20-40s" else "late in the round"
++    side = "on attack" if ins.get("side") == "attacker" else "on defense" if ins.get("side") == "defender" else ""
++    side_txt = f" {side}" if side else ""
++    category = ins.get("category")
++    if category == "operator":
++        return f"Their sniper owns {zone} {timing}{side_txt}. Whoever holds it gets the first long angle for free."
++    if category == "placeable":
++        owner = f"{agent}'s" if agent else "Pre-placed"
++        return f"{owner} setup anchors {zone} {timing}{side_txt}. You will walk into it unless it is cleared first."
++    if category == "smoke":
++        return f"Smoke lands on {zone} {timing}{side_txt} to cut the cross or block the plant."
++    if category == "flash":
++        return f"A flash comes out of {zone} {timing}{side_txt} to win the first peek."
++    if category == "recon":
++        return f"Recon sweeps {zone} {timing}{side_txt} to find your stack before the hit."
++    return f"Stall utility drops on {zone} {timing}{side_txt} to slow your push."
++
++
++def build_playbook(team: str, map_name: str | None = None) -> dict[str, Any]:
++    """Deterministic Markdown counter-strat playbook for one opponent (and optional map).
++
++    Built only from the committed aggregates: the top three Coach Mode tendencies
++    (same ranking as the Step 3 blueprint), the primary sniper holder and the
++    corpus coverage. No date stamp, so repeated calls are byte-identical.
++    """
++    b = load_bundle()
++    overview = get_overview()
++    coverage = overview.get("coverage") or {}
++    map_label = b.get("mapMeta", {}).get(map_name, {}).get("label", map_name.title()) if map_name else "all maps"
++    display = _team_display(team)
++    matchup = f"Cloud9 vs {display} · {map_label}"
++
++    # Coach Mode ranks get_insights(limit=6) and shows the top three; mirror that exactly.
++    cards = get_insights(team=team, map_name=map_name, limit=6)["insights"][:3]
++    tendencies: list[dict[str, Any]] = []
++    for rank, ins in enumerate(cards, start=1):
++        evidence_line, n = _playbook_evidence(ins)
++        ability_label = _playbook_ability_label(b, ins)
++        tendencies.append({
++            "rank": rank,
++            "label": f"{ability_label or ins.get('category')} → {ins.get('zone')}",
++            "abilityLabel": ability_label,
++            "zone": ins.get("zone"),
++            "bucket": ins.get("bucket"),
++            "side": ins.get("side"),
++            "category": ins.get("category"),
++            "evidenceLine": evidence_line,
++            "soWhat": _playbook_so_what(ins),
++            "action": ins.get("counter", ""),
++            "n": n,
++        })
++
++    holders = [h for h in query_operator(team=team, map_name=map_name)["holders"] if h.get("roundsPlayed", 0) > 0]
++    sniper: dict[str, Any] | None = None
++    if holders:
++        top = max(holders, key=lambda h: h["possessionRounds"])
++        sniper = {
++            "holder": top["player"],
++            "possessionRounds": int(top["possessionRounds"]),
++            "roundsPlayed": int(top["roundsPlayed"]),
++            "buyRatePct": int(math.floor(top["possessionRounds"] / top["roundsPlayed"] * 100 + 0.5)),
++            "ci": list(top["ci"]) if top.get("ci") else None,
++        }
++
++    actions = [{"priority": f"P{t['rank']}", "text": t["action"]} for t in tendencies]
++
++    lines = [
++        "# StratusGrid counter-strat playbook",
++        f"**{matchup}**",
++        f"Source: official GRID hackathon corpus — {coverage.get('series', 0)} series · {coverage.get('rounds', 0)} rounds · {coverage.get('maps', 0)} maps. Every share carries an observed round denominator and a 95% Wilson interval.",
++        "",
++        "## Tendencies to punish",
++    ]
++    if tendencies:
++        for t in tendencies:
++            lines += [
++                f"### P{t['rank']} · {t['label']}",
++                f"- Evidence: {t['evidenceLine']}",
++                f"- So what: {t['soWhat']}",
++                f"- Action: {t['action']}",
++            ]
++    else:
++        lines.append("No scouting tendencies for this team and map in the committed aggregates.")
++    if sniper:
++        ci_txt = f", 95% CI {_ui_pct(sniper['ci'][0])}–{_ui_pct(sniper['ci'][1])}" if sniper["ci"] else ""
++        lines += [
++            "## Sniper check",
++            f"- {sniper['holder']}: buys the Operator in {sniper['possessionRounds']} of {sniper['roundsPlayed']} rounds ({sniper['buyRatePct']}%{ci_txt})",
++        ]
++    lines.append("## Check before you use it")
++    if tendencies and tendencies[0]["evidenceLine"].startswith("n="):
++        lines.append(f"- Sample: n = {tendencies[0]['n']} rounds for the first tendency — raw count, no round denominator in this slice.")
++    elif tendencies:
++        lines.append(f"- Sample: n = {tendencies[0]['n']} rounds for the first tendency — denominator from the official round scan.")
++    else:
++        lines.append("- Sample: no tendency in this slice, so there is no round denominator to check.")
++    lines.append("- Synthetic sandbox numbers are never mixed into this playbook.")
++
++    return {
++        "title": f"StratusGrid counter-strat playbook — {matchup}",
++        "team": team,
++        "map": map_name,
++        "mapLabel": map_label,
++        "source": {
++            "series": int(coverage.get("series", 0) or 0),
++            "rounds": int(coverage.get("rounds", 0) or 0),
++            "maps": int(coverage.get("maps", 0) or 0),
++            "generatedAt": overview.get("generatedAt"),
++        },
++        "tendencies": tendencies,
++        "sniper": sniper,
++        "actions": actions,
++        "markdown": "\n".join(lines) + "\n",
++    }
+diff --git a/services/engine/app/main.py b/services/engine/app/main.py
+index f5a8969..1101536 100644
+--- a/services/engine/app/main.py
++++ b/services/engine/app/main.py
+@@ -25,6 +25,7 @@ from .ai_analyst import GroundedAnalyst
+ from .analytics import evaluate_counter_strat
+ from .generator import MATCH_SPECS, generate_match_events
+ from .grid_real import (
++    build_playbook as grid_build_playbook,
+     get_insights as grid_get_insights,
+     get_overview as grid_get_overview,
+     get_scouting_bundle as grid_get_scouting_bundle,
+@@ -435,6 +436,11 @@ def grid_insights(team: str | None = None, map: str | None = None, scope: str |
+     return grid_get_insights(team=team, map_name=map, scope=scope, limit=max(1, min(limit, 24)))
+ 
+ 
++@app.get("/api/grid/playbook")
++def grid_playbook(team: str, map: str | None = None) -> dict[str, Any]:
++    return grid_build_playbook(team=team, map_name=map)
++
++
+ @app.post("/api/grid/analyst/query", response_model=GridAnalystResponse)
+ def grid_analyst(request: GridAnalystRequest) -> GridAnalystResponse:
+     return GridAnalystResponse(**grid_analyst_query(request.question, team=request.team, map_name=request.map))
+diff --git a/services/engine/tests/test_grid_real.py b/services/engine/tests/test_grid_real.py
+index 92360f1..a4b7d85 100644
+--- a/services/engine/tests/test_grid_real.py
++++ b/services/engine/tests/test_grid_real.py
+@@ -9,6 +9,7 @@ from __future__ import annotations
+ 
+ import io
+ import json
++import re
+ from pathlib import Path
+ 
+ import pytest
+@@ -357,3 +358,52 @@ def test_etl_assemble_is_deterministic_from_bundle(bundle):
+     assert len(rebuilt["teams"]) == len(bundle["teams"])
+     assert set(rebuilt["mapMeta"]) == set(bundle["mapMeta"])
+     assert rebuilt["teamSideRounds"] == bundle["teamSideRounds"]
++
++
++# ---------------------------------------------------------------------------
++# Exportable counter-strat playbook
++# ---------------------------------------------------------------------------
++
++
++def test_playbook_team_map_has_ranked_tendencies_evidence_and_markdown():
++    pb = grid_real.build_playbook("Team Liquid Visa", "fracture")
++    assert pb["team"] == "Team Liquid Visa" and pb["map"] == "fracture" and pb["mapLabel"] == "Fracture"
++    assert pb["title"].startswith("StratusGrid counter-strat playbook — Cloud9 vs ")
++    assert pb["source"]["series"] >= 800 and pb["source"]["rounds"] > 40_000
++    tendencies = pb["tendencies"]
++    assert 1 <= len(tendencies) <= 3
++    assert [t["rank"] for t in tendencies] == list(range(1, len(tendencies) + 1))
++    for t in tendencies:
++        assert "%" in t["evidenceLine"] and "CI" in t["evidenceLine"]
++        assert t["n"] > 0 and t["soWhat"] and t["action"]
++        assert t["label"].endswith(f"→ {t['zone']}")
++    assert [a["priority"] for a in pb["actions"]] == [f"P{i}" for i in range(1, len(tendencies) + 1)]
++    assert [a["text"] for a in pb["actions"]] == [t["action"] for t in tendencies]
++    md = pb["markdown"]
++    for needle in ("# StratusGrid counter-strat playbook", "## Tendencies to punish", "Evidence:", "## Check before you use it", "95% CI"):
++        assert needle in md
++    # Deterministic artefact: no date stamp (generatedAt stays in the JSON only).
++    assert re.search(r"\b20\d\d-\d\d-\d\d", md) is None
++    if pb["sniper"] is not None:
++        assert pb["sniper"]["roundsPlayed"] > 0
++        assert "## Sniper check" in md
++
++
++def test_playbook_is_deterministic(client):
++    first = grid_real.build_playbook("Team Liquid Visa", "fracture")
++    second = grid_real.build_playbook("Team Liquid Visa", "fracture")
++    assert first == second
++    res = client.get("/api/grid/playbook", params={"team": "Team Liquid Visa", "map": "fracture"})
++    assert res.status_code == 200
++    assert res.json() == json.loads(json.dumps(first))
++
++
++def test_playbook_unknown_team_returns_empty_tendencies():
++    pb = grid_real.build_playbook("No Such Team")
++    assert pb["tendencies"] == [] and pb["actions"] == [] and pb["sniper"] is None
++    assert pb["map"] is None and pb["mapLabel"] == "all maps"
++    md = pb["markdown"]
++    assert "# StratusGrid counter-strat playbook" in md
++    assert "No scouting tendencies" in md
++    assert "## Sniper check" not in md
++    assert "## Check before you use it" in md

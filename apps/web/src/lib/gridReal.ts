@@ -668,3 +668,45 @@ export function gridOfflineAnswer(question: string, team: string, mapId: string 
 export function teamDisplay(team: string): string {
   return team.replace(/\s*\(\d+\)$/, "");
 }
+
+export function computeCoverageSummary() {
+  const threshold = 20;
+  const sliceRounds = GRID_BUNDLE.teamSideRounds.map((row) => row.rounds).sort((a, b) => a - b);
+  const insightNs = GRID_BUNDLE.insights
+    .map((insight) => insight.evidence.rounds ?? insight.evidence.roundsPlayed ?? 0)
+    .sort((a, b) => a - b);
+  const medianOf = (values: number[]): number => {
+    if (!values.length) return 0;
+    const midpoint = Math.floor(values.length / 2);
+    return values.length % 2 ? values[midpoint] : (values[midpoint - 1] + values[midpoint]) / 2;
+  };
+  const slicesWithN20 = sliceRounds.filter((n) => n >= threshold).length;
+  const insightsWithN20 = insightNs.filter((n) => n >= threshold).length;
+  const teamsWithInsightN20 = new Set(
+    GRID_BUNDLE.insights
+      .filter((insight) => insight.type !== "self" && (insight.evidence.rounds ?? insight.evidence.roundsPlayed ?? 0) >= threshold)
+      .map((insight) => insight.team),
+  );
+
+  return {
+    threshold,
+    slices: {
+      total: sliceRounds.length,
+      withN20: slicesWithN20,
+      shareN20: sliceRounds.length ? round3(slicesWithN20 / sliceRounds.length) : 0,
+      medianRounds: medianOf(sliceRounds),
+      minRounds: sliceRounds[0] ?? 0,
+      maxRounds: sliceRounds.at(-1) ?? 0,
+    },
+    insights: {
+      total: insightNs.length,
+      withN20: insightsWithN20,
+      shareN20: insightNs.length ? round3(insightsWithN20 / insightNs.length) : 0,
+      medianN: medianOf(insightNs),
+    },
+    teams: {
+      total: GRID_BUNDLE.teams.length,
+      withInsightN20: teamsWithInsightN20.size,
+    },
+  };
+}

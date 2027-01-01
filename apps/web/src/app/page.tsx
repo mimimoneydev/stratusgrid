@@ -9,6 +9,7 @@ import { UtilityPanel } from "@/components/grid/UtilityPanel";
 import { OperatorPanel } from "@/components/grid/OperatorPanel";
 import { SelfScoutPanel } from "@/components/grid/SelfScoutPanel";
 import { GridAnalystChat } from "@/components/grid/GridAnalystChat";
+import { CoverageSummary } from "@/components/grid/CoverageSummary";
 import { getHealth } from "@/lib/api";
 import { cn } from "@/lib/analytics";
 import {
@@ -686,6 +687,7 @@ export default function ScoutingRoomPage() {
                     ))}
                   </div>
                 )}
+                <CoverageSummary />
                 <div className="mt-3 rounded-xl border border-edge/70 bg-[#070D19]/60 px-3 py-2.5 text-[10.5px] leading-relaxed text-slate-500">
                   Click a card to slice the map to that tendency. Percentages use observed round denominators; the grey band is the 95% Wilson interval.
                 </div>

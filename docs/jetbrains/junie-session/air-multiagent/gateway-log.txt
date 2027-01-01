@@ -1,0 +1,22 @@
+Requests: 142 (last hour) / 142 (last day)
+
+Jan 01 21:09:41 +0300  POST  200    1544ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:39 +0300  POST  200   12785ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:28 +0300  POST  200    1789ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:26 +0300  POST  200    1410ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:24 +0300  POST  200    1115ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:23 +0300  POST  200    5994ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:19 +0300  POST  200    1867ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:17 +0300  POST  200    1300ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:15 +0300  POST  200    7159ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:14 +0300  POST  200    4180ms  /user/v5/llm/openai/v1/responses
+Jan 01 21:09:09 +0300  POST  200    3457ms  /user/v5/llm/openai/v1/responses
+Jan 01 21:09:09 +0300  POST  200    1925ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:07 +0300  POST  200    1512ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:05 +0300  POST  200   13188ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:09:04 +0300  POST  200    1972ms  /user/v5/llm/openai/v1/responses
+Jan 01 21:09:01 +0300  POST  200    2253ms  /user/v5/llm/openai/v1/responses
+Jan 01 21:08:54 +0300  POST  200    2431ms  /user/v5/llm/openai/v1/responses
+Jan 01 21:08:53 +0300  POST  200    1847ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:08:51 +0300  POST  200    1017ms  /user/v5/llm/anthropic/v1/messages
+Jan 01 21:08:50 +0300  POST  200    2069ms  /user/v5/llm/openai/v1/responses

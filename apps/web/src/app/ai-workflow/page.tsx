@@ -194,7 +194,7 @@ const TOOLS = [
     icon: "PC",
     did: "FastAPI service, DuckDB warehouse, deterministic telemetry generator, spatial analytics, grounded analyst and pytest suite.",
     evidence: [".idea/runConfigurations/Analytics_Engine__PyCharm_.xml", "services/engine/app/main.py", "services/engine/tests/test_analytics.py"],
-    proof: "One-click run configuration · 56 pytest checks",
+    proof: "One-click run configuration · 61 pytest checks",
   },
   {
     name: "DataGrip",
@@ -849,7 +849,7 @@ export default function AiWorkflowPage() {
               {
                 n: "04",
                 title: "Deterministic core, test-gated",
-                body: "Seeded telemetry, explicit thresholds and 56 pytest checks guard the analytics. TypeScript strict mode and a production build guard the UI.",
+                body: "Seeded telemetry, explicit thresholds and 61 pytest checks guard the analytics. TypeScript strict mode and a production build guard the UI.",
                 tone: "border-amber/30 bg-amber/[0.04]",
                 color: "text-amber-soft",
               },

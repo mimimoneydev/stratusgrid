@@ -19,6 +19,7 @@ import math
 import os
 import re
 import time
+from statistics import median
 from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
@@ -869,4 +870,219 @@ def grid_analyst_query(question: str, team: str | None = None, map_name: str | N
         "grounded": True,
         "evidence_count": len(insights) + len(util["rows"]) + len(op["heat"]),
         "latency_ms": elapsed,
+    }
+
+
+
+
+# ---------------------------------------------------------------------------
+# Exportable counter-strat playbook
+# ---------------------------------------------------------------------------
+
+
+def _ui_pct(value: float) -> str:
+    """Half-up percentage, mirroring the web ``pct`` helper (``toFixed(0)``)."""
+    return f"{math.floor(value * 100 + 0.5)}%"
+
+
+def _team_display(team: str) -> str:
+    return re.sub(r"\s*\(\d+\)$", "", team)
+
+
+def _playbook_evidence(ins: dict[str, Any]) -> tuple[str, int]:
+    """Evidence line + sample size, same wording as ``InsightCard.tsx::evidenceLine``."""
+    ev = ins.get("evidence") or {}
+    if ins.get("category") == "operator" and ev.get("possessionRounds") is not None and ev.get("roundsPlayed"):
+        share = ev["possessionRounds"] / ev["roundsPlayed"]
+        ci = ev.get("ci")
+        ci_txt = f", 95% CI {_ui_pct(ci[0])}–{_ui_pct(ci[1])}" if ci and len(ci) == 2 else ""
+        return f"{ev['possessionRounds']} of {ev['roundsPlayed']} rounds ({_ui_pct(share)}{ci_txt})", int(ev["roundsPlayed"])
+    denom = ev.get("denominator") or 0
+    rounds = ev.get("rounds") or 0
+    if denom and rounds and rounds <= denom:
+        share = _round3(rounds / denom)
+        ci = ev.get("ci")
+        ci = ci if ci and len(ci) == 2 and ci[1] > 0 else None
+        side = ins.get("side")
+        side_txt = f"{SIDE_LABELS.get(side, side).lower()} " if side else ""
+        ci_txt = f", 95% CI {_ui_pct(ci[0])}–{_ui_pct(ci[1])}" if ci else ""
+        return f"{rounds} of {denom} {side_txt}rounds ({_ui_pct(share)}{ci_txt})", int(denom)
+    raw_n = next((ev[k] for k in ("rounds", "possessionRounds", "samples", "casts") if ev.get(k) is not None), 0)
+    return f"n={raw_n} rounds · {ev.get('matches') or 0} matches · no round denominator in this slice", int(raw_n)
+
+
+def _playbook_ability_label(bundle: dict[str, Any], ins: dict[str, Any]) -> str | None:
+    """Ability label as the web enrichment resolves it (curated cards carry only the ability id)."""
+    ability = ins.get("ability")
+    if not ability:
+        return ins.get("abilityLabel")
+    return bundle.get("abilityLabels", {}).get(ability) or ins.get("abilityLabel") or ability.replace("-", " ")
+
+
+def _playbook_so_what(ins: dict[str, Any]) -> str:
+    """Plain-language sentence, mirroring ``InsightCard.tsx::soWhat``."""
+    zone = ins.get("zone") or "the key angle"
+    agent_raw = ins.get("agent")
+    agent = agent_raw[:1].upper() + agent_raw[1:] if agent_raw else None
+    bucket = ins.get("bucket")
+    timing = "early in the round" if bucket == "0-20s" else "mid-round" if bucket == "20-40s" else "late in the round"
+    side = "on attack" if ins.get("side") == "attacker" else "on defense" if ins.get("side") == "defender" else ""
+    side_txt = f" {side}" if side else ""
+    category = ins.get("category")
+    if category == "operator":
+        return f"Their sniper owns {zone} {timing}{side_txt}. Whoever holds it gets the first long angle for free."
+    if category == "placeable":
+        owner = f"{agent}'s" if agent else "Pre-placed"
+        return f"{owner} setup anchors {zone} {timing}{side_txt}. You will walk into it unless it is cleared first."
+    if category == "smoke":
+        return f"Smoke lands on {zone} {timing}{side_txt} to cut the cross or block the plant."
+    if category == "flash":
+        return f"A flash comes out of {zone} {timing}{side_txt} to win the first peek."
+    if category == "recon":
+        return f"Recon sweeps {zone} {timing}{side_txt} to find your stack before the hit."
+    return f"Stall utility drops on {zone} {timing}{side_txt} to slow your push."
+
+
+def build_playbook(team: str, map_name: str | None = None) -> dict[str, Any]:
+    """Deterministic Markdown counter-strat playbook for one opponent (and optional map).
+
+    Built only from the committed aggregates: the top three Coach Mode tendencies
+    (same ranking as the Step 3 blueprint), the primary sniper holder and the
+    corpus coverage. No date stamp, so repeated calls are byte-identical.
+    """
+    b = load_bundle()
+    overview = get_overview()
+    coverage = overview.get("coverage") or {}
+    map_label = b.get("mapMeta", {}).get(map_name, {}).get("label", map_name.title()) if map_name else "all maps"
+    display = _team_display(team)
+    matchup = f"Cloud9 vs {display} · {map_label}"
+
+    # Coach Mode ranks get_insights(limit=6) and shows the top three; mirror that exactly.
+    cards = get_insights(team=team, map_name=map_name, limit=6)["insights"][:3]
+    tendencies: list[dict[str, Any]] = []
+    for rank, ins in enumerate(cards, start=1):
+        evidence_line, n = _playbook_evidence(ins)
+        ability_label = _playbook_ability_label(b, ins)
+        tendencies.append({
+            "rank": rank,
+            "label": f"{ability_label or ins.get('category')} → {ins.get('zone')}",
+            "abilityLabel": ability_label,
+            "zone": ins.get("zone"),
+            "bucket": ins.get("bucket"),
+            "side": ins.get("side"),
+            "category": ins.get("category"),
+            "evidenceLine": evidence_line,
+            "soWhat": _playbook_so_what(ins),
+            "action": ins.get("counter", ""),
+            "n": n,
+        })
+
+    holders = [h for h in query_operator(team=team, map_name=map_name)["holders"] if h.get("roundsPlayed", 0) > 0]
+    sniper: dict[str, Any] | None = None
+    if holders:
+        top = max(holders, key=lambda h: h["possessionRounds"])
+        sniper = {
+            "holder": top["player"],
+            "possessionRounds": int(top["possessionRounds"]),
+            "roundsPlayed": int(top["roundsPlayed"]),
+            "buyRatePct": int(math.floor(top["possessionRounds"] / top["roundsPlayed"] * 100 + 0.5)),
+            "ci": list(top["ci"]) if top.get("ci") else None,
+        }
+
+    actions = [{"priority": f"P{t['rank']}", "text": t["action"]} for t in tendencies]
+
+    lines = [
+        "# StratusGrid counter-strat playbook",
+        f"**{matchup}**",
+        f"Source: official GRID hackathon corpus — {coverage.get('series', 0)} series · {coverage.get('rounds', 0):,} rounds · {coverage.get('maps', 0)} maps. Every share carries an observed round denominator and a 95% Wilson interval.",
+        "",
+        "## Tendencies to punish",
+    ]
+    if tendencies:
+        for t in tendencies:
+            lines += [
+                f"### P{t['rank']} · {t['label']}",
+                f"- Evidence: {t['evidenceLine']}",
+                f"- So what: {t['soWhat']}",
+                f"- Action: {t['action']}",
+            ]
+    else:
+        lines.append("No scouting tendencies for this team and map in the committed aggregates.")
+    if sniper:
+        ci_txt = f", 95% CI {_ui_pct(sniper['ci'][0])}–{_ui_pct(sniper['ci'][1])}" if sniper["ci"] else ""
+        lines += [
+            "## Sniper check",
+            f"- {sniper['holder']}: buys the Operator in {sniper['possessionRounds']} of {sniper['roundsPlayed']} rounds ({sniper['buyRatePct']}%{ci_txt})",
+        ]
+    lines.append("## Check before you use it")
+    if tendencies and tendencies[0]["evidenceLine"].startswith("n="):
+        lines.append(f"- Sample: n = {tendencies[0]['n']} rounds for the first tendency — raw count, no round denominator in this slice.")
+    elif tendencies:
+        lines.append(f"- Sample: n = {tendencies[0]['n']} rounds for the first tendency — denominator from the official round scan.")
+    else:
+        lines.append("- Sample: no tendency in this slice, so there is no round denominator to check.")
+    lines.append("- Synthetic sandbox numbers are never mixed into this playbook.")
+
+    return {
+        "title": f"StratusGrid counter-strat playbook — {matchup}",
+        "team": team,
+        "map": map_name,
+        "mapLabel": map_label,
+        "source": {
+            "series": int(coverage.get("series", 0) or 0),
+            "rounds": int(coverage.get("rounds", 0) or 0),
+            "maps": int(coverage.get("maps", 0) or 0),
+            "generatedAt": overview.get("generatedAt"),
+        },
+        "tendencies": tendencies,
+        "sniper": sniper,
+        "actions": actions,
+        "markdown": "\n".join(lines) + "\n",
+    }
+
+
+from statistics import median
+
+
+def coverage_summary() -> dict[str, Any]:
+    bundle = load_bundle()
+    threshold = 20
+
+    slice_rounds = [int(row["rounds"]) for row in bundle.get("teamSideRounds", [])]
+    slice_count = len(slice_rounds)
+    slices_with_n20 = sum(rounds >= threshold for rounds in slice_rounds)
+
+    insights = bundle.get("insights", [])
+    insight_ns = [
+        int(evidence.get("rounds") or evidence.get("roundsPlayed") or 0)
+        for insight in insights
+        for evidence in [insight.get("evidence", {})]
+    ]
+    insights_with_n20 = sum(n >= threshold for n in insight_ns)
+    teams_with_n20 = {
+        insight["team"]
+        for insight, n in zip(insights, insight_ns)
+        if n >= threshold and insight.get("type") != "self"
+    }
+
+    return {
+        "threshold": threshold,
+        "slices": {
+            "total": slice_count,
+            "withN20": slices_with_n20,
+            "shareN20": round(slices_with_n20 / slice_count, 3) if slice_count else 0.0,
+            "medianRounds": median(slice_rounds) if slice_rounds else 0,
+            "minRounds": min(slice_rounds) if slice_rounds else 0,
+            "maxRounds": max(slice_rounds) if slice_rounds else 0,
+        },
+        "insights": {
+            "total": len(insight_ns),
+            "withN20": insights_with_n20,
+            "shareN20": round(insights_with_n20 / len(insight_ns), 3) if insight_ns else 0.0,
+            "medianN": median(insight_ns) if insight_ns else 0,
+        },
+        "teams": {
+            "total": len(bundle.get("teams", [])),
+            "withInsightN20": len(teams_with_n20),
+        },
     }

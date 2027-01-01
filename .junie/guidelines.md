@@ -82,13 +82,13 @@ Run these before claiming a change is done:
 ```bash
 # Backend
 cd services/engine
-.venv/bin/pytest -q                      # 56 tests (36 sandbox + 20 real GRID), all green
+.venv/bin/pytest -q                      # 61 tests (36 sandbox + 25 real GRID), all green
 
 # Frontend
 cd apps/web
 npx tsc --noEmit                         # strict TypeScript
 npm run build                            # Next.js production build
-npm run test:e2e                         # 7 Playwright browser tests (starts engine + web if needed)
+npm run test:e2e                         # 9 Playwright browser tests (starts engine + web if needed)
 
 # Data consistency (only if maps / generator / bundle / analyst changed)
 cd services/engine
@@ -103,7 +103,7 @@ scripts/jetbrains/inspect.sh                 # → docs/jetbrains/inspections/{S
 
 Do not run WebStorm's inspector on a tree that still contains `apps/web/.next/standalone`: the standalone copy of `package.json` + `node_modules` makes WebStorm resolve `@/*` imports against the copy and report false "unused export" findings. The helper script clears build output first.
 
-Browser smoke checks (Playwright covers 1–7; manual for the rest):
+Browser smoke checks (Playwright covers 1–9; manual for the rest):
 
 1. `/` shows the `OFFICIAL GRID DATA` badge, 857-series coverage and insight cards with a `Sample` line.
 2. Left rail side/window/category/ability filters change the map KPIs; clicking an insight card slices the map to its hot cell.

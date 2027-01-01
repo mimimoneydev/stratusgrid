@@ -1,0 +1,240 @@
+diff --git a/apps/web/e2e/scouting.spec.ts b/apps/web/e2e/scouting.spec.ts
+index 5626478..be31969 100644
+--- a/apps/web/e2e/scouting.spec.ts
++++ b/apps/web/e2e/scouting.spec.ts
+@@ -72,6 +72,16 @@ test.describe("Official GRID Scouting Room", () => {
+     await expect(panel.getByText("Evidence citations")).toBeVisible();
+     await expect(panel.getByText(/95% CI|rounds/i).first()).toBeVisible();
+   });
++
++  test("shows deterministic evidence coverage", async ({ page }) => {
++    const errors = trackErrors(page);
++    await page.goto("/");
++    const summary = page.getByTestId("coverage-summary");
++    await expect(summary).toBeVisible();
++    await expect(summary).toContainText(/Evidence coverage/i);
++    await expect(summary).toContainText(/1,484 of 2,361/);
++    expect(errors).toEqual([]);
++  });
+ });
+ 
+ test.describe("Coach Mode guided flow", () => {
+diff --git a/apps/web/src/app/page.tsx b/apps/web/src/app/page.tsx
+index 5331bec..62421d5 100644
+--- a/apps/web/src/app/page.tsx
++++ b/apps/web/src/app/page.tsx
+@@ -9,6 +9,7 @@ import { UtilityPanel } from "@/components/grid/UtilityPanel";
+ import { OperatorPanel } from "@/components/grid/OperatorPanel";
+ import { SelfScoutPanel } from "@/components/grid/SelfScoutPanel";
+ import { GridAnalystChat } from "@/components/grid/GridAnalystChat";
++import { CoverageSummary } from "@/components/grid/CoverageSummary";
+ import { getHealth } from "@/lib/api";
+ import { cn } from "@/lib/analytics";
+ import {
+@@ -686,6 +687,7 @@ export default function ScoutingRoomPage() {
+                     ))}
+                   </div>
+                 )}
++                <CoverageSummary />
+                 <div className="mt-3 rounded-xl border border-edge/70 bg-[#070D19]/60 px-3 py-2.5 text-[10.5px] leading-relaxed text-slate-500">
+                   Click a card to slice the map to that tendency. Percentages use observed round denominators; the grey band is the 95% Wilson interval.
+                 </div>
+diff --git a/apps/web/src/lib/gridReal.ts b/apps/web/src/lib/gridReal.ts
+index bfb288b..0d2b299 100644
+--- a/apps/web/src/lib/gridReal.ts
++++ b/apps/web/src/lib/gridReal.ts
+@@ -668,3 +668,45 @@ export function gridOfflineAnswer(question: string, team: string, mapId: string
+ export function teamDisplay(team: string): string {
+   return team.replace(/\s*\(\d+\)$/, "");
+ }
++
++export function computeCoverageSummary() {
++  const threshold = 20;
++  const sliceRounds = GRID_BUNDLE.teamSideRounds.map((row) => row.rounds).sort((a, b) => a - b);
++  const insightNs = GRID_BUNDLE.insights
++    .map((insight) => insight.evidence.rounds ?? insight.evidence.roundsPlayed ?? 0)
++    .sort((a, b) => a - b);
++  const medianOf = (values: number[]): number => {
++    if (!values.length) return 0;
++    const midpoint = Math.floor(values.length / 2);
++    return values.length % 2 ? values[midpoint] : (values[midpoint - 1] + values[midpoint]) / 2;
++  };
++  const slicesWithN20 = sliceRounds.filter((n) => n >= threshold).length;
++  const insightsWithN20 = insightNs.filter((n) => n >= threshold).length;
++  const teamsWithInsightN20 = new Set(
++    GRID_BUNDLE.insights
++      .filter((insight) => insight.type !== "self" && (insight.evidence.rounds ?? insight.evidence.roundsPlayed ?? 0) >= threshold)
++      .map((insight) => insight.team),
++  );
++
++  return {
++    threshold,
++    slices: {
++      total: sliceRounds.length,
++      withN20: slicesWithN20,
++      shareN20: sliceRounds.length ? round3(slicesWithN20 / sliceRounds.length) : 0,
++      medianRounds: medianOf(sliceRounds),
++      minRounds: sliceRounds[0] ?? 0,
++      maxRounds: sliceRounds.at(-1) ?? 0,
++    },
++    insights: {
++      total: insightNs.length,
++      withN20: insightsWithN20,
++      shareN20: insightNs.length ? round3(insightsWithN20 / insightNs.length) : 0,
++      medianN: medianOf(insightNs),
++    },
++    teams: {
++      total: GRID_BUNDLE.teams.length,
++      withInsightN20: teamsWithInsightN20.size,
++    },
++  };
++}
+diff --git a/services/engine/app/grid_real.py b/services/engine/app/grid_real.py
+index a478bfd..adf9176 100644
+--- a/services/engine/app/grid_real.py
++++ b/services/engine/app/grid_real.py
+@@ -22,6 +22,7 @@ import time
+ from collections import Counter, defaultdict
+ from functools import lru_cache
+ from pathlib import Path
++from statistics import median
+ from typing import Any
+ 
+ import httpx
+@@ -870,3 +871,47 @@ def grid_analyst_query(question: str, team: str | None = None, map_name: str | N
+         "evidence_count": len(insights) + len(util["rows"]) + len(op["heat"]),
+         "latency_ms": elapsed,
+     }
++
++
++def coverage_summary() -> dict[str, Any]:
++    bundle = load_bundle()
++    threshold = 20
++
++    slice_rounds = [int(row["rounds"]) for row in bundle.get("teamSideRounds", [])]
++    slice_count = len(slice_rounds)
++    slices_with_n20 = sum(rounds >= threshold for rounds in slice_rounds)
++
++    insights = bundle.get("insights", [])
++    insight_ns = [
++        int(evidence.get("rounds") or evidence.get("roundsPlayed") or 0)
++        for insight in insights
++        for evidence in [insight.get("evidence", {})]
++    ]
++    insights_with_n20 = sum(n >= threshold for n in insight_ns)
++    teams_with_n20 = {
++        insight["team"]
++        for insight, n in zip(insights, insight_ns)
++        if n >= threshold and insight.get("type") != "self"
++    }
++
++    return {
++        "threshold": threshold,
++        "slices": {
++            "total": slice_count,
++            "withN20": slices_with_n20,
++            "shareN20": round(slices_with_n20 / slice_count, 3) if slice_count else 0.0,
++            "medianRounds": median(slice_rounds) if slice_rounds else 0,
++            "minRounds": min(slice_rounds) if slice_rounds else 0,
++            "maxRounds": max(slice_rounds) if slice_rounds else 0,
++        },
++        "insights": {
++            "total": len(insight_ns),
++            "withN20": insights_with_n20,
++            "shareN20": round(insights_with_n20 / len(insight_ns), 3) if insight_ns else 0.0,
++            "medianN": median(insight_ns) if insight_ns else 0,
++        },
++        "teams": {
++            "total": len(bundle.get("teams", [])),
++            "withInsightN20": len(teams_with_n20),
++        },
++    }
+diff --git a/services/engine/app/main.py b/services/engine/app/main.py
+index f5a8969..a6ee068 100644
+--- a/services/engine/app/main.py
++++ b/services/engine/app/main.py
+@@ -25,6 +25,7 @@ from .ai_analyst import GroundedAnalyst
+ from .analytics import evaluate_counter_strat
+ from .generator import MATCH_SPECS, generate_match_events
+ from .grid_real import (
++    coverage_summary as grid_coverage_summary,
+     get_insights as grid_get_insights,
+     get_overview as grid_get_overview,
+     get_scouting_bundle as grid_get_scouting_bundle,
+@@ -435,6 +436,11 @@ def grid_insights(team: str | None = None, map: str | None = None, scope: str |
+     return grid_get_insights(team=team, map_name=map, scope=scope, limit=max(1, min(limit, 24)))
+ 
+ 
++@app.get("/api/grid/coverage")
++def grid_coverage() -> dict[str, Any]:
++    return grid_coverage_summary()
++
++
+ @app.post("/api/grid/analyst/query", response_model=GridAnalystResponse)
+ def grid_analyst(request: GridAnalystRequest) -> GridAnalystResponse:
+     return GridAnalystResponse(**grid_analyst_query(request.question, team=request.team, map_name=request.map))
+diff --git a/services/engine/tests/test_grid_real.py b/services/engine/tests/test_grid_real.py
+index 92360f1..71304ae 100644
+--- a/services/engine/tests/test_grid_real.py
++++ b/services/engine/tests/test_grid_real.py
+@@ -10,6 +10,7 @@ from __future__ import annotations
+ import io
+ import json
+ from pathlib import Path
++from statistics import median
+ 
+ import pytest
+ import zstandard
+@@ -357,3 +358,52 @@ def test_etl_assemble_is_deterministic_from_bundle(bundle):
+     assert len(rebuilt["teams"]) == len(bundle["teams"])
+     assert set(rebuilt["mapMeta"]) == set(bundle["mapMeta"])
+     assert rebuilt["teamSideRounds"] == bundle["teamSideRounds"]
++
++
++def test_coverage_summary_matches_bundle():
++    bundle = grid_real.load_bundle()
++    threshold = 20
++    slice_rounds = [row["rounds"] for row in bundle["teamSideRounds"]]
++    slice_with_n20 = sum(n >= threshold for n in slice_rounds)
++    insight_ns = [
++        evidence.get("rounds") or evidence.get("roundsPlayed") or 0
++        for insight in bundle["insights"]
++        for evidence in [insight.get("evidence", {})]
++    ]
++    insight_with_n20 = sum(n >= threshold for n in insight_ns)
++    teams_with_n20 = {
++        insight["team"]
++        for insight, n in zip(bundle["insights"], insight_ns)
++        if n >= threshold and insight.get("type") != "self"
++    }
++
++    assert grid_real.coverage_summary() == {
++        "threshold": threshold,
++        "slices": {
++            "total": len(slice_rounds),
++            "withN20": slice_with_n20,
++            "shareN20": round(slice_with_n20 / len(slice_rounds), 3),
++            "medianRounds": median(slice_rounds),
++            "minRounds": min(slice_rounds),
++            "maxRounds": max(slice_rounds),
++        },
++        "insights": {
++            "total": len(insight_ns),
++            "withN20": insight_with_n20,
++            "shareN20": round(insight_with_n20 / len(insight_ns), 3),
++            "medianN": median(insight_ns),
++        },
++        "teams": {
++            "total": len(bundle["teams"]),
++            "withInsightN20": len(teams_with_n20),
++        },
++    }
++
++
++def test_coverage_summary_is_deterministic_and_bounded():
++    first = grid_real.coverage_summary()
++    assert first == grid_real.coverage_summary()
++    assert 0 <= first["slices"]["shareN20"] <= 1
++    assert 0 <= first["insights"]["shareN20"] <= 1
++    assert first["slices"]["minRounds"] <= first["slices"]["medianRounds"] <= first["slices"]["maxRounds"]
++    assert first["threshold"] == 20

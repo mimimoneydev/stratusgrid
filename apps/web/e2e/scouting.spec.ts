@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
@@ -72,6 +73,15 @@ test.describe("Official GRID Scouting Room", () => {
     await expect(panel.getByText("Evidence citations")).toBeVisible();
     await expect(panel.getByText(/95% CI|rounds/i).first()).toBeVisible();
   });
+  test("shows deterministic evidence coverage", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/");
+    const summary = page.getByTestId("coverage-summary");
+    await expect(summary).toBeVisible();
+    await expect(summary).toContainText(/Evidence coverage/i);
+    await expect(summary).toContainText(/1,484 of 2,361/);
+    expect(errors).toEqual([]);
+  });
 });
 
 test.describe("Coach Mode guided flow", () => {
@@ -99,6 +109,28 @@ test.describe("Coach Mode guided flow", () => {
 
     await page.getByRole("button", { name: /Copy brief/i }).click();
     await expect(page.getByRole("button", { name: /Copied/i })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("counter blueprint downloads a Markdown playbook with evidence", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/");
+    await page.getByRole("button", { name: /Coach Mode/i }).first().click();
+    await expect(page.getByText("Who are we preparing for?")).toBeVisible();
+    await page.getByRole("button", { name: /MIBR/ }).first().click();
+    await page.getByRole("button", { name: "Fracture", exact: true }).click();
+    await page.getByRole("button", { name: /Build scouting brief/i }).click();
+    await expect(page.getByText("Step 2 · Top tendencies")).toBeVisible();
+    await page.getByRole("button", { name: /Build counter blueprint/i }).click();
+    await expect(page.getByText("Step 3 · Counter blueprint")).toBeVisible();
+
+    const downloadPromise = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download playbook" }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/^stratusgrid-playbook-.*\.md$/);
+    const markdown = fs.readFileSync(await download.path(), "utf8");
+    expect(markdown).toContain("# StratusGrid counter-strat playbook");
+    expect(markdown).toContain("Evidence:");
     expect(errors).toEqual([]);
   });
 });
