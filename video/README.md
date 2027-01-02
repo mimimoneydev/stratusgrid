@@ -1,6 +1,6 @@
 # Demo video source — `docs/video/stratusgrid-demo.mp4`
 
-**Watch:** <https://www.youtube.com/watch?v=Vpzp911jVmA> · in-repo: [`docs/video/stratusgrid-demo.mp4`](../docs/video/stratusgrid-demo.mp4)
+**Watch:** <https://www.youtube.com/watch?v=QHFeSz2-No0> · in-repo: [`docs/video/stratusgrid-demo.mp4`](../docs/video/stratusgrid-demo.mp4)
 
 The 2:55 demo video is fully reproducible from this folder: narration is synthesized with the Microsoft neural voice **`en-US-AndrewNeural`** (via `edge-tts`), the music bed is generated from scratch with NumPy (no third-party audio), every scene is an HTML/CSS/JS composition driven deterministically by time, frames are captured with Playwright and encoded with ffmpeg.
 

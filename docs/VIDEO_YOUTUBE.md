@@ -1,8 +1,8 @@
 # YouTube metadata — demo video (`docs/video/stratusgrid-demo.mp4`)
 
-Paste-ready copy for the YouTube Studio fields. The uploaded video is **2:55** (174.85 s), 1920×1080, 30 fps, H.264/AAC, English narration (`en-US-AndrewNeural`), and must stay **Public** until judging ends (3 Feb 2027).
+Paste-ready copy for the YouTube Studio fields. The uploaded video is **2:55** (174.73 s), 1920×1080, 30 fps, H.264/AAC, English narration (`en-US-AndrewNeural`), and must stay **Public** until judging ends (3 Feb 2027).
 
-- **Video URL:** <https://www.youtube.com/watch?v=Vpzp911jVmA>
+- **Video URL:** <https://www.youtube.com/watch?v=QHFeSz2-No0>
 - **Thumbnail to upload:** [`docs/devpost/youtube-thumbnail-16x9.png`](devpost/youtube-thumbnail-16x9.png) — 1280×720 (16:9), 0.45 MB (under YouTube's 2 MB limit). Rebuild with `cd scripts/devpost && node render-yt.mjs`.
 
 ---

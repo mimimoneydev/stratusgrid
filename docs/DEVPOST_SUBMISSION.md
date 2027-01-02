@@ -23,7 +23,7 @@ Also submitted for: **Best AI-Powered Workflow Story ($1,000 bonus)**
 | --- | --- |
 | Public repository | `https://github.com/mimimoneydev/stratusgrid` |
 | Live demo | <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM> (hosted Scouting Room; runs on the embedded official-GRID snapshot — first load after idle can take ~20–30 s while the host wakes; reload once if it shows a 502) |
-| Demo video (≤ 3 min) | <https://www.youtube.com/watch?v=Vpzp911jVmA> — 2:55, 1080p30, `en-US-AndrewNeural` narration · in-repo copy: [`docs/video/stratusgrid-demo.mp4`](video/stratusgrid-demo.mp4) |
+| Demo video (≤ 3 min) | <https://www.youtube.com/watch?v=QHFeSz2-No0> — 2:55, 1080p30, `en-US-AndrewNeural` narration · in-repo copy: [`docs/video/stratusgrid-demo.mp4`](video/stratusgrid-demo.mp4) |
 | AI workflow story (bonus) | `https://github.com/mimimoneydev/stratusgrid/blob/main/AI_SHOWCASE.md` |
 | AI workflow interactive page | <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/ai-workflow?sharecode=ZL5VDR6JRM> |
 | Methodology | `https://github.com/mimimoneydev/stratusgrid/blob/main/docs/METHODOLOGY.md` |
@@ -32,7 +32,7 @@ Also submitted for: **Best AI-Powered Workflow Story ($1,000 bonus)**
 
 - **Live demo:** <https://wbapp-w0q11posclvfkd6nouqlap.app.workbuddy.cc/?sharecode=ZL5VDR6JRM> — first load after idle can take ~20–30 s while the host wakes; reload once if it ever shows a 502, then it is instant.
 - **Code:** `https://github.com/mimimoneydev/stratusgrid`
-- **Video:** <https://www.youtube.com/watch?v=Vpzp911jVmA>
+- **Video:** <https://www.youtube.com/watch?v=QHFeSz2-No0>
 - **AI workflow story (bonus):** `https://github.com/mimimoneydev/stratusgrid/blob/main/AI_SHOWCASE.md`
 
 ---
